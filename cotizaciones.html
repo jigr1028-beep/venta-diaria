@@ -72,6 +72,13 @@ table.cruce th,table.cruce td{padding:7px 8px}td.ok{color:var(--green);font-weig
 @media(max-width:900px){.tiles.seis{grid-template-columns:1fr 1fr}.opos{grid-template-columns:1fr}}
 @page{size:landscape;margin:9mm}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;font-size:11px}.site,.noimp,#pie,#toast,#drawer,#veil{display:none!important}main{max-width:none;padding:0}h1{margin:0;font-size:20px}.tiles.seis{grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}.tile{padding:6px 8px}.tile span,.tile em{font-size:9px}.opos{grid-template-columns:repeat(3,1fr);gap:7px}.opo{padding:6px 8px}.opo h3{font-size:11px;margin-bottom:2px}.opo li{font-size:9px;padding:1px 0;gap:6px}.opo li b{white-space:nowrap}.opo .preg{font-size:9px;padding-top:4px}h2.sec{font-size:13px;margin:8px 0 5px}.corte,.aviso{margin:0 0 6px;font-size:10px;padding-top:3px;padding-bottom:3px}.sub{margin-bottom:4px}h2.sec.pag{break-before:page}table.cruce td,table.cruce th{padding:2px 5px!important;line-height:1.2}table.cruce .note{font-size:8px}.leer{break-inside:avoid}.opo,.tile,tr{break-inside:avoid}.scroll{overflow:visible;border:0}th,td{padding:4px 5px!important;white-space:normal}.tile b{font-size:18px}}
+.gr .card{margin-bottom:16px}.gr-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:6px 0 10px}.gr-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.gr-row{display:grid;grid-template-columns:140px 1fr 200px;gap:10px;align-items:center;padding:4px 6px;border-radius:7px;cursor:pointer}.gr-row:hover{background:#f4f7fd}
+.gr-n{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr-b{display:flex;gap:2px;height:16px}.gr-b i{display:block;min-width:2px;border-radius:3px}
+.gr-v{font-size:12px;white-space:nowrap}.gr-v b{font-size:14px}.gr-v small{color:var(--ink2)}
+.gcs{display:flex;gap:6px;align-items:flex-end;height:170px;padding-top:4px}.gc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.gc-b{display:flex;flex-direction:column;width:100%;max-width:34px;gap:2px;min-height:0}.gc-b i{display:block;border-radius:3px}.gc-n{font-size:11px;color:var(--ink2)}.gc-d{font-size:10px;color:var(--ink2);margin-top:4px}
+@media(max-width:640px){.gr-row{grid-template-columns:100px 1fr;row-gap:0}.gr-v{grid-column:1/3;padding-left:2px}.gcs{gap:2px}.gc-d{font-size:8px}.gc-n{font-size:9px}.gr .tiles{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header class="site"><div class="in"><img class="logo" alt="LLYASA Llantas + Taller" src="data:image/png;base64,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"><nav class="navs" id="tabs" aria-label="Secciones"></nav></div></header>
 <main><h1>Cotizaciones y prefacturas</h1><div class="sub" id="sub"></div><div class="bar" id="bar" hidden><label>Ejecutivo<select id="ej"></select></label></div><div id="view"></div>
@@ -455,7 +462,7 @@ function reunion(){
  const docs=[...top.filter(d=>d.t==='P').slice(0,10),...top.filter(d=>d.t==='C').slice(0,10)];
  const orden=[...F_].sort((a,b)=>b.falta-a.falta||b.ritmo-a.ritmo);
  const malos=F_.filter(f=>f.baja),cambios=F_.filter(f=>f.cambio);
- $('#view').innerHTML=`<div class="filters noimp"><select id="rseg" aria-label="Segmento">${[['','Todos los segmentos'],...Object.entries(SEGN)].map(([k,l])=>`<option value="${k}" ${k===rSeg?'selected':''}>${l}</option>`).join('')}</select><button id="rppt" class="btn">Descargar presentación (PowerPoint)</button><button id="ract">Actualizar venta</button></div>
+ $('#view').innerHTML=`<div class="filters noimp"><select id="rseg" aria-label="Segmento">${[['','Todos los segmentos'],...Object.entries(SEGN)].map(([k,l])=>`<option value="${k}" ${k===rSeg?'selected':''}>${l}</option>`).join('')}</select><button id="rppt" class="btn">Descargar presentación semanal (PowerPoint)</button><span class="cierre"><select id="rmes" aria-label="Mes del cierre">${mesesVenta().map(m=>`<option value="${m}" ${m===(rMes||mesCierreDefault())?'selected':''}>Cierre de ${mesN(m)} ${m.slice(0,4)}${corteMes(VD.months[m])<VD.months[m].hab?' (en curso)':''}</option>`).join('')}</select><button id="rcierre" class="btn">Descargar cierre de mes (PowerPoint)</button></span><button id="ract">Actualizar venta</button></div>
  <p class="corte"><b>Venta al ${fc(X.fecha)} de ${mesN(X.k)}</b> (día hábil ${X.c} de ${X.M.hab}) · cotizaciones y prefacturas al ${largo(corteQ)}${rSeg?' · '+SEGN[rSeg]:''}</p>
  ${atraso?`<div class="aviso">Las cotizaciones son anteriores a la venta: antes de pedir una factura, confirma que esa prefactura siga pendiente.</div>`:''}
  <div class="tiles seis">
@@ -482,7 +489,41 @@ function reunion(){
  ${cambios.map(f=>`<li>Comparar con reserva a <b>${nom(f)}</b>: el mes anterior el renglón se llamaba "${esc(f.cambio)}".</li>`).join('')}
  ${malos.map(f=>`<li class="alerta">Revisar la captura de <b>${nom(f)}</b>: el acumulado de clientes con compra baja de un día a otro.</li>`).join('')}
  ${!rSeg?X.sin.map(s=>`<li>${esc(quien(s.e))} no tiene renglón en Venta diaria; no entra en el cruce (${s.P.length} prefacturas por ${corto(sum(s.P))} y ${s.C.length} cotizaciones por ${corto(sum(s.C))}).</li>`).join(''):''}</ul></div>`;
- $('#rseg').onchange=e=>{rSeg=e.target.value;reunion()};$('#rppt').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await reunionPpt()}catch(x){console.error(x);toast('No se pudo crear la presentación.')}b.disabled=false};$('#ract').onclick=()=>{VD=null;vdEstado='';reunion()};
+ $('#rseg').onchange=e=>{rSeg=e.target.value;reunion()};$('#rppt').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await reunionPpt()}catch(x){console.error(x);toast('No se pudo crear la presentación.')}b.disabled=false};$('#rmes').onchange=e=>{rMes=e.target.value};$('#rcierre').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await cierreMes(rMes||mesCierreDefault())}catch(x){console.error(x);toast('No se pudo crear la presentación.')}b.disabled=false};$('#ract').onclick=()=>{VD=null;vdEstado='';reunion()};
+}
+
+/* Gráficas de seguimiento para la pestaña Coordinación */
+function graficasCoord(){
+ const docs=[...ALL.C,...ALL.P],est=r=>st(r.k).estado;
+ const SEG=[['Ganada','Ganada','#12784a'],['Perdida','Perdida','#b3261e'],['Seguimiento','En seguimiento','#0652ca'],['Sin','Sin seguimiento','#c9ced8']];
+ const clase=r=>{const e=est(r);return e==='Ganada'||e==='Perdida'?e:has(r.k)?'Seguimiento':'Sin'};
+ const por=a=>{const o={Ganada:0,Perdida:0,Seguimiento:0,Sin:0};a.forEach(r=>o[clase(r)]+=r.imp);o.t=o.Ganada+o.Perdida+o.Seguimiento+o.Sin;return o};
+ const tot=por(docs),pc=(x,t)=>t?Math.round(x/t*100):0;
+ const filas=EJ.map(e=>({e,o:por(docs.filter(r=>r.ej===e))})).filter(x=>x.o.t>0).sort((a,b)=>b.o.Sin-a.o.Sin);
+ const max=Math.max(1,...filas.map(x=>x.o.t));
+ const ahora=Date.now(),dia=864e5,hoy=new Date().setHours(0,0,0,0);
+ const log=Object.entries(S).flatMap(([k,s])=>documento(k)?s.log.filter(l=>!l.demo):[]);
+ const dias=Array.from({length:14},(_,i)=>{const d=hoy-(13-i)*dia;return{d,C:0,W:0}});
+ log.forEach(l=>{const i=Math.floor((new Date(l.ts).setHours(0,0,0,0)-dias[0].d)/dia);if(i>=0&&i<14)dias[i][l.m==='Correo'?'C':'W']++});
+ const sem=log.filter(l=>ahora-l.ts<7*dia).length,dm=Math.max(1,...dias.map(x=>x.C+x.W));
+ const etq=d=>{const f=new Date(d);return f.getDate()+'/'+(f.getMonth()+1)};
+ const barras=filas.map(({e,o})=>`<div class="gr-row click" data-ej="${e}" tabindex="0" title="${esc(quien(e))}: ${SEG.map(([k,n])=>n+' '+money(o[k])).join(' · ')}">
+  <span class="gr-n" data-nom="${e}">${esc(firma(e)||e)}</span>
+  <span class="gr-b" style="width:${(o.t/max*100).toFixed(1)}%">${SEG.map(([k,n,c])=>o[k]?`<i style="flex:${o[k]};background:${c}"></i>`:'').join('')}</span>
+  <span class="gr-v"><b>${pc(o.t-o.Sin,o.t)}%</b> <small>${o.Sin?money(o.Sin)+' sin seguir':'todo con seguimiento'}</small></span></div>`).join('');
+ const col=dias.map(x=>`<div class="gc" title="${etq(x.d)}: ${x.C} correo y ${x.W} WhatsApp"><span class="gc-n">${x.C+x.W||''}</span><span class="gc-b" style="height:${((x.C+x.W)/dm*100).toFixed(1)}%"><i style="flex:${x.W||0};background:#fab219"></i><i style="flex:${x.C||0};background:#0652ca"></i></span><span class="gc-d">${etq(x.d)}</span></div>`).join('');
+ const lg=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+ const html=`<div class="gr">
+ <div class="tiles"><div class="tile"><span>Importe con seguimiento</span><b>${pc(tot.t-tot.Sin,tot.t)}%</b><em>${money(tot.t-tot.Sin)} de ${money(tot.t)}</em></div>
+ <div class="tile"><span>Sin seguimiento</span><b>${money(tot.Sin)}</b><em>por atender</em></div>
+ <div class="tile"><span>Ganado</span><b>${money(tot.Ganada)}</b><em>${pc(tot.Ganada,tot.t)}% del importe</em></div>
+ <div class="tile"><span>Seguimientos, últimos 7 días</span><b>${sem}</b><em>correos y WhatsApp</em></div></div>
+ <div class="card"><h2>Estado del importe por ejecutivo</h2><p class="note">Largo de la barra = importe de cotizaciones y prefacturas. Primero quien más tiene sin seguimiento. Clic para ver su cartera.</p>
+ <div class="gr-lg">${SEG.map(([k,n,c])=>lg(c,n)).join('')}</div>${barras||'<p class="empty">Sin documentos.</p>'}</div>
+ <div class="card"><h2>Seguimientos por día (últimos 14 días)</h2>
+ <div class="gr-lg">${lg('#0652ca','Correo')}${lg('#fab219','WhatsApp')}</div>
+ ${log.length?`<div class="gcs">${col}</div>`:'<p class="empty">Aún no hay seguimientos marcados.</p>'}</div></div>`;
+ const av=$('#view .aviso');if(av)av.insertAdjacentHTML('afterend',html);
 }
 
 /* Presentación semanal en PowerPoint con la plantilla LLYASA de Venta diaria */
@@ -662,6 +703,207 @@ async function guardarPpt(p,nombre){
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
 }
 
+/* Presentación de cierre de mes en PowerPoint (plantilla LLYASA) */
+let rMes='';
+const mesesVenta=()=>VD?Object.keys(VD.months).sort().filter(k=>corteMes(VD.months[k])>0):[];
+function mesCierreDefault(){const l=mesesVenta(),c=l.filter(k=>corteMes(VD.months[k])>=VD.months[k].hab);return c[c.length-1]||l[l.length-1]||''}
+function datosCierre(k,seg){
+ const M=VD.months[k],cal=calendario(k,M),c=corteMes(M);
+ const filas=filasMes(M).filter(r=>(!seg||r.g===seg)&&r.o>0&&r.d.slice(0,c).some(v=>v!=null)).map(r=>({cod:r.cod,n:r.n,g:r.g,r,...indicadores(r,M,cal,c)}));
+ return{k,M,cal,c,full:c>=M.hab,filas};
+}
+const eqMes=(D,cd)=>{const o=suma(D.filas.map(f=>f.o)),vta=suma(D.filas.map(f=>suma(f.r.d.slice(0,cd))));return{o,vta,ritmo:o?vta/(o/D.M.hab*cd):null,prom:cd?vta/cd:0}};
+function cierreMes(k){
+ if(typeof PptxGenJS==='undefined'){toast('No se pudo cargar el generador de presentaciones');return}
+ const seg=rSeg,D=datosCierre(k,seg);if(!D.filas.length){toast('No hay ventas capturadas en ese mes o segmento');return}
+ const claves=mesesVenta().filter(x=>x<=k),ka=claves[claves.length-2],A=ka?datosCierre(ka,seg):null,ca=A?Math.min(D.c,A.c):0;
+ const hist=claves.slice(-4).map(x=>x===k?D:datosCierre(x,seg));
+ const FS=D.filas;
+ FS.forEach(f=>{const p=A&&filasMes(A.M).find(y=>y.cod===f.cod&&(!seg||y.g===seg));if(p){f.rp=p;f.ant=indicadores(p,A.M,A.cal,ca);f.cambio=p.n.replace(/\s/g,'')!==f.r.n.replace(/\s/g,'')?p.n:''}
+  const dv=f.r.d.slice(0,D.c).map(v=>v||0),u=Math.min(6,D.c);f.fin=f.vta?suma(dv.slice(D.c-u))/f.vta:0;f.dif=f.vta-f.o});
+ const T=eqMes(D,D.c),TA=A?eqMes(A,ca):null;
+ const p=new PptxGenJS();p.layout='LAYOUT_WIDE';p.title='Cierre de mes · LLYASA';p.theme={headFontFace:'Calibri',bodyFontFace:'Calibri'};
+ const NAVY='0B2A6F',BLUE='1565C0',INK='1A1F2E',MUT='5B667D',TINT='EEF3FB',LINE='D5DCE8',GOOD='1E7A45',BAD='B42323',AMB='8A5A00',LBAR='B8C4DE',GOLD='E0A100',F='Calibri';
+ const SG=!!((regOk()&&regEstado&&regEstado!=='error')||[...ALL.C,...ALL.P].some(d=>has(d.k)));
+ const mes=x=>new Date(x+'-15T12:00:00').toLocaleDateString('es-MX',{month:'long'}),Mes=x=>mes(x).replace(/^./,ch=>ch.toUpperCase()),anio=k.slice(0,4);
+ const fc=d=>`${DSEM[d.getDay()]} ${d.getDate()}`,ult=D.cal[D.c-1],parcial=!D.full;
+ const FUENTE=`Venta diaria: ${Mes(k)} ${anio}${parcial?`, parcial al ${fc(ult)} (día hábil ${D.c} de ${D.M.hab})`:` completo (${D.M.hab} días hábiles)`}. Cumplimiento = venta contra objetivo${parcial?' proporcional al día':' del mes'}.`;
+ const nom=f=>firma(f.cod)||f.cod,cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+ const col=v=>v>=1?GOOD:v>=.8?AMB:BAD,bg=v=>v>=1?'E3F4EA':v>=.8?'FFF3D6':'FBE3E3';
+ const dpt=v=>(v>=0?'+':'')+Math.round(v*100)+' pts';
+ const txt=(s,t,o)=>s.addText(t,Object.assign({fontFace:F,color:INK,isTextBox:true,margin:0,valign:'top'},o));
+ const slide=(t,src)=>{const s=p.addSlide();s.background={color:'FFFFFF'};
+  txt(s,t,{x:0.5,y:0.28,w:12.35,h:0.5,fontSize:22,bold:true,color:NAVY,fit:'shrink'});
+  s.addImage({data:'image/png;base64,'+WK_BAND,x:0,y:6.861,w:13.333,h:0.639});
+  if(src)txt(s,src,{x:0.5,y:6.55,w:12.35,h:0.26,fontSize:9,italic:true,color:MUT});return s};
+ const card=(s,x,y,w,h,big,lab,sub,c)=>{s.addShape(p.ShapeType.roundRect,{x,y,w,h,fill:{color:TINT},line:{color:TINT},rectRadius:0.08});
+  txt(s,big,{x:x+0.18,y:y+0.1,w:w-0.36,h:0.6,fontSize:28,bold:true,color:c||NAVY,valign:'middle',fit:'shrink'});
+  txt(s,lab,{x:x+0.18,y:y+0.72,w:w-0.36,h:0.45,fontSize:12,bold:true});
+  txt(s,sub||'',{x:x+0.18,y:y+1.17,w:w-0.36,h:h-1.22,fontSize:10,color:MUT})};
+ const mini=(s,x,y,w,h,big,lab,sub,c)=>{s.addShape(p.ShapeType.roundRect,{x,y,w,h,fill:{color:TINT},line:{color:TINT},rectRadius:0.06});
+  txt(s,lab,{x:x+0.12,y:y+0.05,w:w-0.24,h:0.2,fontSize:10,bold:true,color:MUT});
+  txt(s,big,{x:x+0.12,y:y+0.25,w:w-0.24,h:0.34,fontSize:20,bold:true,color:c||NAVY,valign:'middle'});
+  txt(s,sub||'',{x:x+0.12,y:y+0.6,w:w-0.24,h:0.2,fontSize:9,color:MUT,fit:'shrink'})};
+ const hd=(t,al)=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:NAVY},align:al||'right',fontSize:10.5,valign:'middle',fontFace:F}});
+ const ce=(t,o={})=>({text:String(t),options:Object.assign({fontSize:10.5,color:INK,align:'right',valign:'middle',fontFace:F},o)});
+ const pcell=(v,o={})=>v==null?ce('—',o):ce(pct(v),Object.assign({bold:true,color:col(v),fill:{color:bg(v)}},o));
+ const tabla=(s,filas,x,y,colW,rowH)=>s.addTable(filas,{x,y,w:+colW.reduce((a,b)=>a+b,0).toFixed(3),colW,rowH,border:{type:'solid',color:LINE,pt:0.75},fontFace:F,margin:0.04});
+ const base=o=>Object.assign({showLegend:true,legendPos:'t',legendFontSize:10,legendFontFace:F,catAxisLabelFontSize:9.5,catAxisLabelFontFace:F,catAxisLabelColor:INK,valAxisHidden:true,valGridLine:{style:'none'},catGridLine:{style:'none'},showValue:true,dataLabelFontSize:9,dataLabelFontFace:F,dataLabelColor:INK,dataLabelPosition:'outEnd'},o);
+ const chico=(t,o)=>base(Object.assign({showTitle:true,title:t,titleFontSize:11,titleBold:true,titleColor:NAVY,titleFontFace:F,legendFontSize:9,catAxisLabelFontSize:8.5,dataLabelFontSize:8.5},o));
+ const barras=(s,nombres,series,colores,fmt,o)=>s.addChart(p.charts.BAR,series.map(a=>({name:a[0],labels:nombres,values:a[1]})),base(Object.assign({x:0.5,y:0.95,w:8.8,h:5.55,barDir:'bar',barGrouping:'clustered',catAxisOrientation:'maxMin',chartColors:colores,dataLabelFormatCode:fmt,barGapWidthPct:45},o)));
+ const linea=(s,series,colores,labels,t,o)=>s.addChart(p.charts.LINE,series.map(a=>({name:a[0],labels,values:a[1]})),chico(t,Object.assign({showValue:false,valAxisHidden:false,valAxisLabelFontSize:8.5,valAxisLabelFontFace:F,valAxisLabelColor:MUT,valGridLine:{color:'E6EBF3',size:0.5},valAxisLineShow:false,chartColors:colores,lineSize:2.25,lineDataSymbol:'none'},o)));
+ const K='$#,##0,"K";;;',ent='#,##0',P0='0%',PZ='0%;;;',pl=(n,u,v)=>n+' '+(n===1?u:v||u+'s');
+ const tres=(s,cs)=>cs.forEach((c,i)=>card(s,9.6,1.05+i*1.83,3.25,1.68,...c));
+ const cumplen=FS.filter(f=>f.ritmo>=1).length,porR=[...FS].sort((a,b)=>b.ritmo-a.ritmo);
+ /* acumulado del equipo por día hábil, como % del objetivo */
+ const acumPct=(Dm,upto)=>{const o=suma(Dm.filas.map(f=>f.o));let t=0;return Array.from({length:Dm.M.hab},(_,i)=>i<upto?+(t+=suma(Dm.filas.map(f=>f.r.d[i]||0))/o).toFixed(4):null)};
+ const dh=Array.from({length:D.M.hab},(_,i)=>String(i+1));
+
+ /* 1. portada */
+ let s=p.addSlide();s.background={color:'FFFFFF'};s.addImage({data:'image/png;base64,'+WK_COVER,x:0,y:0,w:13.333,h:7.5});
+ txt(s,seg?SEGN[seg]:'Todo el equipo',{x:2,y:4.75,w:9.3,h:0.5,fontSize:24,bold:true,color:'0B5FD8',align:'center'});
+ txt(s,'Cierre de '+mes(k)+' '+anio+': resultados y dónde mejorar',{x:2,y:5.3,w:9.3,h:0.55,fontSize:28,bold:true,color:'0B5FD8',align:'center'});
+ txt(s,parcial?'Mes en curso, venta al '+fc(ult):'Mes completo, '+D.M.hab+' días hábiles',{x:2,y:5.95,w:9.3,h:0.4,fontSize:15,color:MUT,align:'center'});
+
+ /* 2. resultado */
+ const dTot=T.vta-T.o;
+ s=slide(`${parcial?'Al día '+D.c:'Cerramos '+mes(k)}: ${pct(T.ritmo)} del objetivo, ${corto(T.vta)} de ${corto(T.o)}`,FUENTE+(TA?` Mes anterior (${mes(ka)}) ${ca<A.M.hab?'al mismo día':'completo'}.`:''));
+ const seT=(l,nombre,B={})=>{const dm={filas:l,M:D.M},a=eqMes(dm,D.c),b=A?eqMes({filas:A.filas.filter(f=>l.some(x=>x.g===f.g)),M:A.M},ca):null;
+  return[ce(nombre,{align:'left',bold:true,...B}),ce(corto(a.o),B),ce(corto(a.vta),B),pcell(a.ritmo),ce(b&&b.ritmo!=null?pct(b.ritmo):'—',B),ce((a.vta>=a.o?'+':'−')+corto(Math.abs(a.vta-a.o)),Object.assign({},B,{color:a.vta>=a.o?GOOD:BAD,bold:true})),ce(corto(a.prom),B)]};
+ const segs=Object.keys(SEGN).filter(g=>FS.some(f=>f.g===g));
+ const filasT=[[hd('Segmento','left'),hd('Objetivo'),hd('Venta'),hd('Cumplimiento'),hd(Mes(ka||k)),hd('Contra objetivo'),hd('Promedio por día')],...segs.map(g=>seT(FS.filter(f=>f.g===g),SEGN[g]))];
+ if(segs.length>1)filasT.push(seT(FS,'Total',{fill:{color:TINT},color:NAVY,bold:true}));
+ tabla(s,filasT,0.5,1.1,[2.6,1.55,1.55,1.5,1.5,1.9,1.75],0.5);
+ const Lg=FS.filter(f=>f.llm),Qs=FS.filter(f=>f.asig&&f.ant&&f.ant.asig),ll=suma(Lg.map(f=>f.ll)),llm=suma(Lg.map(f=>f.llm)),cli=suma(Qs.map(f=>f.cli)),cliA=suma(Qs.map(f=>f.ant.cli));
+ [[`${cumplen} de ${FS.length}`,'Ejecutivos que cumplieron','Venta igual o mayor a su objetivo.',cumplen>=FS.length/2?GOOD:BAD],
+  [corto(T.prom),'Venta promedio por día hábil',TA?`${Mes(ka)}: ${corto(TA.prom)} (${T.prom>=TA.prom?'+':''}${Math.round((T.prom/TA.prom-1)*100)}%).`:'Sin mes anterior.',TA&&T.prom<TA.prom?BAD:GOOD],
+  [llm?pct(ll/llm):'—','Llamadas contra meta',llm?`${ll.toLocaleString('es-MX')} de ${llm.toLocaleString('es-MX')} llamadas.`:'Sin captura de llamadas.',llm?col(ll/llm):NAVY],
+  [Qs.length?cli.toLocaleString('es-MX'):'—','Clientes con compra',Qs.length?`${Mes(ka)}${ca<A.M.hab?' al mismo día':''}: ${cliA.toLocaleString('es-MX')} (${cli>=cliA?'+':''}${cli-cliA}).`:'Sin dato comparable.',Qs.length&&cli<cliA?BAD:GOOD]]
+ .forEach((c,i)=>card(s,0.5+i*3.12,4.25,2.97,2.05,...c));
+
+ /* 3. tendencia */
+ if(hist.length>1){
+  const tm=hist.map(h=>({k:h.k,e:eqMes(h,h.c),full:h.full})),lab=tm.map(h=>Mes(h.k)+(h.full?'':' (parcial)'));
+  s=slide(`Tendencia: ${tm.map(h=>Mes(h.k).slice(0,3)+' '+pct(h.e.ritmo)).join(' · ')}`,FUENTE+' Meses con captura en Venta diaria, hasta '+hist.length+'.');
+  s.addChart(p.charts.BAR,[{name:'Objetivo',labels:lab,values:tm.map(h=>Math.round(h.e.o))},{name:'Venta',labels:lab,values:tm.map(h=>Math.round(h.e.vta))}],chico('Venta contra objetivo del equipo',{x:0.5,y:1.0,w:6.0,h:5.4,barDir:'col',barGrouping:'clustered',chartColors:[LBAR,BLUE],dataLabelFormatCode:'$#,##0.0,,"M"',barGapWidthPct:45}));
+  const sg=Object.keys(SEGN).filter(g=>hist.some(h=>h.filas.some(f=>f.g===g)));
+  s.addChart(p.charts.BAR,sg.map(g=>({name:SEGN[g],labels:lab,values:hist.map(h=>{const l=h.filas.filter(f=>f.g===g);const e=eqMes({filas:l,M:h.M},h.c);return e.ritmo==null?null:+e.ritmo.toFixed(3)})})),chico('Cumplimiento por segmento',{x:6.75,y:1.0,w:6.1,h:5.4,barDir:'col',barGrouping:'clustered',chartColors:[NAVY,BLUE,'7F9BD1'],dataLabelFormatCode:PZ,barGapWidthPct:40}))}
+
+ /* 4. cumplimiento por ejecutivo */
+ const porMenos=porR[porR.length-1],cae=FS.filter(f=>f.ant&&f.ritmo<f.ant.ritmo-.1);
+ s=slide(`${cumplen} de ${FS.length} ejecutivos cumplieron su objetivo de ${mes(k)}`,FUENTE+(A?` Contra ${mes(ka)}${ca<A.M.hab?' al mismo día':''}.`:''));
+ barras(s,porR.map(nom),[...(A?[[Mes(ka),porR.map(f=>f.ant?+f.ant.ritmo.toFixed(3):null)]]:[]),[Mes(k),porR.map(f=>+f.ritmo.toFixed(3))]],A?[LBAR,BLUE]:[BLUE],PZ);
+ tres(s,[[pct(porR[0].ritmo),'Mayor cumplimiento: '+nom(porR[0]),corto(porR[0].vta)+' de '+corto(porR[0].o)+'.',col(porR[0].ritmo)],
+  [pct(porMenos.ritmo),'Menor cumplimiento: '+nom(porMenos),(porMenos.dif<0?'Faltaron ':'Sobraron ')+corto(Math.abs(porMenos.dif))+'.',col(porMenos.ritmo)],
+  [String(cae.length),'Bajan más de 10 puntos',A?'Contra '+mes(ka)+'. Revisar cambios de cartera.':'Sin mes anterior.',cae.length?BAD:GOOD]]);
+
+ /* 5. en pesos */
+ const faltan=FS.filter(f=>f.dif<0).sort((a,b)=>a.dif-b.dif),sobran=FS.filter(f=>f.dif>=0);
+ if(faltan.length){s=slide(`Quienes no cumplieron dejaron ${corto(-suma(faltan.map(f=>f.dif)))} sobre la mesa`,FUENTE+' Se compara cada ejecutivo con su propio objetivo; el excedente de unos no cubre el faltante de otros.');
+  const ord=[...FS].sort((a,b)=>a.dif-b.dif);
+  barras(s,ord.map(nom),[['Diferencia contra objetivo',ord.map(f=>Math.round(f.dif))]],[BLUE],'$#,##0,"K";-$#,##0,"K"',{showLegend:false,invertedColors:[BAD],catAxisLabelPos:'low'});
+  tres(s,[[corto(-suma(faltan.map(f=>f.dif))),'Faltante acumulado',pl(faltan.length,'ejecutivo')+' abajo de su objetivo.',BAD],[corto(suma(sobran.map(f=>f.dif))),'Excedente acumulado',pl(sobran.length,'ejecutivo')+' sobre su objetivo.',GOOD],[(T.vta>=T.o?'+':'−')+corto(Math.abs(dTot)),'Resultado neto del equipo','Venta total menos objetivo total.',dTot>=0?GOOD:BAD]])}
+
+ /* 6. forma del mes */
+ {const cur=acumPct(D,D.c),pr=A?acumPct(A,ca):null,ideal=dh.map((_,i)=>+((i+1)/D.M.hab).toFixed(4)),u=Math.min(6,D.c),tot=suma(FS.map(f=>f.vta)),fin=tot?suma(FS.map(f=>suma(f.r.d.slice(D.c-u).map(v=>v||0))))/tot:0;
+  const finA=A&&TA.vta?(()=>{const ua=Math.min(6,ca),t=suma(A.filas.map(f=>suma(f.r.d.slice(0,ca))));return suma(A.filas.map(f=>suma(f.r.d.slice(ca-ua,ca).map(v=>v||0))))/t})():null;
+  s=slide(`${pct(fin)} de la venta del mes se hizo en los últimos ${u} días hábiles`,FUENTE+' Si se vendiera parejo, los últimos '+u+' días serían '+pct(u/D.c)+' del mes.');
+  const ser=[['Meta lineal',ideal],[Mes(k),cur]],cs=[GOLD,BLUE];if(pr){ser.push([Mes(ka),pr]);cs.push('9AA8C7')}
+  linea(s,ser,cs,dh,'Avance acumulado del equipo por día hábil (% del objetivo)',{x:0.5,y:0.95,w:8.8,h:5.55,valAxisLabelFormatCode:P0,catAxisLabelFrequency:2});
+  const conc=FS.filter(f=>f.fin>.4).sort((a,b)=>b.fin-a.fin);
+  tres(s,[[pct(fin),'Venta en los últimos '+u+' días',finA!=null?Mes(ka)+': '+pct(finA)+'.':'Sin mes anterior.',fin>.4?BAD:NAVY],[corto(T.prom),'Promedio por día hábil',TA?Mes(ka)+': '+corto(TA.prom)+'.':'Sin mes anterior.',NAVY],[String(conc.length),'Ejecutivos con cierre concentrado','Más del 40% de su venta en los últimos '+u+' días'+(conc.length?': '+cut(conc.map(nom).join(', '),70):'.'),conc.length?AMB:GOOD]])}
+
+ /* 7. llamadas */
+ const L=FS.filter(f=>f.llm).sort((a,b)=>b.ll/b.llm-a.ll/a.llm);
+ if(L.length){s=slide(`Llamadas: ${pct(ll/llm)} de la meta del mes; ${L.filter(f=>f.ll>=f.llm).length} de ${L.length} la cumplen`,FUENTE+' Meta = meta diaria por día hábil; el sábado cuenta parcial.');
+  barras(s,L.map(nom),[['Meta del mes',L.map(f=>f.llm)],['Llamadas realizadas',L.map(f=>f.ll)]],[LBAR,BLUE],ent);
+  const a=L[0],z=L[L.length-1];
+  tres(s,[[pct(a.ll/a.llm),'Mayor cumplimiento: '+nom(a),a.ll+' de '+a.llm+' llamadas.',col(a.ll/a.llm)],[pct(z.ll/z.llm),'Menor cumplimiento: '+nom(z),z.ll+' de '+z.llm+' llamadas.',col(z.ll/z.llm)],[String(L.filter(f=>f.ll/f.llm<.8).length),'Abajo del 80%','Acordar un compromiso diario.',NAVY]])}
+
+ /* 8. clientes con compra */
+ const Q=Qs.sort((a,b)=>(b.cli-b.ant.cli)-(a.cli-a.ant.cli));
+ if(Q.length){s=slide(`Clientes con compra: ${cli} contra ${cliA} de ${mes(ka)}${ca<A.M.hab?' al mismo día':''}`,FUENTE+' Solo segmentos que capturan clientes. Ordenado del mayor avance a la mayor caída.');
+  barras(s,Q.map(nom),[[Mes(ka),Q.map(f=>f.ant.cli)],[Mes(k),Q.map(f=>f.cli)]],[LBAR,BLUE],ent);
+  const a=Q[0],z=Q[Q.length-1],d=v=>(v>0?'+':'')+v,asg=suma(Q.map(f=>f.asig));
+  tres(s,[[d(a.cli-a.ant.cli),'Mayor cambio a favor: '+nom(a),a.cli+' contra '+a.ant.cli+'.',a.cli>=a.ant.cli?GOOD:BAD],[d(z.cli-z.ant.cli),'Mayor caída: '+nom(z),z.cli+' contra '+z.ant.cli+(z.baja?'. Revisar la captura.':'.'),z.cli>=z.ant.cli?GOOD:BAD],[pct(cli/asg),'Penetración de cartera',cli.toLocaleString('es-MX')+' con compra de '+asg.toLocaleString('es-MX')+' asignados.',NAVY]])}
+
+ /* 9. lo abierto al cierre */
+ const fq=actual().f,dq=new Date(fq+'T12:00:00'),cerca=Math.abs(dq-ult)<=7*864e5;
+ const ab=t=>c=>ALL[t].filter(d=>d.ej===c&&st(d.k).estado!=='Perdida');
+ if(cerca){FS.forEach(f=>{f.P=ab('P')(f.cod);f.C=ab('C')(f.cod);f.mp=sum(f.P);f.mc=sum(f.C);f.seg=sum([...f.P,...f.C])?sum([...f.P,...f.C].filter(d=>has(d.k)))/sum([...f.P,...f.C]):null});
+  const po=[...FS].sort((a,b)=>(b.mp+b.mc)-(a.mp+a.mc)),mp=suma(FS.map(f=>f.mp)),mc=suma(FS.map(f=>f.mc));
+  s=slide(`Arrancamos el siguiente mes con ${corto(mp+mc)} abiertos en prefacturas y cotizaciones`,`Cotizaciones y prefacturas al ${largo(fq)}; las marcadas como perdidas no cuentan. Confirmar cuáles siguen pendientes.`);
+  barras(s,po.map(nom),[['Prefacturas',po.map(f=>Math.round(f.mp))],['Cotizaciones',po.map(f=>Math.round(f.mc))]],[NAVY,'3F6AB8'],K,{barGrouping:'stacked',dataLabelPosition:'ctr',dataLabelColor:'FFFFFF'});
+  const mx=po[0];
+  tres(s,[[corto(mp),'Prefacturas por facturar',suma(FS.map(f=>f.P.length))+' documentos: venta casi cerrada.',NAVY],[corto(mc),'Cotizaciones abiertas',suma(FS.map(f=>f.C.length))+' documentos.',BLUE],[corto(mx.mp+mx.mc),'Mayor cartera abierta: '+nom(mx),pl(mx.P.length,'prefactura')+' y '+pl(mx.C.length,'cotización','cotizaciones')+'.',NAVY]]);
+  if(SG){const l=FS.filter(f=>f.seg!=null).sort((a,b)=>b.seg-a.seg),docs=FS.flatMap(f=>[...f.P,...f.C]),con=docs.filter(d=>has(d.k));
+   if(l.length){s=slide(`Seguimiento: ${pct(sum(docs)?sum(con)/sum(docs):0)} del importe abierto tiene al menos un contacto`,'Un seguimiento indica que se abrió el mensaje; no confirma el envío.');
+    barras(s,l.map(nom),[['Importe con seguimiento',l.map(f=>+f.seg.toFixed(3))]],[BLUE],P0,{showLegend:false,valAxisMinVal:0,valAxisMaxVal:1});
+    tres(s,[[String(con.length),'Documentos con seguimiento','De '+docs.length+' abiertos.',NAVY],[String(l.filter(f=>!f.seg).length),'Ejecutivos sin registros','Sin ningún documento seguido.',l.some(f=>!f.seg)?BAD:GOOD],[corto(sum(docs.filter(d=>!has(d.k)))),'Importe sin seguimiento','Por atender al inicio del mes.',NAVY]])}}}
+
+ /* 10. áreas de mejora */
+ const mej=[
+  ['1. Cumplimiento abajo del 80%',[...FS].filter(f=>f.ritmo<.8).sort((a,b)=>a.ritmo-b.ritmo).map(f=>[nom(f),pct(f.ritmo)+' · faltó '+corto(-f.dif)]),'¿Qué lo impidió: cartera, precio, inventario?',BLUE],
+  ['2. Bajaron más de 10 puntos',[...cae].sort((a,b)=>(a.ritmo-a.ant.ritmo)-(b.ritmo-b.ant.ritmo)).map(f=>[nom(f),pct(f.ritmo)+' contra '+pct(f.ant.ritmo)]),'¿Qué cambió respecto al mes anterior?',BLUE],
+  ['3. Cierre concentrado al final',FS.filter(f=>f.fin>.4).sort((a,b)=>b.fin-a.fin).map(f=>[nom(f),pct(f.fin)+' en los últimos días']),'¿Cómo repartir la venta a lo largo del mes?',BLUE],
+  ['4. Llamadas abajo del 80%',L.filter(f=>f.ll/f.llm<.8).sort((a,b)=>a.ll/a.llm-b.ll/b.llm).map(f=>[nom(f),pct(f.ll/f.llm)+' ('+f.ll+' de '+f.llm+')']),'¿Qué impide hacer las llamadas?',BLUE],
+  ['5. Menos clientes con compra',Q.filter(f=>f.ant.cli-f.cli>=5&&f.cli<f.ant.cli*.95).sort((a,b)=>(b.ant.cli-b.cli)-(a.ant.cli-a.cli)).map(f=>[nom(f),f.cli+' contra '+f.ant.cli]),'¿Quiénes compraron el mes pasado y este no?',BLUE],
+  ['Reconocer: cumplieron o mejoraron',FS.filter(f=>f.ritmo>=1||(f.ant&&f.ritmo>=f.ant.ritmo+.1)).sort((a,b)=>b.ritmo-a.ritmo).map(f=>[nom(f),pct(f.ritmo)+(f.ant?' ('+dpt(f.ritmo-f.ant.ritmo)+')':'')]),'¿Qué hacen que se pueda compartir?',GOOD]];
+ s=slide('Áreas de mejora para el siguiente mes',FUENTE+' Se muestran hasta 6 ejecutivos por área.');
+ mej.forEach(([t,l,q,c],i)=>{const x=0.5+(i%3)*4.15,y=0.95+Math.floor(i/3)*2.8;
+  s.addShape(p.ShapeType.roundRect,{x,y,w:4.0,h:2.65,fill:{color:TINT},line:{color:TINT},rectRadius:0.07});
+  txt(s,t,{x:x+0.15,y:y+0.1,w:3.7,h:0.28,fontSize:13,bold:true,color:c===GOOD?GOOD:NAVY});
+  if(l.length)l.slice(0,6).forEach((r,j)=>{txt(s,cut(r[0],20),{x:x+0.15,y:y+0.46+j*0.28,w:1.55,h:0.26,fontSize:10.5,bold:true});txt(s,r[1],{x:x+1.7,y:y+0.46+j*0.28,w:2.15,h:0.26,fontSize:10,color:MUT,align:'right',fit:'shrink'})});
+  else txt(s,'Sin casos este mes.',{x:x+0.15,y:y+0.5,w:3.7,h:0.3,fontSize:11,color:MUT});
+  txt(s,q,{x:x+0.15,y:y+2.25,w:3.7,h:0.3,fontSize:10.5,bold:true,color:c===GOOD?GOOD:BLUE})});
+
+ /* ficha por ejecutivo */
+ const hp=hist.length>1?hist:[];
+ Object.keys(SEGN).filter(g=>FS.some(f=>f.g===g)).forEach(g=>FS.filter(f=>f.g===g).sort((a,b)=>a.ritmo-b.ritmo).forEach(f=>{
+  s=slide(`${nom(f)}: cerró ${mes(k)} en ${pct(f.ritmo)} de su objetivo${f.ant?' ('+dpt(f.ritmo-f.ant.ritmo)+' contra '+mes(ka)+')':''}`);
+  txt(s,`${f.cod} · ${SEGN[f.g]}`,{x:9.85,y:0.38,w:3,h:0.3,fontSize:12,color:MUT,align:'right'});
+  [[corto(f.vta),'Venta del mes','Objetivo '+corto(f.o),NAVY],[pct(f.ritmo),'Cumplimiento',f.ant?Mes(ka)+': '+pct(f.ant.ritmo):'Sin mes anterior',col(f.ritmo)],
+   [(f.dif>=0?'+':'−')+corto(Math.abs(f.dif)),f.dif>=0?'Sobre objetivo':'Faltante','Contra su objetivo',f.dif>=0?GOOD:BAD],
+   [f.llm?pct(f.ll/f.llm):'—','Llamadas',f.llm?f.ll+' de '+f.llm:'No captura llamadas',f.llm?col(f.ll/f.llm):NAVY],
+   [f.asig?String(f.cli):'—','Clientes con compra',f.asig?(f.ant&&f.ant.asig?Mes(ka)+': '+f.ant.cli+' · ':'')+'de '+f.asig+' asignados':'No captura clientes',f.asig&&f.ant&&f.ant.asig&&f.cli<f.ant.cli?BAD:NAVY]]
+   .forEach((q,i)=>mini(s,0.5+i*2.49,0.88,2.34,0.84,...q));
+  const hm=hp.map(h=>{const r=filasMes(h.M).find(y=>y.cod===f.cod&&(!seg||y.g===seg));return r&&r.o>0?{k:h.k,o:r.o,v:suma(r.d.slice(0,h.c))}:null}).filter(Boolean);
+  if(hm.length>1)s.addChart(p.charts.BAR,[{name:'Objetivo',labels:hm.map(h=>Mes(h.k)),values:hm.map(h=>Math.round(h.o))},{name:'Venta',labels:hm.map(h=>Mes(h.k)),values:hm.map(h=>Math.round(h.v))}],chico('Venta contra objetivo por mes',{x:0.45,y:1.8,w:5.2,h:2.9,barDir:'col',barGrouping:'clustered',chartColors:[LBAR,BLUE],dataLabelFormatCode:'$#,##0.0,,"M"',barGapWidthPct:45}));
+  const ac=(r,len,o)=>{let t=0;return Array.from({length:D.M.hab},(_,i)=>i<len?+(t+=(r.d[i]||0)/o).toFixed(4):null)};
+  const ser=[['Meta lineal',dh.map((_,i)=>+((i+1)/D.M.hab).toFixed(4))],[Mes(k),ac(f.r,D.c,f.o)]],cs=[GOLD,BLUE];
+  if(f.rp&&f.rp.o>0){ser.push([Mes(ka),ac(f.rp,ca,f.rp.o)]);cs.push('9AA8C7')}
+  linea(s,ser,cs,dh,'Avance acumulado por día hábil (% del objetivo)',{x:hm.length>1?5.8:0.45,y:1.8,w:hm.length>1?7.05:12.4,h:2.9,valAxisLabelFormatCode:P0,catAxisLabelFrequency:2});
+  const pts=[];
+  if(f.ritmo<.8)pts.push(`Cumplimiento bajo: faltaron ${corto(-f.dif)}. Definir qué clientes o líneas explican la diferencia.`);
+  else if(f.ritmo<1)pts.push(`Quedó cerca (${pct(f.ritmo)}): faltaron ${corto(-f.dif)}. Identificar las ventas que se escaparon.`);
+  else pts.push(`Cumplió con ${corto(f.dif)} de excedente: compartir qué hizo diferente.`);
+  if(f.ant&&f.ritmo<f.ant.ritmo-.1)pts.push(`Bajó ${Math.round((f.ant.ritmo-f.ritmo)*100)} puntos contra ${mes(ka)}.`+(f.cambio?` Comparar con reserva: el renglón antes era "${f.cambio}".`:''));
+  if(f.fin>.4)pts.push(`${pct(f.fin)} de su venta llegó en los últimos días hábiles: repartir mejor la venta durante el mes.`);
+  if(f.llm&&f.ll/f.llm<.8)pts.push(`Llamadas en ${pct(f.ll/f.llm)} de la meta (${f.ll} de ${f.llm}).`);
+  if(f.asig&&f.ant&&f.ant.asig&&f.cli<f.ant.cli)pts.push(`${f.ant.cli-f.cli} clientes menos con compra que ${mes(ka)}${f.baja?' (revisar la captura)':''}.`);
+  if(cerca&&f.mp!=null&&f.mp+f.mc>0)pts.push(`Arranca el siguiente mes con ${corto(f.mp)} en prefacturas y ${corto(f.mc)} en cotizaciones abiertas.`);
+  s.addShape(p.ShapeType.roundRect,{x:0.5,y:4.85,w:12.35,h:1.6,fill:{color:TINT},line:{color:TINT},rectRadius:0.07});
+  txt(s,'Qué revisar',{x:0.7,y:4.92,w:4,h:0.28,fontSize:12,bold:true,color:NAVY});
+  txt(s,pts.slice(0,5).map((t,i,a)=>({text:t,options:{bullet:true,breakLine:i<a.length-1}})),{x:0.7,y:5.22,w:11.95,h:1.2,fontSize:11.5,paraSpaceAfter:3,fit:'shrink'})}));
+
+ /* compromisos */
+ const pend=[...FS].sort((a,b)=>a.ritmo-b.ritmo).filter(f=>f.ritmo<1);
+ for(let i=0;i<Math.max(1,Math.ceil(pend.length/9));i++){const l=pend.slice(i*9,i*9+9);
+  s=slide('Compromisos para el siguiente mes'+(pend.length>9?` (${i+1} de ${Math.ceil(pend.length/9)})`:''),'Completar en la junta: una acción concreta, con fecha y responsable, por cada ejecutivo que no llegó a su objetivo.');
+  tabla(s,[[hd('Ejecutivo','left'),hd('Cumplimiento'),hd('Faltó'),hd('Compromiso','left'),hd('Fecha'),hd('Seguimiento','left')],...(l.length?l:[null]).map(f=>f?[ce(nom(f),{align:'left',bold:true}),pcell(f.ritmo),ce(corto(-f.dif)),ce('',{align:'left'}),ce(''),ce('',{align:'left'})]:[ce('Todos cumplieron su objetivo.',{align:'left',bold:true}),ce(''),ce(''),ce(''),ce(''),ce('')])],0.5,1.05,[2.3,1.3,1.15,4.4,1.2,2.0],0.52)}
+
+ /* notas */
+ const notas=[`Cumplimiento: venta del mes contra su objetivo${parcial?' proporcional a los días hábiles transcurridos (el mes aún está en curso)':''}.`,
+  `Mes anterior: ${ka?mes(ka)+(A&&ca<A.M.hab?' al mismo día hábil':' completo'):'sin dato'}.`,
+  cerca?`Las cotizaciones y prefacturas son al ${largo(fq)}; confirmar que sigan pendientes.`:'No se muestran cotizaciones ni prefacturas porque el archivo cargado no corresponde al cierre de este mes.',
+  cerca&&!SG?'Esta presentación no incluye los seguimientos del equipo.':'',
+  ...FS.filter(f=>f.cambio).map(f=>`Comparar con reserva a ${nom(f)}: el mes anterior el renglón se llamaba "${f.cambio}".`),
+  ...FS.filter(f=>f.baja).map(f=>`Revisar la captura de ${nom(f)}: el acumulado de clientes con compra baja de un día a otro.`)].filter(Boolean);
+ s=slide('Cómo leer las cifras y qué revisar');
+ txt(s,notas.map((t,i)=>({text:t,options:{bullet:true,breakLine:i<notas.length-1}})),{x:0.5,y:1.15,w:12.35,h:5.1,fontSize:14,paraSpaceAfter:8,fit:'shrink'});
+ return guardarPpt(p,`Cierre_de_mes_LLYASA_${Mes(k)}_${anio}${seg?'_'+SEGN[seg]:''}.pptx`).then(()=>toast('Presentación descargada'));
+}
+
 const ejSel=$('#ej');
 function opciones(){const v=ejSel.value||store.get('ej','');ejSel.innerHTML='<option value="">Todo el equipo</option>'+EJ.map(e=>`<option value="${e}">${esc(quien(e))}</option>`).join('');ejSel.value=v}
 ejSel.onchange=()=>{store.set('ej',ejSel.value);F.suc='';lim=40;render()};
@@ -677,7 +919,7 @@ function render(){
  $('#pie').textContent=(regOk()?'Los checks y estados se comparten con el equipo; los contactos se guardan solo en este navegador.':'Por ahora los checks, estados y contactos se guardan en cada navegador.')+' El check indica que se abrió el mensaje; no confirma el envío.';
  $('#bar').hidden=!c||tab==='U'||tab==='R';
  if(!tab){$('#view').innerHTML='<div class="card"><h2>Todavía no hay cotizaciones publicadas</h2><p class="note">Tu coordinador publicará el primer corte.</p></div>';return}
- ({C:lista,P:lista,K:comparativo,R:reunion,A:coord,U:actualizar})[tab]();
+ ({C:lista,P:lista,K:comparativo,R:reunion,A:()=>{coord();graficasCoord()},U:actualizar})[tab]();
 }
 const GR={pre:['Pasaron a prefactura','Avanzaron en la venta'],sigue:['Siguen cotizadas','Pendientes de cerrar'],psigue:['Siguen en prefactura','Pendientes de facturar'],salio:['Cotizaciones que ya no aparecen','Confirmar: facturada o cancelada'],psalio:['Prefacturas que ya no aparecen','Confirmar: facturada o cancelada'],nueva:['Cotizaciones nuevas','Entraron en este corte']};
 function comparativo(){
