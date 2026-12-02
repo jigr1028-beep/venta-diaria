@@ -79,6 +79,8 @@ table.cruce th,table.cruce td{padding:7px 8px}td.ok{color:var(--green);font-weig
 .gcs{display:flex;gap:6px;align-items:flex-end;height:170px;padding-top:4px}.gc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .gc-b{display:flex;flex-direction:column;width:100%;max-width:34px;gap:2px;min-height:0}.gc-b i{display:block;border-radius:3px}.gc-n{font-size:11px;color:var(--ink2)}.gc-d{font-size:10px;color:var(--ink2);margin-top:4px}
 @media(max-width:640px){.gr-row{grid-template-columns:100px 1fr;row-gap:0}.gr-v{grid-column:1/3;padding-left:2px}.gcs{gap:2px}.gc-d{font-size:8px}.gc-n{font-size:9px}.gr .tiles{grid-template-columns:1fr 1fr}}
+.send.cierre{border-style:dashed}.send.cierre.done{border-style:solid}
+.gr .tabla{overflow-x:auto}.gr table{width:100%;border-collapse:collapse;font-size:13px}.gr th,.gr td{padding:7px 9px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}.gr th{font-size:12px;color:var(--ink2);border-top:0}.gr .n{text-align:right;font-variant-numeric:tabular-nums}
 </style></head><body>
 <header class="site"><div class="in"><img class="logo" alt="LLYASA Llantas + Taller" src="data:image/png;base64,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"><nav class="navs" id="tabs" aria-label="Secciones"></nav></div></header>
 <main><h1>Cotizaciones y prefacturas</h1><div class="sub" id="sub"></div><div class="bar" id="bar" hidden><label>Ejecutivo<select id="ej"></select></label></div><div id="view"></div>
@@ -181,7 +183,7 @@ const AGES={'':'Toda antigüedad','0':'0 a 3 días','1':'4 a 7 días','2':'8 a 1
 const age=d=>d<=3?0:d<=7?1:d<=15?2:3;
 let tab='C',lim=40,F={q:'',age:'',seg:'',min:'0',suc:'',est:'',ord:'imp'};
 function lista(){
- const base=mine(tab),sin=base.filter(r=>!has(r.k)),con=base.filter(r=>has(r.k)),pri=sin.filter(r=>r.imp>=20000),gan=base.filter(r=>st(r.k).estado==='Ganada');
+ const base=mine(tab),sin=base.filter(r=>!has(r.k)&&st(r.k).estado!=='Ganada'),con=base.filter(r=>has(r.k)||st(r.k).estado==='Ganada'),pri=sin.filter(r=>r.imp>=20000),gan=base.filter(r=>st(r.k).estado==='Ganada');
  const sucs=[...new Set(base.map(r=>r.suc))].sort();
  const opt=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('');
  const nom=tab==='C'?'cotizaciones':'prefacturas';
@@ -190,7 +192,7 @@ function lista(){
  <div class="tile"><span>Importe en ${nom}</span><b>${money(sum(base))}</b><em>${base.length} documentos</em></div>
  <div class="tile"><span>Con seguimiento</span><b>${sum(base)?Math.round(sum(con)/sum(base)*100):0}%</b><em>${con.length} de ${base.length} · ${money(sum(con))}</em></div>
  <button class="tile" id="goPri"><span>Prioridad: $20 mil o más sin seguimiento</span><b>${pri.length}</b><em>${money(sum(pri))} · clic para verlas</em></button>
- <div class="tile"><span>Marcadas como ganadas</span><b>${money(sum(gan))}</b><em>${gan.length} documentos</em></div></div>
+ <div class="tile"><span>Cerradas (marcadas por ti)</span><b>${money(sum(gan))}</b><em>${gan.length} de ${base.length} · ${sum(base)?Math.round(sum(gan)/sum(base)*100):0}% del importe</em></div></div>
  <div class="filters"><input id="q" type="search" placeholder="Buscar cliente, folio o referencia" value="${esc(F.q)}">
  <select data-f="seg">${opt({'':'Todo seguimiento',sin:'Sin seguimiento',Correo:'Por correo',WhatsApp:'Por WhatsApp'},F.seg)}</select>
  <select data-f="est">${opt({'':'Todos los estados',...Object.fromEntries(ESTADOS.map(e=>[e,e]))},F.est)}</select>
@@ -212,7 +214,7 @@ function filas(){
  $('#res').innerHTML=`<p class="note">${r.length} resultados · ${money(sum(r))}</p><div class="list"><div class="row head"><div>Cliente</div><div>Antigüedad</div><div class="num">Importe</div><div>Dar seguimiento</div><div>Estado</div></div>${r.slice(0,lim).map(x=>`<div class="row">
  <div class="cli"><b title="${esc(x.cli)}">${esc(x.cli)}</b><small title="${esc(x.ref)}">${esc(x.folio)} · ${x.fecha} · ${esc(x.ref)}</small><small>${ejSel.value?'':esc(quien(x.ej))+' · '}${esc(x.suc)} · <a data-open="${esc(x.k)}" tabindex="0">Ver mensaje y contacto</a> ${x.imp>=20000?'<span class="pill pri">Prioridad</span>':''} ${x.dup?'<span class="pill dup" title="Mismo cliente e importe en otro folio">Posible duplicada</span>':''}</small></div>
  <div><span class="pill a${age(x.dias)}">${x.dias} ${x.dias===1?'día':'días'}</span></div><div class="num"><b>${money2(x.imp)}</b></div>
- <div class="acts">${btn(x,'Correo')}${btn(x,'WhatsApp')}</div>
+ <div class="acts">${btn(x,'Correo')}${btn(x,'WhatsApp')}${cerrar(x)}</div>
  <select data-est="${esc(x.k)}" aria-label="Estado">${ESTADOS.map(e=>`<option ${st(x.k).estado===e?'selected':''}>${e}</option>`).join('')}</select></div>`).join('')||'<div class="empty">No hay documentos con estos filtros.</div>'}</div>${r.length>lim?`<button class="more" id="more">Ver más (${r.length-lim} restantes)</button>`:''}`;
  if($('#more'))$('#more').onclick=()=>{lim+=40;filas()};
 }
@@ -284,7 +286,7 @@ function reconstruir(){
  for(const x of[...todos.values()].sort((a,b)=>a.t-b.t)){
   const s=R[x.k]||(R[x.k]={log:[],estado:'Pendiente'});
   if(x.a==='Correo'||x.a==='WhatsApp'){s.log.push({id:x.id,m:x.a,ts:x.t,f:fechaCorta(x.t)});if(s.estado==='Pendiente')s.estado='En seguimiento'}
-  else if(x.a==='estado')s.estado=x.v;
+  else if(x.a==='estado'){s.estado=x.v;s.cierre=x.v==='Ganada'||x.v==='Perdida'?{f:fechaCorta(x.t)}:null}
   else if(x.a==='quitar'){s.log=s.log.filter(l=>l.id!==x.v);if(!s.log.length&&s.estado==='En seguimiento')s.estado='Pendiente'}}
  return R;
 }
@@ -422,7 +424,7 @@ function cruce(){
   const p=A&&filasMes(A).find(y=>y.cod===r.cod);
   if(p){x.rp=p;x.ant=indicadores(p,A,calA,ca);x.cambio=p.n.replace(/\s/g,'')!==r.n.replace(/\s/g,'')?p.n:''}
   x.falta=Math.max(0,x.o-x.vta);
-  const abiertas=t=>ALL[t].filter(d=>d.ej===r.cod&&st(d.k).estado!=='Perdida');
+  const abiertas=t=>ALL[t].filter(d=>d.ej===r.cod&&st(d.k).estado!=='Perdida'&&st(d.k).estado!=='Ganada');
   x.P=abiertas('P');x.C=abiertas('C');x.G=x.C.filter(d=>d.imp>=20000);
   x.mp=sum(x.P);x.mc=sum(x.C);x.mg=sum(x.G);
   const docs=[...x.P,...x.C];x.seg=sum(docs)?sum(docs.filter(d=>has(d.k)))/sum(docs):null;
@@ -493,6 +495,23 @@ function reunion(){
 }
 
 /* Gráficas de seguimiento para la pestaña Coordinación */
+/* conversión: lo marcado como cerrado contra lo cotizado en el mes, y lo que salió del reporte sin confirmar */
+let convSel='';const mesNombre=k=>new Date(k+'-15T12:00:00').toLocaleDateString('es-MX',{month:'long'});
+function convMes(){
+ const c=actual(),M=new Map();
+ DB.cortes.forEach(x=>['C','P'].forEach(t=>x[t].forEach(r=>{if(!EJ.includes(r[6]))return;const d=M.get(r[0])||{ks:[],folio:r[0]};if(!d.ks.includes(t+r[0]))d.ks.push(t+r[0]);Object.assign(d,{ej:r[6],imp:r[7],fecha:r[1],cli:r[3]});M.set(r[0],d)})));
+ const todos=[...M.values()],meses=[...new Set(todos.map(d=>String(d.fecha).slice(0,7)))].sort().reverse(),cnt=m=>todos.filter(d=>String(d.fecha).slice(0,7)===m).length;
+ const mes=meses.includes(convSel)?convSel:(cnt(c.f.slice(0,7))>=20?c.f.slice(0,7):meses.find(m=>cnt(m)>=20)||meses[0]);
+ const hoy=new Set([...c.C,...c.P].map(r=>r[0])),docs=todos.filter(d=>String(d.fecha).slice(0,7)===mes);
+ docs.forEach(d=>{const e=d.ks.map(k=>st(k).estado);d.est=e.includes('Ganada')?'cer':e.includes('Perdida')?'per':hoy.has(d.folio)?'ab':'sal'});
+ return{mes,meses,docs,cortes:DB.cortes.length}}
+document.addEventListener('change',e=>{if(e.target.id==='convmes'){convSel=e.target.value;render()}});
+function conversionCard(){
+ const X=convMes(),T=(l,e)=>l.filter(d=>d.est===e),$$=l=>l.reduce((a,d)=>a+d.imp,0),pc=(a,b)=>b?Math.round(a/b*100):0;
+ const fila=(n,l,b)=>{const ce=T(l,'cer'),sa=T(l,'sal'),ab=T(l,'ab'),pe=T(l,'per');return`<tr ${b?'style="font-weight:700"':''}><td>${n}</td><td class="n">${money($$(l))}</td><td class="n">${money($$(ce))}</td><td class="n"><b>${pc($$(ce),$$(l))}%</b></td><td class="n">${ce.length} de ${l.length}</td><td class="n">${money($$(ab))}</td><td class="n" ${sa.length?'style="color:#8a5a00;font-weight:600"':''}>${money($$(sa))}${sa.length?' · '+sa.length:''}</td><td class="n">${money($$(pe))}</td></tr>`};
+ const rows=EJ.map(e=>[e,X.docs.filter(d=>d.ej===e)]).filter(x=>x[1].length).sort((a,b)=>pc($$(T(b[1],'cer')),$$(b[1]))-pc($$(T(a[1],'cer')),$$(a[1])));
+ return `<div class="card"><h2>Conversión de lo cotizado <select id="convmes" aria-label="Mes">${X.meses.map(m=>`<option value="${m}" ${m===X.mes?'selected':''}>${mesNombre(m)} ${m.slice(0,4)}</option>`).join('')}</select></h2><p class="note">Documentos con fecha de ese mes vistos en ${X.cortes} ${X.cortes===1?'corte':'cortes'}. <b>Conversión</b> = importe marcado como Cerrado entre importe cotizado. <b>Salieron sin confirmar</b> = ya no están en el último corte y nadie marcó Cerrada ni Perdida: preguntar al ejecutivo.</p>
+ <div class="tabla"><table><tr><th>Ejecutivo</th><th class="n">Cotizado</th><th class="n">Cerrado</th><th class="n">Conversión</th><th class="n">Cerradas</th><th class="n">Siguen abiertas</th><th class="n">Salieron sin confirmar</th><th class="n">Perdidas</th></tr>${rows.map(([e,l])=>fila(esc(firma(e)||e),l)).join('')}${fila('Equipo',X.docs,1)}</table></div></div>`}
 function graficasCoord(){
  const docs=[...ALL.C,...ALL.P],est=r=>st(r.k).estado;
  const SEG=[['Ganada','Ganada','#12784a'],['Perdida','Perdida','#b3261e'],['Seguimiento','En seguimiento','#0652ca'],['Sin','Sin seguimiento','#c9ced8']];
@@ -520,6 +539,7 @@ function graficasCoord(){
  <div class="tile"><span>Seguimientos, últimos 7 días</span><b>${sem}</b><em>correos y WhatsApp</em></div></div>
  <div class="card"><h2>Estado del importe por ejecutivo</h2><p class="note">Largo de la barra = importe de cotizaciones y prefacturas. Primero quien más tiene sin seguimiento. Clic para ver su cartera.</p>
  <div class="gr-lg">${SEG.map(([k,n,c])=>lg(c,n)).join('')}</div>${barras||'<p class="empty">Sin documentos.</p>'}</div>
+ ${conversionCard()}
  <div class="card"><h2>Seguimientos por día (últimos 14 días)</h2>
  <div class="gr-lg">${lg('#0652ca','Correo')}${lg('#fab219','WhatsApp')}</div>
  ${log.length?`<div class="gcs">${col}</div>`:'<p class="empty">Aún no hay seguimientos marcados.</p>'}</div></div>`;
@@ -829,7 +849,7 @@ function cierreMes(k){
 
  /* 9. lo abierto al cierre */
  const fq=actual().f,dq=new Date(fq+'T12:00:00'),cerca=Math.abs(dq-ult)<=7*864e5;
- const ab=t=>c=>ALL[t].filter(d=>d.ej===c&&st(d.k).estado!=='Perdida');
+ const ab=t=>c=>ALL[t].filter(d=>d.ej===c&&st(d.k).estado!=='Perdida'&&st(d.k).estado!=='Ganada');
  if(cerca){FS.forEach(f=>{f.P=ab('P')(f.cod);f.C=ab('C')(f.cod);f.mp=sum(f.P);f.mc=sum(f.C);f.seg=sum([...f.P,...f.C])?sum([...f.P,...f.C].filter(d=>has(d.k)))/sum([...f.P,...f.C]):null});
   const po=[...FS].sort((a,b)=>(b.mp+b.mc)-(a.mp+a.mc)),mp=suma(FS.map(f=>f.mp)),mc=suma(FS.map(f=>f.mc));
   s=slide(`Arrancamos el siguiente mes con ${corto(mp+mc)} abiertos en prefacturas y cotizaciones`,`Cotizaciones y prefacturas al ${largo(fq)}; las marcadas como perdidas no cuentan. Confirmar cuáles siguen pendientes.`);
@@ -973,8 +993,8 @@ const taps=[];
 document.addEventListener('click',e=>{
  if(e.target.closest('h1')&&!bloqueado){const n=Date.now();taps.push(n);while(taps.length&&n-taps[0]>1500)taps.shift();
   if(taps.length>=3){taps.length=0;admin=!admin;if(admin&&!actual())tab='U';render();toast(admin?'Modo coordinación activado':'Modo coordinación oculto');return}}
- const el=e.target.closest('[data-tab],[data-send],[data-open],[data-ej],[data-grupo],[data-quitar]');if(!el)return;const d=el.dataset;
- if(d.tab){tab=d.tab;lim=40;F.suc='';render()}else if(d.send)send(d.k,d.send);else if(d.open)openD(d.open);else if(d.grupo){grupo=d.grupo;comparativo()}
+ const el=e.target.closest('[data-tab],[data-send],[data-cerrar],[data-open],[data-ej],[data-grupo],[data-quitar]');if(!el)return;const d=el.dataset;
+ if(d.tab){tab=d.tab;lim=40;F.suc='';render()}else if(d.send)send(d.k,d.send);else if(d.cerrar)cerrarDoc(d.cerrar);else if(d.open)openD(d.open);else if(d.grupo){grupo=d.grupo;comparativo()}
  else if(d.quitar){DB.cortes=DB.cortes.filter(c=>c.f!==d.quitar);dirty=true;preparar();render()}
  else if(d.ej){ejSel.value=d.ej;store.set('ej',d.ej);tab='C';F.suc='';render();scrollTo(0,0)}});
 document.addEventListener('input',e=>{const f=e.target.dataset.firma;if(f){DB.names[f]=e.target.value;dirty=true;opciones();document.querySelectorAll(`[data-nom="${f}"]`).forEach(n=>n.textContent=quien(f))}});
@@ -996,5 +1016,9 @@ async function boot(){
  $('#gate').onsubmit=async e=>{e.preventDefault();$('#err').textContent='Abriendo…';try{await abrir($('#pw').value)}catch(x){$('#err').textContent='Clave incorrecta.'}};
 }
 boot();
+
+/* check de operación cerrada (el ejecutivo confirma; útil con clientes que compran por portal) */
+const cerrar=x=>{const s=st(x.k),c=s.estado==='Ganada';return `<button class="send cierre ${c?'done':''}" data-cerrar="${esc(x.k)}" title="${c?'Operación cerrada. Clic para reabrirla':'Marcar si la operación ya se cerró (por ejemplo, en el portal del cliente)'}">${c?'☑':'☐'} Cerrada${c&&s.cierre?`<small>${s.cierre.f}</small>`:''}</button>`};
+function cerrarDoc(k){const s=st(k),x=BY[k];if(!x)return;emit(k,x.ej,'estado',s.estado==='Ganada'?(s.log.length?'En seguimiento':'Pendiente'):'Ganada');render()}
 
 </script></body></html>
