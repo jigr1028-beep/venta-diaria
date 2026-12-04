@@ -113,9 +113,11 @@ table.cfg td{padding:6px}table.cfg th:nth-child(3),table.cfg td:nth-child(3){tex
 @media (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.hide-s{display:none}.kpi .v{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
-.medal{font-size:15px;margin-right:2px}.pick{cursor:pointer}.pick:hover td{background:var(--soft)}.pick.on td{background:var(--s1t)}.pick.on td:first-child{box-shadow:inset 3px 0 0 var(--s1)}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:3px 6px 3px 12px;font-size:13px}.chip button{border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1;color:var(--muted);padding:0 4px}.chip button:hover{color:var(--crit)}:root{--dwt:#8a5a00;--dwb:rgba(250,178,25,.22)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dwt:#f0c24a}}
-:root[data-theme="dark"]{--dwt:#f0c24a}
+.medal{font-size:15px;margin-right:2px}.pick{cursor:pointer}.pick:hover td{background:var(--soft)}.pick.on td{background:var(--s1t)}.pick.on td:first-child{box-shadow:inset 3px 0 0 var(--s1)}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:3px 6px 3px 12px;font-size:13px}.chip button{border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1;color:var(--muted);padding:0 4px}.chip button:hover{color:var(--crit)}:root{--cot:#0b8f8a;--cotbg:rgba(11,143,138,.14);--kt:rgba(6,82,202,.07);--dwt:#8a5a00;--dwb:rgba(250,178,25,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dwt:#f0c24a;--cot:#3cc4bd;--cotbg:rgba(60,196,189,.16);--kt:rgba(120,160,255,.09)}}
+:root[data-theme="dark"]{--dwt:#f0c24a;--cot:#3cc4bd;--cotbg:rgba(60,196,189,.16);--kt:rgba(120,160,255,.09)}
+.kpi{background:linear-gradient(0deg,var(--surface),var(--kt))}.dx-pc,.dx-k{background:linear-gradient(0deg,var(--surface),var(--kt))}
+.kpi.cz{grid-column:1/-1;border:2px solid var(--cot);background:linear-gradient(0deg,var(--surface),var(--cotbg))}.kpi.cz .czr{display:flex;gap:6px 26px;flex-wrap:wrap;margin-top:6px}.kpi.cz .czr span{display:block;font-size:11.5px;color:var(--muted)}.kpi.cz .czr b{font-size:20px;font-weight:600}
 .dx-bar{display:flex;gap:14px 22px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
 .dx-field{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
 .dx-field select,.dx-field input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--ink)}.dx-field input{width:80px}
@@ -607,6 +609,7 @@ const lmD=(L,n)=>Math.ceil(L.m*lw(n)-1e-9);
 const lmCum=(L,n)=>{let s=0;for(let i=1;i<=n;i++)s+=lmD(L,i);return s};
 const hasCalls=r=>!!(r.ll&&r.ll.m>0);
 const hasCli=r=>!!(r.cl&&r.cl.asig>0);
+const hasCz=r=>!!(r.cz&&(r.cz.n.some(v=>v>0)||r.cz.m.some(v=>v>0)));
 
 const MCOL=['#2a78d6','#eb6834','#7b4fd1','#1baf7a','#d6336c','#b58900','#0ca5b0','#6b7480'];
 function selList(){return (st.msel||[]).map(k=>{const [sid,i]=k.split(':'),s=SEGS.find(x=>x.id===sid),r=s&&s.rows[+i];return r?{s,r,key:k}:null}).filter(Boolean)}
@@ -673,8 +676,10 @@ function kpisSel(){
   const t3=L?(()=>{const ac=L.d.slice(0,st.cut).reduce((a,q)=>a+(q||0),0),mes=lmCum(L,HAB),esp=lmCum(L,st.cut);return k('Llamadas del mes · día '+st.cut,ac.toLocaleString('es-MX')+' <span style="font-size:15px;color:var(--muted)">de '+mes.toLocaleString('es-MX')+'</span>',pc(ac/mes,1)+' de su meta del mes · hoy '+hoy+' de '+lmD(L,st.cut),ac>=esp?'pos':'neg')})():k('Venta del día '+st.cut+' · '+dlab(st.cut),mm(c.last),pc(c.pl)+' del objetivo diario ('+mm(c.od)+')');
   return `<div class="kpis">${k('Venta acumulada',mm(c.acum),'de '+mm(r.o)+' · '+pc(c.pm,1)+' del objetivo')}
   ${k('Contra el ritmo',(c.dif<0?'−':'+')+mm(Math.abs(c.dif)),'objetivo a hoy '+mm(c.oa)+' · cumplimiento '+pc(c.ritmo,1),c.dif<0?'neg':'pos')}
-  ${t3}${t4}</div>`
+  ${t3}${t4}${hasCz(r)?czCard(r):''}</div>`
 }
+function czCard(r){const cut=st.cut,n=r.cz.n.slice(0,cut),mo=r.cz.m.slice(0,cut),tn=n.reduce((a,v)=>a+(v||0),0),tm=mo.reduce((a,v)=>a+(v||0),0),acum=sumTo(r,cut),best=Math.max(0,...mo.map(v=>v||0)),sin=Array.from({length:cut},(_,i)=>i).filter(i=>!((r.cz.n[i]||0)>0||(r.cz.m[i]||0)>0)).length;
+  return `<div class="kpi cz"><div class="l">Cotizaciones del mes · día ${cut}</div><div class="czr"><div><span>Cotizado</span><b>${mm(tm)}</b></div><div><span>Número de cotizaciones</span><b>${tn}</b></div><div><span>Vendido / cotizado</span><b>${tm?pc(acum/tm):'—'}</b></div><div><span>Promedio por día</span><b>${money(tm/cut)}</b></div></div><div class="n">Hoy: ${r.cz.n[cut-1]||0} cotizaciones por ${money(r.cz.m[cut-1]||0)}. Mejor día: ${money(best)}. Días sin cotizar: ${sin}.</div></div>`}
 function selGeom(){
   const {s,r,ty}=selRow(),cm=st.cm,L=ty&&hasCalls(r)?r.ll:null,calls=!!L&&st.calls!==false,cli=hasCli(r)&&st.cli!==false;
   const W=760,H=190,m={l:50,r:cm==='acum'?150:(calls?62:10),t:12,b:24};
@@ -724,10 +729,16 @@ function chartSel(){
   }
   g+=`<line id="xhs" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink2)" visibility="hidden"/><rect id="hits" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
   const tg=`<div class="seg sm" role="group">${[['dia','Venta por día'],['acum','Avance acumulado']].map(([id,n])=>`<button data-cm="${id}" aria-pressed="${cm===id}">${n}</button>`).join('')}</div>`;
-  const chip=(L?`<button class="btn ghost" data-calls="1" style="padding:4px 10px">${calls?'☑':'☐'} Llamadas</button>`:'')+(hasCli(r)?`<button class="btn ghost" data-cli="1" style="padding:4px 10px">${st.cli!==false?'☑':'☐'} Clientes</button>`:'');
+  const chip=(L?`<button class="btn ghost" data-calls="1" style="padding:4px 10px">${calls?'☑':'☐'} Llamadas</button>`:'')+(hasCz(r)?`<button class="btn ghost" data-cz="1" style="padding:4px 10px;border-color:var(--cot)">${st.cz!==false?'☑':'☐'} Cotizaciones</button>`:'')+(hasCli(r)?`<button class="btn ghost" data-cli="1" style="padding:4px 10px">${st.cli!==false?'☑':'☐'} Clientes</button>`:'');
   return `<div class="panel chartp"><div class="cols2" style="margin-bottom:4px"><h2><span class="gname"><i class="dot" style="background:${col}"></i>${r.n}</span> <span style="font-weight:400;color:var(--muted)">· ${cm==='dia'?'venta por día contra su objetivo diario':'avance acumulado contra su objetivo del mes'}</span></h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${chip}${tg}<button class="btn ghost" data-clear="1" style="padding:4px 10px">Ver todos</button></div></div>
-  <div class="legend">${leg}</div><div class="chartbox" id="cb"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="tip" id="tip" hidden></div></div></div>`
+  <div class="legend">${leg}</div><div class="chartbox" id="cb"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="tip" id="tip" hidden></div></div>${cm==='dia'&&hasCz(r)&&st.cz!==false?czStrip(G):''}</div>`
 }
+function czStrip(G){const {r,W,m,iw}=G,cut=st.cut,Hs=118,t=22,b=22,ih=Hs-t-b,X=d=>m.l+d/HAB*iw,bw=iw/HAB,vals=Array.from({length:cut},(_,i)=>r.cz.m[i]||0),mx=Math.max(1,...vals)*1.18,Y=v=>t+ih-v/mx*ih,step=[1e4,2e4,25e3,5e4,1e5,2e5,25e4,5e5,1e6].find(x=>mx/x<=3)||1e6,fl=v=>v>=1e6?'$'+(v/1e6)+' M':'$'+Math.round(v/1e3)+'k';
+  let g=`<text x="${m.l}" y="13" font-size="12" font-weight="700" fill="var(--cot)">Cotizado por día (número de cotizaciones sobre cada barra)</text>`;
+  for(let v=0;v<=mx;v+=step)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fl(v)}</text>`;
+  for(let d=5;d<=HAB;d+=5)g+=`<text x="${X(d-.5)}" y="${Hs-6}" text-anchor="middle" font-size="11" fill="var(--muted)">${d}</text>`;
+  vals.forEach((v,i)=>{const n=r.cz.n[i]||0;g+=`<rect x="${X(i)+bw*.15}" y="${Y(v)}" width="${bw*.7}" height="${Math.max(0,Y(0)-Y(v))}" rx="2" fill="var(--cot)" opacity=".85"><title>${dlab(i+1)}: ${n} cotizaciones por ${money(v)}</title></rect>`+(n?`<text x="${X(i)+bw/2}" y="${Y(v)-4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cot)">${n}</text>`:'')});
+  return `<svg class="chart" viewBox="0 0 ${W} ${Hs}" role="img" aria-label="Cotizado por día" style="margin-top:6px">${g}</svg>`}
 function bindSel(){
   const hit=$('#hits');if(!hit||!st.sel||!selRow())return;
   const G=selGeom(),{r,L,cm,m,iw,W}=G,svg=hit.ownerSVGElement,cb=$('#cb'),tip=$('#tip'),xh=$('#xhs'),cut=st.cut,od=r.o/HAB;
@@ -794,12 +805,12 @@ function captura(){
     const prev=sumTo(r,day-1),v=r.d[day-1],od=r.o/HAB;
     return `<tr data-i="${i}" data-prev="${prev}"><td class="name">${r.n}</td><td>${money(od)}</td><td>${money(prev)}</td>
     <td><input class="num cap" id="cap${i}" inputmode="decimal" value="${v===null?'':Math.round((prev+v)*100)/100}" placeholder="Acumulado CRM" aria-label="Acumulado CRM ${r.n}"></td>
-    <td class="vd">—</td><td class="pd">—</td><td class="sd"></td>${hasX(s)?`<td><input class="num capll" inputmode="numeric" value="${r.ll&&r.ll.d[day-1]!=null?r.ll.d[day-1]:''}" placeholder="Llamadas" aria-label="Llamadas del día ${r.n}" style="width:90px"></td><td><input class="num capcl" inputmode="numeric" value="${r.cl&&r.cl.d[day-1]!=null?r.cl.d[day-1]:''}" placeholder="Acum. mes" aria-label="Clientes con compra ${r.n}" style="width:90px"></td>`:''}</tr>`}).join('');
+    <td class="vd">—</td><td class="pd">—</td><td class="sd"></td>${hasX(s)?`<td><input class="num capll" inputmode="numeric" value="${r.ll&&r.ll.d[day-1]!=null?r.ll.d[day-1]:''}" placeholder="Llamadas" aria-label="Llamadas del día ${r.n}" style="width:90px"></td><td><input class="num capcl" inputmode="numeric" value="${r.cl&&r.cl.d[day-1]!=null?r.cl.d[day-1]:''}" placeholder="Acum. mes" aria-label="Clientes con compra ${r.n}" style="width:90px"></td>`:''}<td><input class="num capcn" inputmode="numeric" value="${r.cz&&r.cz.n[day-1]!=null?r.cz.n[day-1]:''}" placeholder="Número" aria-label="Cotizaciones del día ${r.n}" style="width:80px"></td><td><input class="num capcm" inputmode="decimal" value="${r.cz&&r.cz.m[day-1]!=null?r.cz.m[day-1]:''}" placeholder="$ del día" aria-label="Monto cotizado del día ${r.n}" style="width:110px"></td></tr>`}).join('');
   return `<div class="bar"><div class="seg" role="group" aria-label="Segmento a capturar">${SEGS.map(x=>`<button data-capseg="${x.id}" aria-pressed="${x.id===st.capSeg}"><span class="dot" style="background:${x.c}"></span>${x.name}</button>`).join('')}</div>
    <label class="field">Día hábil <select id="capday">${Array.from({length:HAB},(_,i)=>`<option value="${i+1}" ${i+1===day?'selected':''}>Día hábil ${i+1} · ${dlab(i+1,1)}</option>`).join('')}</select></label></div>
-   <div class="note">Captura el <b>acumulado del mes</b> que te da el CRM. La venta del día se calcula sola restando el acumulado del día anterior. Los números del día ${day} ya están cargados para que veas la resta.${hasX(s)?' En este segmento captura también las <b>llamadas del día</b> (total de ese día) y los <b>clientes con compra</b> (acumulado del mes).':''}</div>
-   <div class="panel"><div class="scroll"><table><thead><tr><th>Ejecutivo</th><th>Obj. diario</th><th>Acumulado día ${day-1}</th><th>Acumulado CRM día ${day} (${dlab(day,1)})</th><th>Venta del día</th><th>% obj. diario</th><th>Revisión</th>${hasX(s)?'<th>Llamadas del día</th><th>Clientes con compra (acum. mes)</th>':''}</tr></thead><tbody>${rows}
-   <tr class="tot"><td>Total ${s.name}</td><td id="tod"></td><td id="tprev"></td><td id="tacum"></td><td id="tvd"></td><td id="tpd"></td><td></td>${hasX(s)?'<td></td><td></td>':''}</tr></tbody></table></div>
+   <div class="note">Captura el <b>acumulado del mes</b> que te da el CRM. La venta del día se calcula sola restando el acumulado del día anterior. Los números del día ${day} ya están cargados para que veas la resta.${hasX(s)?' En este segmento captura también las <b>llamadas del día</b> (total de ese día) y los <b>clientes con compra</b> (acumulado del mes).':''} En las dos últimas columnas captura las <b>cotizaciones del día</b>: cuántas fueron y el monto total cotizado ese día (no acumulado). Déjalas en blanco si ese día no se cotizó.</div>
+   <div class="panel"><div class="scroll"><table><thead><tr><th>Ejecutivo</th><th>Obj. diario</th><th>Acumulado día ${day-1}</th><th>Acumulado CRM día ${day} (${dlab(day,1)})</th><th>Venta del día</th><th>% obj. diario</th><th>Revisión</th>${hasX(s)?'<th>Llamadas del día</th><th>Clientes con compra (acum. mes)</th>':''}<th>Cotizaciones del día (número)</th><th>Monto cotizado del día ($)</th></tr></thead><tbody>${rows}
+   <tr class="tot"><td>Total ${s.name}</td><td id="tod"></td><td id="tprev"></td><td id="tacum"></td><td id="tvd"></td><td id="tpd"></td><td></td>${hasX(s)?'<td></td><td></td>':''}<td></td><td></td></tr></tbody></table></div>
    <div class="cols2" style="margin:14px 0 0"><span class="hint" id="capmsg" style="margin:0"></span><div style="display:flex;gap:8px"><button class="btn ghost" id="capclr">Limpiar día</button><button class="btn" id="capsave">Guardar día ${day} (${dlab(day)})</button></div></div></div>`
 }
 function capRecalc(){
@@ -823,6 +834,7 @@ function capRecalc(){
     if(va!==''&&!(parseFloat(va)>=0)){a.classList.add('bad');bad++}
     if(vb!==''&&(!(parseFloat(vb)>=0)||(r.cl&&r.cl.asig>0&&parseFloat(vb)>r.cl.asig))){b.classList.add('bad');bad++}
   });
+  document.querySelectorAll('#view tr[data-i]').forEach(tr=>{[tr.querySelector('.capcn'),tr.querySelector('.capcm')].forEach(x=>{if(!x)return;x.classList.remove('bad');const v=x.value.trim().replace(/,/g,'');if(v!==''&&!(parseFloat(v)>=0)){x.classList.add('bad');bad++}})});
   $('#tod').textContent=money(tod);$('#tprev').textContent=money(tp);$('#tacum').textContent=money(ta);$('#tvd').textContent=money(tv);$('#tpd').textContent=pc(tod?tv/tod:0);
   $('#capmsg').textContent=bad?`${bad} fila(s) por corregir antes de guardar.`:(canc?`Todo en orden para guardar. ${canc} ejecutivo(s) con venta del día negativa por cancelación de facturas: revisa que el acumulado sea el correcto.`:'Todo en orden para guardar.');
   $('#capsave').disabled=!!bad;$('#capsave').style.opacity=bad?.45:1;
@@ -836,6 +848,9 @@ function capSave(){
   if(hasX(s))document.querySelectorAll('#view tr[data-i]').forEach(tr=>{const rr=s.rows[+tr.dataset.i],a=tr.querySelector('.capll'),b=tr.querySelector('.capcl'),va=a.value.trim().replace(/,/g,''),vb=b.value.trim().replace(/,/g,'');
     if(va!==''){rr.ll=rr.ll||{m:0,d:pad31([])};rr.ll.d[day-1]=Math.round(parseFloat(va))}else if(rr.ll)rr.ll.d[day-1]=null;
     if(vb!==''){rr.cl=rr.cl||{asig:0,d:pad31([])};rr.cl.d[day-1]=Math.round(parseFloat(vb))}else if(rr.cl)rr.cl.d[day-1]=null});
+  document.querySelectorAll('#view tr[data-i]').forEach(tr=>{const rr=s.rows[+tr.dataset.i],a=tr.querySelector('.capcn'),b=tr.querySelector('.capcm');if(!a||!b)return;const va=a.value.trim().replace(/,/g,''),vb=b.value.trim().replace(/,/g,'');
+    if(va===''&&vb===''){if(rr.cz){rr.cz.n[day-1]=null;rr.cz.m[day-1]=null}return}
+    rr.cz=rr.cz||{n:pad31([]),m:pad31([])};rr.cz.n[day-1]=va===''?0:Math.round(parseFloat(va));rr.cz.m[day-1]=vb===''?0:Math.round(parseFloat(vb)*100)/100});
   const ld=lastDay();if(day>=st.cut&&day<=ld)st.cut=Math.max(st.cut,day);
   toast(`Día ${day} de ${s.name} guardado en este equipo.`);
 }
@@ -1068,6 +1083,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-clear]')){st.sel=null;st.msel=[];render();return}
   if(e.target.closest('[data-cli]')){st.cli=st.cli===false;render();return}
+  if(e.target.closest('[data-cz]')){st.cz=st.cz===false;render();return}
   if(e.target.closest('[data-calls]')){st.calls=st.calls===false;render();return}
   const tr=e.target.closest('tr[data-sel]');
   if(tr&&!e.target.closest('button,input,select')){const k=tr.dataset.sel,a=st.msel||[];st.msel=a.includes(k)?a.filter(x=>x!==k):a.concat(k);st.sel=st.msel.length===1?st.msel[0]:null;render();if(st.msel.length)window.scrollTo({top:0,behavior:'smooth'})}});
