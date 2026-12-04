@@ -609,6 +609,7 @@ const lmD=(L,n)=>Math.ceil(L.m*lw(n)-1e-9);
 const lmCum=(L,n)=>{let s=0;for(let i=1;i<=n;i++)s+=lmD(L,i);return s};
 const hasCalls=r=>!!(r.ll&&r.ll.m>0);
 const hasCli=r=>!!(r.cl&&r.cl.asig>0);
+const czLast=r=>{let m=0;if(r.cz)for(let i=0;i<31;i++)if((r.cz.n[i]||0)>0||(r.cz.m[i]||0)>0)m=i+1;return m};
 const hasCz=r=>!!(r.cz&&(r.cz.n.some(v=>v>0)||r.cz.m.some(v=>v>0)));
 
 const MCOL=['#2a78d6','#eb6834','#7b4fd1','#1baf7a','#d6336c','#b58900','#0ca5b0','#6b7480'];
@@ -678,7 +679,7 @@ function kpisSel(){
   ${k('Contra el ritmo',(c.dif<0?'−':'+')+mm(Math.abs(c.dif)),'objetivo a hoy '+mm(c.oa)+' · cumplimiento '+pc(c.ritmo,1),c.dif<0?'neg':'pos')}
   ${t3}${t4}${hasCz(r)?czCard(r):''}</div>`
 }
-function czCard(r){const cut=st.cut,n=r.cz.n.slice(0,cut),mo=r.cz.m.slice(0,cut),tn=n.reduce((a,v)=>a+(v||0),0),tm=mo.reduce((a,v)=>a+(v||0),0),acum=sumTo(r,cut),best=Math.max(0,...mo.map(v=>v||0)),sin=Array.from({length:cut},(_,i)=>i).filter(i=>!((r.cz.n[i]||0)>0||(r.cz.m[i]||0)>0)).length;
+function czCard(r){const cut=Math.min(HAB,Math.max(st.cut,czLast(r))),n=r.cz.n.slice(0,cut),mo=r.cz.m.slice(0,cut),tn=n.reduce((a,v)=>a+(v||0),0),tm=mo.reduce((a,v)=>a+(v||0),0),acum=sumTo(r,cut),best=Math.max(0,...mo.map(v=>v||0)),sin=Array.from({length:cut},(_,i)=>i).filter(i=>!((r.cz.n[i]||0)>0||(r.cz.m[i]||0)>0)).length;
   return `<div class="kpi cz"><div class="l">Cotizaciones del mes · día ${cut}</div><div class="czr"><div><span>Cotizado</span><b>${mm(tm)}</b></div><div><span>Número de cotizaciones</span><b>${tn}</b></div><div><span>Vendido / cotizado</span><b>${tm?pc(acum/tm):'—'}</b></div><div><span>Promedio por día</span><b>${money(tm/cut)}</b></div></div><div class="n">Hoy: ${r.cz.n[cut-1]||0} cotizaciones por ${money(r.cz.m[cut-1]||0)}. Mejor día: ${money(best)}. Días sin cotizar: ${sin}.</div></div>`}
 function selGeom(){
   const {s,r,ty}=selRow(),cm=st.cm,L=ty&&hasCalls(r)?r.ll:null,calls=!!L&&st.calls!==false,cli=hasCli(r)&&st.cli!==false;
@@ -733,7 +734,7 @@ function chartSel(){
   return `<div class="panel chartp"><div class="cols2" style="margin-bottom:4px"><h2><span class="gname"><i class="dot" style="background:${col}"></i>${r.n}</span> <span style="font-weight:400;color:var(--muted)">· ${cm==='dia'?'venta por día contra su objetivo diario':'avance acumulado contra su objetivo del mes'}</span></h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${chip}${tg}<button class="btn ghost" data-clear="1" style="padding:4px 10px">Ver todos</button></div></div>
   <div class="legend">${leg}</div><div class="chartbox" id="cb"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="tip" id="tip" hidden></div></div>${cm==='dia'&&hasCz(r)&&st.cz!==false?czStrip(G):''}</div>`
 }
-function czStrip(G){const {r,W,m,iw}=G,cut=st.cut,Hs=118,t=22,b=22,ih=Hs-t-b,X=d=>m.l+d/HAB*iw,bw=iw/HAB,vals=Array.from({length:cut},(_,i)=>r.cz.m[i]||0),mx=Math.max(1,...vals)*1.18,Y=v=>t+ih-v/mx*ih,step=[1e4,2e4,25e3,5e4,1e5,2e5,25e4,5e5,1e6].find(x=>mx/x<=3)||1e6,fl=v=>v>=1e6?'$'+(v/1e6)+' M':'$'+Math.round(v/1e3)+'k';
+function czStrip(G){const {r,W,m,iw}=G,cut=Math.min(HAB,Math.max(st.cut,czLast(r))),Hs=118,t=22,b=22,ih=Hs-t-b,X=d=>m.l+d/HAB*iw,bw=iw/HAB,vals=Array.from({length:cut},(_,i)=>r.cz.m[i]||0),mx=Math.max(1,...vals)*1.18,Y=v=>t+ih-v/mx*ih,step=[1e4,2e4,25e3,5e4,1e5,2e5,25e4,5e5,1e6].find(x=>mx/x<=3)||1e6,fl=v=>v>=1e6?'$'+(v/1e6)+' M':'$'+Math.round(v/1e3)+'k';
   let g=`<text x="${m.l}" y="13" font-size="12" font-weight="700" fill="var(--cot)">Cotizado por día (número de cotizaciones sobre cada barra)</text>`;
   for(let v=0;v<=mx;v+=step)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fl(v)}</text>`;
   for(let d=5;d<=HAB;d+=5)g+=`<text x="${X(d-.5)}" y="${Hs-6}" text-anchor="middle" font-size="11" fill="var(--muted)">${d}</text>`;
