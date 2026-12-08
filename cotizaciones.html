@@ -104,6 +104,21 @@ table.cruce th,table.cruce td{padding:7px 8px}td.ok{color:var(--green);font-weig
 #bar{position:sticky;top:var(--hh,0px);z-index:3;background:var(--bg);margin:0 -16px 10px;padding:8px 16px;border-bottom:1px solid var(--line)}
 #bar label{display:flex;align-items:center;gap:10px}#bar select{margin:0;min-width:260px}
 @media(max-width:900px){#bar{top:0}#bar select{min-width:0}}
+.cr{display:grid;grid-template-columns:minmax(180px,2fr) 110px 100px minmax(200px,2fr) auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line,#e4e7eb)}
+.cr.cab,.pr.cab{font-size:11px;text-transform:uppercase;color:#52606d;font-weight:700}
+.cr b,.pr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr small,.pr small,.qr small{display:block;color:#52606d;font-size:12px;margin-top:2px}
+.cr.abre{background:#f8fafc}.cr .qs{grid-column:1/-1;border-top:1px dashed #cbd2d9;margin-top:6px;padding-top:6px}
+.cr .acts3{display:flex;gap:6px;flex-wrap:wrap}
+.qr{display:grid;grid-template-columns:minmax(160px,2fr) 100px 190px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eef0f3}
+.qr.ant{opacity:.75}.qr .bt,.ag .bt{display:flex;gap:6px;flex-wrap:wrap}
+.pr{display:grid;grid-template-columns:minmax(170px,2fr) minmax(130px,1fr) 100px 80px 150px minmax(130px,1.5fr) auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line,#e4e7eb)}
+.pr select,.pr input{width:100%;font:inherit;font-size:13px;padding:5px 6px}
+.barra-r{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#eef0f3;margin:10px 0 4px}
+.lg{display:flex;gap:14px;font-size:12px;color:#52606d;margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.hb{display:grid;grid-template-columns:200px 1fr 210px;gap:10px;align-items:center;margin:6px 0;font-size:13px}.hb .b{height:10px;background:#eef0f3;border-radius:5px}.hb .b i{display:block;height:100%;border-radius:5px}
+.pill.tn{background:#e4e7eb;color:#323f4b}.pill.tz{background:#f0f2f5;color:#52606d}
+@media(max-width:760px){.cr,.pr,.qr{grid-template-columns:1fr}.cr.cab,.pr.cab{display:none}.hb{grid-template-columns:1fr}}
 </style></head><body>
 <header class="site"><div class="in"><img class="logo" alt="LLYASA Llantas + Taller" src="data:image/png;base64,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"><nav class="navs" id="tabs" aria-label="Secciones"></nav></div></header>
 <main><h1>Cotizaciones y prefacturas</h1><div class="sub" id="sub"></div><div class="bar" id="bar" hidden><label>Ejecutivo<select id="ej"></select></label></div><div id="view"></div>
@@ -159,7 +174,7 @@ async function leerExcel(buf,nombre){
  if(!hojas)throw new Error('no encontré las columnas Importe, Cotizacion, Fecha, Cliente, Status y Ejecutivo');
  if(!out.C.length&&!out.P.length)throw new Error('no hay renglones de cotización ni prefactura');
  const fechas=[...out.C,...out.P].map(r=>r[1]).sort(),M='ene feb mar abr may jun jul ago sep oct nov dic'.split(' ');
- let f=fechas[fechas.length-1];const m=nombre.toLowerCase().match(/al[ _-]+(\d{1,2})[ _-]+(?:de[ _-]+)?([a-z]{3})/);
+ let f=fechas[fechas.length-1];const hoy=new Date().toISOString().slice(0,10);if(f>hoy)f=hoy;const m=nombre.toLowerCase().match(/(?:al[ _-]+|_)(\d{1,2})[ _-]+(?:de[ _-]+)?([a-z]{3})/);
  if(m&&M.includes(m[2]))f=`${f.slice(0,4)}-${String(M.indexOf(m[2])+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;
  return{f,archivo:nombre,...out};
 }
@@ -299,6 +314,7 @@ function coord(){
 }
 
 /* ---------- registro compartido: bitácora de eventos ---------- */
+const MOT=['Precio','Stock o tiempo de entrega','Compró con la competencia','Cliente pospuso','Sin respuesta del cliente','Otro'],TRAM=['Por facturar','Por entregar','En ruta','Retenida: crédito','Retenida: sin stock','Cliente pospuso'];
 const MED=['Correo','WhatsApp','Llamada'],RES=['Sin respuesta','Pidió tiempo','Espera orden de compra','Negociando precio','Rechazó'];
 let EV=store.get('ev',null),regEstado='',regHora='',ocupado=false,otra=false,pintar=false;
 const fechaCorta=t=>new Date(t).toLocaleString('es-MX',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -308,6 +324,7 @@ if(!EV){ /* pasa a eventos lo que ya se había marcado en este navegador */
  for(const[k,s]of Object.entries(S)){const e='';(s.log||[]).filter(l=>!l.demo).forEach(l=>EV.pend.push({id:nuevoId('m'),t:l.ts,k,e,a:l.m,v:''}));
   if(s.estado==='Ganada'||s.estado==='Perdida')EV.pend.push({id:nuevoId('m'),t:Date.now(),k,e,a:'estado',v:s.estado})}
  store.set('ev',EV)}
+function leerPerdida(v){try{const o=JSON.parse(v);return typeof v==='string'&&v.length<500&&MOT.includes(o.m)&&typeof o.n==='string'?o:null}catch(e){return null}}
 function leerContacto(v){try{const o=JSON.parse(v);return typeof v==='string'&&v.length<900&&MED.includes(o.m)&&RES.includes(o.r)&&typeof o.n==='string'?o:null}catch(e){return null}}
 function reconstruir(){
  const todos=new Map([...EV.srv,...EV.pend].map(x=>[x.id,x])),R={};
@@ -316,7 +333,12 @@ function reconstruir(){
   if(x.a==='Correo'||x.a==='WhatsApp'){s.log.push({id:x.id,m:x.a,ts:x.t,f:fechaCorta(x.t)});if(s.estado==='Pendiente')s.estado='En seguimiento'}
   else if(x.a==='contacto'){const o=leerContacto(x.v);if(o){s.log.push({id:x.id,m:o.m,ts:x.t,f:fechaCorta(x.t),res:o.r,nota:o.n});if(s.estado==='Pendiente')s.estado='En seguimiento'}}
   else if(x.a==='prox'){s.prox=x.v?{f:x.v.slice(0,10),h:x.v.slice(11,16)}:null}
-  else if(x.a==='estado'){s.estado=x.v;s.cierre=x.v==='Ganada'||x.v==='Perdida'?{f:fechaCorta(x.t)}:null}
+  else if(x.a==='estado'){s.estado=x.v;s.cierre=x.v==='Ganada'||x.v==='Perdida'?{f:fechaCorta(x.t)}:null;if(x.v!=='Perdida')s.motivo=null}
+  else if(x.a==='perdida'){const o=leerPerdida(x.v);if(o){s.estado='Perdida';s.cierre={f:fechaCorta(x.t)};s.motivo=o}}
+  else if(x.a==='ver'){s.ver=x.v==='no'}
+  else if(x.a==='tram'){s.tram=x.v}
+  else if(x.a==='pnota'){s.pnota=x.v}
+  else if(x.a==='rev'){s.rev=x.v}
   else if(x.a==='quitar'){s.log=s.log.filter(l=>l.id!==x.v);if(!s.log.length&&s.estado==='En seguimiento')s.estado='Pendiente'}}
  return R;
 }
@@ -329,7 +351,7 @@ let DEV=store.get('dev',null);if(!DEV){DEV=crypto.randomUUID().slice(0,12);store
 let reloj=null,regMotivo='';
 const ID=/^[em][A-Za-z0-9-]{6,60}$/;
 const valido=x=>!!x&&ID.test(x.id)&&Number.isFinite(x.t)&&/^[CP][A-Za-z0-9 ._\/-]{1,40}$/.test(x.k)&&/^[A-Z][A-Z0-9]{2,19}$/.test(x.e)&&
- (x.a==='Correo'||x.a==='WhatsApp'?!x.v:x.a==='estado'?ESTADOS.includes(x.v):x.a==='contacto'?!!leerContacto(x.v):x.a==='prox'?/^(\d{4}-\d\d-\d\dT\d\d:\d\d)?$/.test(x.v):x.a==='quitar'&&ID.test(x.v));
+ (x.a==='Correo'||x.a==='WhatsApp'?!x.v:x.a==='estado'?ESTADOS.includes(x.v):x.a==='contacto'?!!leerContacto(x.v):x.a==='perdida'?!!leerPerdida(x.v):x.a==='ver'?(x.v==='no'||x.v===''):x.a==='tram'?TRAM.includes(x.v):x.a==='pnota'?(typeof x.v==='string'&&x.v.length<=160):x.a==='rev'?/^\d{4}-\d\d-\d\d$/.test(x.v):x.a==='prox'?/^(\d{4}-\d\d-\d\dT\d\d:\d\d)?$/.test(x.v):x.a==='quitar'&&ID.test(x.v));
 const mes=t=>new Date(t).toISOString().slice(0,7);
 const meses=()=>[0,1,2].map(n=>{const d=new Date();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-n);return d.toISOString().slice(0,7)});
 const aTexto=b=>new TextDecoder().decode(unb64(b.replace(/\s/g,'')));
@@ -567,7 +589,7 @@ function correosCoord(){
  <div class="scroll"><table><thead><tr><th>Ejecutivo</th><th>Correo</th><th class="n">Vencidos</th><th class="n">Hoy</th><th></th></tr></thead><tbody>${F.map(({e,l})=>{const v=l.filter(x=>agDif(proxDe(x.k).f)<0).length;return `<tr><td>${esc(quien(e))}</td><td><input data-mail="${e}" type="email" value="${esc(mailDe(e))}" placeholder="correo@llyasa.com" style="width:100%;min-width:210px"></td><td class="n">${v}</td><td class="n">${l.length-v}</td><td class="n"><button data-prep="${e}" ${l.length?'':'disabled'}>Preparar correo</button></td></tr>`}).join('')}</tbody></table></div>
  <p class="note">El tablero prepara el correo en tu Outlook y tú das Enviar; no se envía nada solo.</p></div>
  <div class="card" style="max-width:none"><h2>Cotizaciones duplicadas marcadas</h2><p class="note">Las marca cada ejecutivo; aquí se ven de forma informativa. No cuentan en el importe pendiente, la conversión ni los recordatorios.</p>
- <div class="scroll"><table><thead><tr><th>Ejecutivo</th><th class="n">Marcadas</th><th class="n">Importe que se descuenta</th><th class="n">Posibles sin revisar</th></tr></thead><tbody>${EJ.map(e=>{const a=[...ALLX.C,...ALLX.P].filter(x=>x.ej===e),m=a.filter(esDup);return `<tr><td>${esc(quien(e))}</td><td class="n">${m.length}</td><td class="n">${money(sum(m))}</td><td class="n">${a.filter(x=>posibleDup(x,G)).length}</td></tr>`}).join('')}</tbody></table></div></div>`;
+ <div class="scroll"><table><thead><tr><th>Ejecutivo</th><th class="n">Marcadas</th><th class="n">Importe que se descuenta</th><th class="n">Posibles sin revisar</th></tr></thead><tbody>${EJ.map(e=>{const a=[...ALLX.C,...ALLX.P].filter(x=>x.ej===e),m=a.filter(esDup);return `<tr><td>${esc(quien(e))}</td><td class="n">${m.length}</td><td class="n">${money(sum(m))}</td><td class="n">${a.filter(x=>posibleDup(x,G)).length}</td></tr>`}).join('')}</tbody></table></div></div>${typeof motivosCard==='function'?motivosCard():''}`;
  const ref=$('#view .firmas');if(ref)ref.insertAdjacentHTML('afterend',html);else $('#view').insertAdjacentHTML('afterbegin',html);
 }
 /* ---------- acciones ---------- */
@@ -586,6 +608,137 @@ document.addEventListener('change',e=>{
  if(t.dataset&&t.dataset.mail){const v=t.value.trim();if(v&&!mailOk(v)){toast('Ese correo no parece válido.');return}(DB.mail||(DB.mail={}))[t.dataset.mail]=v;dirty=true;toast('Correo capturado. Publica para que quede guardado.')}
  else if(t.id==='csv'){const fr=new FileReader();fr.onload=()=>{let n=0;String(fr.result).split(/\r?\n/).forEach(l=>{const[a,b]=l.split(/[;,\t]/).map(x=>x&&x.trim());const k=a&&EJ.find(x=>x.toLowerCase()===a.toLowerCase());if(k&&b&&mailOk(b)){(DB.mail||(DB.mail={}))[k]=b;n++}});if(n)dirty=true;toast(n?`${n} correos cargados. Publica para guardarlos.`:'No encontré correos válidos. Usa dos columnas: código y correo.');render()};fr.readAsText(t.files[0])}
 });
+
+/* ---------- por cliente, prefacturas con OC, depuración de +30 días y motivo de pérdida ---------- */
+const cliNo=x=>{const p=x.folio.split('-');return p.length>1?p[0]:x.cli};
+const edadP=d=>d>30?'tr':d>15?'ta':'tg';
+let clQ='',cl20=false,clSin=false,clAbre=new Set(),clTr='',clCaj=null,clSel={m:'Llamada',r:'Pidió tiempo',pr:'3',f:'',h:'10:00',sin:false};
+const revisada=x=>{const r=st(x.k).rev;return !!r&&agDif(r)>-14};
+const clChip=(a,v,l,on)=>`<button class="chip" aria-pressed="${on}" data-${a}="${esc(v)}">${esc(l)}</button>`;
+/* una negociación = cotizaciones del mismo cliente con menos de 8 días entre una y otra; la vigente es la más reciente */
+function clientes(){
+ const por=new Map(),e=ejSel.value;
+ for(const x of ALL.C){if(!activa(x)||(e&&x.ej!==e))continue;const k=cliNo(x)+'|'+x.ej;(por.get(k)||por.set(k,[]).get(k)).push(x)}
+ const out=[];
+ por.forEach(l=>{l.sort((a,b)=>a.dias-b.dias||b.folio.localeCompare(a.folio,'es',{numeric:true}));
+  const cs=[];let prev=null;l.forEach(x=>{if(prev&&x.dias-prev.dias<=7)cs[cs.length-1].push(x);else cs.push([x]);prev=x});
+  const vig=[],ant=[];cs.forEach(c=>c.forEach((x,i)=>(i===0||st(x.k).ver?vig:ant).push(x)));
+  const ult=vig.flatMap(x=>st(x.k).log).sort((a,b)=>a.ts-b.ts).at(-1)||null,pr=vig.map(x=>proxDe(x.k)).filter(Boolean).sort((a,b)=>(a.f+a.h).localeCompare(b.f+b.h))[0]||null;
+  out.push({key:cliNo(l[0])+'|'+l[0].ej,nombre:l[0].cli,no:cliNo(l[0]),e:l[0].ej,vig,ant,imp:sum(vig),viej:Math.max(...vig.map(x=>x.dias)),ult,pr})});
+ return out;
+}
+const depItems=()=>clientes().flatMap(c=>c.vig.map(x=>({x,c}))).filter(({x})=>x.dias>30&&!revisada(x)).sort((a,b)=>b.x.imp-a.x.imp);
+const etiquetaDep=()=>{if(!actual())return '';const n=depItems().length;return n?` (${n})`:''};
+const pillProx=p=>{if(!p)return '<span class="pill tz">Sin próximo seguimiento</span>';const t=proxTxt(p);return `<span class="pill ${t[0]}">${t[1]}</span>`};
+/* ---------- Por cliente ---------- */
+function porCliente(){
+ $('#view').innerHTML=`<div class="aviso">Aquí se da seguimiento por cliente, no por folio: cuenta solo la cotización vigente de cada negociación y las versiones anteriores quedan aparte. Si alguna no era versión sino otra compra, se corrige con un clic.</div>
+ <div class="filters"><label>Buscar cliente<input id="clbus" value="${esc(clQ)}" placeholder="Nombre o número de cliente"></label><div class="chips" style="align-self:flex-end"><button class="chip" aria-pressed="${cl20}" data-lf="20">$20 mil o más</button><button class="chip" aria-pressed="${clSin}" data-lf="sin">Sin contacto en 7 días</button></div></div><div id="clres"></div>`;
+ $('#clbus').oninput=e=>{clQ=e.target.value;pintaClientes()};pintaClientes();
+}
+function pintaClientes(){
+ const todos=clientes(),e=ejSel.value,q=clQ.trim().toLowerCase();
+ const F2=todos.filter(c=>(!q||(c.nombre+' '+c.no).toLowerCase().includes(q))&&(!cl20||c.imp>=20000)&&(!clSin||!c.ult||(Date.now()-c.ult.ts)/864e5>=7)).sort((a,b)=>b.imp-a.imp);
+ const docs=ALLX.C.filter(x=>!e||x.ej===e),ant=sum(todos.flatMap(c=>c.ant)),dup=sum(docs.filter(esDup)),rep=sum(docs.filter(x=>activa(x)||esDup(x))),real=rep-ant-dup,w=n=>rep?Math.max(n?1:0,Math.round(n/rep*100)):0;
+ $('#clres').innerHTML=`<div class="tiles"><div class="tile"><span>Pendiente como se ve hoy</span><b>${money(rep)}</b><em>suma de todos los folios abiertos</em></div>
+ <div class="tile"><span>Versiones anteriores</span><b style="color:var(--amber)">−${money(ant)}</b><em>${agPl(todos.flatMap(c=>c.ant).length,'cotización reemplazada','cotizaciones reemplazadas')}</em></div>
+ <div class="tile"><span>Duplicadas marcadas</span><b style="color:var(--amber)">−${money(dup)}</b><em>${agPl(docs.filter(esDup).length,'folio','folios')}</em></div>
+ <div class="tile on"><span>Pendiente real por convertir</span><b>${money(real)}</b><em>${agPl(todos.length,'cliente','clientes')} con cotización vigente</em></div></div>
+ <div class="barra-r" title="Real, versiones y duplicadas"><i style="width:${w(real)}%;background:var(--navy)"></i><i style="width:${w(ant)}%;background:#f0b429"></i><i style="width:${w(dup)}%;background:#cbd2d9"></i></div>
+ <div class="lg"><span><i style="background:var(--navy)"></i>Real</span><span><i style="background:#f0b429"></i>Versiones anteriores</span><span><i style="background:#cbd2d9"></i>Duplicadas</span></div>
+ <p class="note">${F2.length} clientes · mayores primero${F2.length>60?' · se muestran 60':''}</p>
+ <div class="lista"><div class="cr cab"><div>Cliente</div><div class="n">Vigente</div><div>Antigüedad</div><div>Último contacto y próximo seguimiento</div><div></div></div>
+ ${F2.slice(0,60).map(c=>{const a=clAbre.has(c.key);return `<div class="cr ${a?'abre':''}"><div><b title="${esc(c.nombre)}">${esc(c.nombre)}</b><small>Cliente ${esc(c.no)}${e?'':' · '+esc(quien(c.e))}</small>${c.ant.length?`<span class="pill ta">${agPl(c.ant.length,'versión anterior','versiones anteriores')} · ${money(sum(c.ant))} fuera del pendiente</span>`:''}</div>
+ <div class="n"><b>${money(c.imp)}</b><small>${agPl(c.vig.length,'cotización','cotizaciones')}</small></div><div><span class="pill ${edadP(c.viej)}">${agPl(c.viej,'día','días')}</span></div>
+ <div><small style="margin:0 0 3px">${c.ult?`${esc(c.ult.m)} ${agHace(c.ult.ts)}${c.ult.res?' · '+esc(c.ult.res):''}`:'Sin contactos registrados'}</small>${pillProx(c.pr)}</div>
+ <div class="acts3"><button class="send guardar" data-lcont="${esc(c.key)}">＋ Registrar contacto</button><button class="send" data-lab="${esc(c.key)}">${a?'▾ Ocultar':'▸ Ver'} cotizaciones</button></div>
+ ${a?`<div class="qs">${c.vig.map(x=>qFila(x,false)).join('')}${c.ant.map(x=>qFila(x,true)).join('')}</div>`:''}</div>`}).join('')||'<div class="vacio">No hay clientes con estos filtros.</div>'}</div>`;
+}
+const qFila=(x,ant)=>{const s=st(x.k);return `<div class="qr ${ant?'ant':''}"><div><b>${esc(x.folio)}</b><small title="${esc(x.ref)}">${esc(x.ref)} · ${x.fecha} · ${agPl(x.dias,'día','días')}</small></div><div class="n"><b>${money2(x.imp)}</b></div>
+ <div>${ant?'<span class="pill ta">Versión anterior (propuesta)</span>':s.ver?'<span class="pill tb">Confirmada como otra compra</span>':'<span class="pill tn">Vigente</span>'}</div>
+ <div class="bt">${ant?`<button data-lver="${esc(x.k)}">No es versión, cuéntala</button>`:`${s.ver?`<button data-lnov="${esc(x.k)}">Volver a versión anterior</button>`:''}<button data-lgan="${esc(x.k)}">Ganada</button><button data-lper="${esc(x.k)}">Perdida…</button><button data-ldup="${esc(x.k)}">Duplicada</button>`}</div></div>`};
+/* ---------- Prefacturas con OC ---------- */
+function prefacturas(){
+ const c=actual(),e=ejSel.value,ab=ALL.P.filter(x=>(!e||x.ej===e)&&st(x.k).estado!=='Ganada'&&st(x.k).estado!=='Perdida'),tr=x=>st(x.k).tram||'Por facturar';
+ const L=ab.filter(x=>!clTr||tr(x)===clTr).sort((a,b)=>b.dias-a.dias),n=f=>ab.filter(f),fuera=c.P.filter(r=>!EJ.includes(r[6])),ret=n(x=>tr(x).startsWith('Retenida'));
+ $('#view').innerHTML=`<div class="aviso">Estas prefacturas ya traen orden de compra: el cliente ya confirmó. Aquí el seguimiento es con facturación, almacén y sucursal. Se ordena por los días con OC y se anota en qué va el trámite. Al facturar, se marca Facturada y sale de la lista.</div>
+ <div class="tiles"><div class="tile"><span>Con OC, pendientes de cerrar</span><b>${ab.length}</b><em>${money(sum(ab))}</em></div><div class="tile"><span>Más de 7 días con OC</span><b style="color:var(--amber)">${n(x=>x.dias>7).length}</b><em>${money(sum(n(x=>x.dias>7)))}</em></div>
+ <div class="tile"><span>Más de 15 días con OC</span><b style="color:var(--red)">${n(x=>x.dias>15).length}</b><em>${money(sum(n(x=>x.dias>15)))}</em></div><div class="tile"><span>Retenidas</span><b>${ret.length}</b><em>${money(sum(ret))}</em></div></div>
+ <div class="chips" style="margin-bottom:10px">${[['','Todas'],...TRAM.map(t=>[t,t])].map(([k,l])=>clChip('ptf',k,l+(k?` (${ab.filter(x=>tr(x)===k).length})`:''),clTr===k)).join('')}</div>
+ ${fuera.length?`<p class="note">El corte trae ${agPl(fuera.length,'prefactura','prefacturas')} (${money(fuera.reduce((a,r)=>a+r[7],0))}) sin ejecutivo del equipo, casi todas de sucursales. No se incluyen aquí.</p>`:''}
+ <div class="lista"><div class="pr cab"><div>Cliente · folio · OC</div><div>Ejecutivo · sucursal</div><div class="n">Importe</div><div>Con OC</div><div>Estatus del trámite</div><div>Nota</div><div></div></div>
+ ${L.slice(0,80).map(x=>`<div class="pr"><div><b title="${esc(x.cli)}">${esc(x.cli)}</b><small>${esc(x.folio)} · ${esc(x.oc||'sin OC')} · <a data-open="${esc(x.k)}" tabindex="0">Mensaje y contactos</a></small></div><div><small style="margin:0;color:var(--ink)">${esc(quien(x.ej))}</small><small>${esc(x.suc)}</small></div><div class="n"><b>${money2(x.imp)}</b></div>
+ <div><span class="pill ${edadP(x.dias)}">${agPl(x.dias,'día','días')}</span></div><div><select data-ptr="${esc(x.k)}" aria-label="Estatus del trámite">${TRAM.map(t=>`<option ${t===tr(x)?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div><input data-pnt="${esc(x.k)}" value="${esc(st(x.k).pnota||'')}" placeholder="Qué falta" maxlength="120" aria-label="Nota"></div><div><button class="send cierre" data-cerrar="${esc(x.k)}">Facturada</button></div></div>`).join('')||'<div class="vacio">No hay prefacturas con estos filtros.</div>'}</div>${L.length>80?`<p class="note">Se muestran las 80 con más días de ${L.length}.</p>`:''}`;
+}
+/* ---------- Depuración de +30 días ---------- */
+function depuracion(){
+ const vi=depItems(),e=ejSel.value,V=clientes().flatMap(c=>c.vig).filter(x=>x.dias>30),rv=V.filter(revisada),per=[...ALL.C,...ALL.P].filter(x=>(!e||x.ej===e)&&st(x.k).estado==='Perdida'),conM=per.filter(x=>st(x.k).motivo);
+ $('#view').innerHTML=`<div class="aviso">Cada cotización vigente de más de 30 días se revisa una por una. Si sigue viva, se agenda el siguiente paso; si ya no, se marca Perdida con su motivo. Así el pendiente deja de inflarse y el cierre de mes puede decir por qué se pierde.</div>
+ <div class="tiles"><div class="tile"><span>Vigentes con +30 días</span><b style="color:var(--red)">${vi.length}</b><em>${money(vi.reduce((a,o)=>a+o.x.imp,0))} por revisar</em></div><div class="tile"><span>Revisadas: siguen vivas</span><b>${rv.length}</b><em>${money(sum(rv))}</em></div>
+ <div class="tile"><span>Perdidas con motivo</span><b>${conM.length}</b><em>${money(sum(conM))}${per.length>conM.length?` · ${per.length-conM.length} sin motivo`:''}</em></div><div class="tile"><span>Avance de la depuración</span><b>${vi.length+rv.length?Math.round(rv.length/(vi.length+rv.length)*100):100}%</b><em>de ${vi.length+rv.length} cotizaciones</em></div></div>
+ <div class="lista">${vi.slice(0,40).map(({x,c})=>`<div class="ag"><div><b>${esc(c.nombre)} <span class="pill tr">${agPl(x.dias,'día','días')}</span></b><small>${e?'':esc(quien(x.ej))+' · '}${esc(x.folio)} · ${money2(x.imp)} · ${esc(x.ref)}</small></div>
+ <div class="bt"><button data-dviva="${esc(x.k)}">Sigue viva · agendar</button><button data-lper="${esc(x.k)}">Perdida…</button><button data-lgan="${esc(x.k)}">Ganada</button><button data-ldup="${esc(x.k)}">Duplicada</button></div></div>`).join('')||'<div class="vacio">No hay cotizaciones vigentes de más de 30 días por revisar.</div>'}</div>
+ ${vi.length>40?`<p class="note">Se muestran las 40 de mayor importe de ${vi.length}.</p>`:''}${motivosCard(e)}`;
+}
+function motivosCard(e){
+ const per=[...ALL.C,...ALL.P].filter(x=>(!e||x.ej===e)&&st(x.k).estado==='Perdida'),conM=per.filter(x=>st(x.k).motivo);
+ const mot=MOT.map(m=>{const l=conM.filter(x=>st(x.k).motivo.m===m);return[m,l.length,sum(l)]}),mx=Math.max(1,...mot.map(x=>x[1]));
+ return `<div class="card" style="max-width:none"><h2>Por qué se pierden las cotizaciones</h2><p class="note">${conM.length?`${agPl(conM.length,'cotización perdida con motivo','cotizaciones perdidas con motivo')}${per.length>conM.length?` y ${per.length-conM.length} marcadas antes sin motivo`:''}.`:'Todavía no hay cotizaciones perdidas con motivo. Aparecerán aquí cuando los ejecutivos las marquen Perdida.'}</p>
+ ${conM.length?mot.map(([m,k,t])=>`<div class="hb"><span>${esc(m)}</span><div class="b"><i style="width:${k?Math.max(2,k/mx*100):0}%;background:var(--navy)"></i></div><small>${agPl(k,'cotización','cotizaciones')} · ${money(t)}</small></div>`).join(''):''}</div>`;
+}
+/* ---------- cajones: contacto por cliente y motivo de pérdida ---------- */
+function pintaCajonCl(){
+ const d=$('#drawer'),nota=cur==='cl'&&$('#cnotac')?$('#cnotac').value:'';cur='cl';
+ if(clCaj.t==='c'){const c=clientes().find(x=>x.key===clCaj.key);if(!c){close();return}
+  const f=clSel.pr==='f'?(clSel.f||fechaPre(2)):fechaPre(clSel.pr),his=[],vis=new Set();
+  [...c.vig,...c.ant].flatMap(x=>st(x.k).log).sort((a,b)=>b.ts-a.ts).forEach(l=>{const k=new Date(l.ts).toDateString()+'|'+l.m+'|'+(l.res||'')+'|'+(l.nota||'');if(!vis.has(k)){vis.add(k);his.push(l)}});
+  d.innerHTML=`<button class="x" id="clx" aria-label="Cerrar">✕</button><h2>${esc(c.nombre)}</h2><div class="note">Cliente ${esc(c.no)} · el contacto se anota en sus ${agPl(c.vig.length,'cotización vigente','cotizaciones vigentes')}</div>
+  <label>¿Cómo se contactó?</label><div class="chips">${MED.map(m=>clChip('cm',m,m,clSel.m===m)).join('')}</div><label>Resultado</label><div class="chips">${RES.map(m=>clChip('cr',m,m,clSel.r===m)).join('')}</div>
+  <label for="cnotac">Nota (qué dijo el cliente, qué quedó pendiente)</label><textarea id="cnotac" maxlength="300" style="height:70px" placeholder="Ej. Pide mejor precio; lo revisa con su director el viernes.">${esc(nota)}</textarea>
+  <label>Próximo seguimiento</label><div class="chips">${PRE.map(([v,l])=>clChip('cp',v,l,!clSel.sin&&clSel.pr===v)).join('')}${clChip('cp','no','Sin próximo',clSel.sin)}</div>
+  ${clSel.sin?'':`<div class="two" style="margin-top:8px"><input type="date" id="clf" min="${agIso(agHoy())}" value="${f}" ${clSel.pr==='f'?'':'disabled'} aria-label="Fecha"><select id="clh" aria-label="Hora">${HORAS.map(o=>`<option ${o===clSel.h?'selected':''}>${o}</option>`).join('')}</select></div>`}
+  <button class="send guardar" data-cg style="width:100%;margin-top:10px">Guardar contacto</button>
+  <h3>Historial de contactos (${his.length})</h3>${his.length?`<div class="tl">${his.slice(0,15).map(l=>`<div><b>${esc(l.m)}</b>${l.res?' · '+esc(l.res):''}<small>${l.f} · ${agHace(l.ts)}</small>${l.nota?`<p>${esc(l.nota)}</p>`:''}</div>`).join('')}</div>`:'<p class="note">Todavía sin contactos.</p>'}`;
+  if($('#clf'))$('#clf').onchange=ev=>{clSel.f=ev.target.value};if($('#clh'))$('#clh').onchange=ev=>{clSel.h=ev.target.value}}
+ else{const x=BY[clCaj.k];if(!x){close();return}
+  d.innerHTML=`<button class="x" id="clx" aria-label="Cerrar">✕</button><h2>Marcar como perdida</h2><div class="note">${esc(x.cli)} · ${esc(x.folio)} · ${money2(x.imp)}</div>
+  <label>¿Por qué se perdió?</label><div class="chips">${MOT.map(m=>clChip('pm',m,m,clCaj.m===m)).join('')}</div><label for="cnotac">Nota (opcional)</label><textarea id="cnotac" maxlength="300" style="height:70px" placeholder="Ej. Nos ganó por $200 por llanta.">${esc(nota)}</textarea>
+  <button class="send guardar" data-pg style="width:100%;margin-top:10px" ${clCaj.m?'':'disabled'}>Marcar como perdida</button><p class="note">El motivo es obligatorio: con eso el cierre de mes muestra por qué se pierde.</p>`}
+ $('#veil').style.display=d.style.display='block';$('#clx').onclick=()=>{clCaj=null;close()};
+}
+function pedirMotivo(k){clCaj={t:'p',k,m:''};pintaCajonCl()}
+function guardarCl(){
+ const c=clientes().find(x=>x.key===clCaj.key);if(!c)return;let p=null;
+ if(!clSel.sin){const f=clSel.pr==='f'?($('#clf').value||''):fechaPre(clSel.pr);if(!f||agDif(f)<0){toast('Elige una fecha de hoy en adelante para el próximo seguimiento.');return}p={f,h:$('#clh').value||clSel.h}}
+ const nota=($('#cnotac').value||'').trim().slice(0,300);
+ for(const x of c.vig){emit(x.k,x.ej,'contacto',JSON.stringify({m:clSel.m,r:clSel.r,n:nota}));if(p)emit(x.k,x.ej,'prox',p.f+'T'+p.h);else if(proxDe(x.k))emit(x.k,x.ej,'prox','')}
+ clSel={m:'Llamada',r:'Pidió tiempo',pr:'3',f:'',h:'10:00',sin:false};clCaj=null;close();render();
+ toast(p?`Contacto guardado. Próximo seguimiento: ${agCorta(agFd(p.f))} ${p.h}`:'Contacto guardado sin próximo seguimiento');
+}
+/* ---------- acciones ---------- */
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-lf],[data-lab],[data-lcont],[data-lver],[data-lnov],[data-lgan],[data-lper],[data-ldup],[data-ptf],[data-pfac],[data-dviva],[data-cm],[data-cr],[data-cp],[data-cg],[data-pm],[data-pg]');if(!el)return;const d=el.dataset,x=k=>BY[k];
+ if(d.lf){d.lf==='20'?cl20=!cl20:clSin=!clSin;porCliente();return}
+ if(d.lab){clAbre.has(d.lab)?clAbre.delete(d.lab):clAbre.add(d.lab);pintaClientes();return}
+ if(d.lcont){clCaj={t:'c',key:d.lcont};clSel={m:'Llamada',r:'Pidió tiempo',pr:'3',f:'',h:'10:00',sin:false};pintaCajonCl();return}
+ if(d.lver){emit(d.lver,x(d.lver).ej,'ver','no');toast('Confirmada como otra compra: vuelve a contar en el pendiente.')}
+ else if(d.lnov){emit(d.lnov,x(d.lnov).ej,'ver','');toast('Vuelve a contarse como versión anterior.')}
+ else if(d.lgan){emit(d.lgan,x(d.lgan).ej,'estado','Ganada');toast('Marcada como ganada: sale del pendiente.')}
+ else if(d.lper){pedirMotivo(d.lper);return}
+ else if(d.ldup){emit(d.ldup,x(d.ldup).ej,'estado','Duplicada');toast('Marcada como duplicada: ya no cuenta en los totales. Puedes revertirla en su Estado.')}
+ else if(d.ptf!==undefined){clTr=d.ptf}
+ else if(d.pfac){emit(d.pfac,x(d.pfac).ej,'estado','Ganada');toast('Prefactura facturada: sale de la lista.')}
+ else if(d.dviva){const o=x(d.dviva),p=proxDe(o.k);emit(o.k,o.ej,'rev',agIso(agHoy()));if(!p||agDif(p.f)<0)emit(o.k,o.ej,'prox',fechaPre(3)+'T10:00');toast('Sigue viva: se revisa de nuevo en 14 días y quedó agendada en Mi agenda.')}
+ else if(d.cm)clSel.m=d.cm;else if(d.cr)clSel.r=d.cr;else if(d.cp){if(d.cp==='no')clSel.sin=true;else{clSel.sin=false;clSel.pr=d.cp}}
+ else if(d.cg!==undefined){guardarCl();return}
+ else if(d.pm){clCaj.m=d.pm}
+ else if(d.pg!==undefined){const o=BY[clCaj.k];emit(o.k,o.ej,'perdida',JSON.stringify({m:clCaj.m,n:($('#cnotac').value||'').trim().slice(0,300)}));toast('Marcada como perdida por: '+clCaj.m.toLowerCase());clCaj=null;close();render();return}
+ if(clCaj&&(d.cm||d.cr||d.cp||d.pm)){pintaCajonCl();return}
+ render()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.ptr){emit(t.dataset.ptr,BY[t.dataset.ptr].ej,'tram',t.value);render()}
+ else if(t.dataset&&t.dataset.pnt){emit(t.dataset.pnt,BY[t.dataset.pnt].ej,'pnota',t.value.trim().slice(0,120))}});
 
 /* Reunión semanal: cruza venta diaria (datos.json) con cotizaciones, prefacturas y seguimientos */
 let VD=null,vdEstado='',rSeg='';
@@ -1127,7 +1280,7 @@ const mine=t=>ALL[t].filter(r=>!ejSel.value||r.ej===ejSel.value);
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4500)}
 function render(){
  const c=actual();
- const tabs=c?[['C',`Cotizaciones (${mine('C').length})`],['P',`Prefacturas (${mine('P').length})`],['G',`Mi agenda${etiquetaAgenda()}`],['K','Comparativo']]:[];
+ const tabs=c?[['C',`Cotizaciones (${mine('C').length})`],['L','Por cliente'],['P',`Prefacturas (${mine('P').length})`],['G',`Mi agenda${etiquetaAgenda()}`],['D',`Depuración +30 días${etiquetaDep()}`],['K','Comparativo']]:[];
  if(admin){if(c)tabs.push(['R','Reunión semanal'],['A','Coordinación']);tabs.push(['U','Actualizar'])}
  if(!tabs.some(t=>t[0]===tab))tab=tabs[0]?.[0]||'';
  $('#tabs').innerHTML='<a class="tab" href="index.html">Venta diaria</a>'+tabs.map(([k,l])=>`<button class="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('');
@@ -1135,7 +1288,7 @@ function render(){
  $('#pie').textContent=(regOk()?'Los checks, estados, contactos registrados y próximos seguimientos se comparten con el equipo; el correo y WhatsApp de cada cliente se guardan solo en este navegador.':'Por ahora los checks, estados, contactos y próximos seguimientos se guardan en cada navegador.')+' El check indica que se abrió el mensaje; no confirma el envío.';
  $('#bar').hidden=!c||tab==='U'||tab==='R';
  if(!tab){$('#view').innerHTML='<div class="card"><h2>Todavía no hay cotizaciones publicadas</h2><p class="note">Tu coordinador publicará el primer corte.</p></div>';return}
- ({C:lista,P:lista,G:agenda,K:comparativo,R:reunion,A:()=>{coord();graficasCoord();correosCoord()},U:actualizar})[tab]();
+ ({C:lista,L:porCliente,P:prefacturas,D:depuracion,G:agenda,K:comparativo,R:reunion,A:()=>{coord();graficasCoord();correosCoord()},U:actualizar})[tab]();
 }
 const GR={pre:['Pasaron a prefactura','Avanzaron en la venta'],sigue:['Siguen cotizadas','Pendientes de cerrar'],psigue:['Siguen en prefactura','Pendientes de facturar'],salio:['Cotizaciones que ya no aparecen','Confirmar: facturada o cancelada'],psalio:['Prefacturas que ya no aparecen','Confirmar: facturada o cancelada'],nueva:['Cotizaciones nuevas','Entraron en este corte']};
 function comparativo(){
@@ -1194,7 +1347,7 @@ document.addEventListener('click',e=>{
  else if(d.quitar){DB.cortes=DB.cortes.filter(c=>c.f!==d.quitar);dirty=true;preparar();render()}
  else if(d.ej){ejSel.value=d.ej;store.set('ej',d.ej);tab='C';F.suc='';render();scrollTo(0,0)}});
 document.addEventListener('input',e=>{const f=e.target.dataset.firma;if(f){DB.names[f]=e.target.value;dirty=true;opciones();document.querySelectorAll(`[data-nom="${f}"]`).forEach(n=>n.textContent=quien(f))}});
-document.addEventListener('change',e=>{const k=e.target.dataset.est;if(!k)return;emit(k,BY[k].ej,'estado',e.target.value);e.target.blur();render()});
+document.addEventListener('change',e=>{const k=e.target.dataset.est;if(!k)return;if(e.target.value==='Perdida'&&st(k).estado!=='Perdida'){e.target.blur();render();pedirMotivo(k);return}emit(k,BY[k].ej,'estado',e.target.value);e.target.blur();render()});
 document.addEventListener('focusout',()=>{if(pintar)setTimeout(repintar,50)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-sync]'))sync(true)});
 window.addEventListener('beforeunload',e=>{if(dirty&&!window.__PREVIEW__)e.preventDefault()});
@@ -1211,7 +1364,7 @@ async function boot(){
  $('#view').innerHTML='<form class="card" id="gate"><h2>Acceso del equipo</h2><p class="note">Escribe la clave que te dio tu coordinador. Se recordará en este equipo.</p><input type="password" id="pw" aria-label="Clave" required> <button class="btn">Entrar</button><p id="err" class="note"></p></form>';
  $('#gate').onsubmit=async e=>{e.preventDefault();$('#err').textContent='Abriendo…';try{await abrir($('#pw').value)}catch(x){$('#err').textContent='Clave incorrecta.'}};
 }
-boot();
+setTimeout(boot,0);
 
 /* check de operación cerrada (el ejecutivo confirma; útil con clientes que compran por portal) */
 const cerrar=x=>{const s=st(x.k),c=s.estado==='Ganada';return `<button class="send cierre ${c?'done':''}" data-cerrar="${esc(x.k)}" title="${c?'Operación cerrada. Clic para reabrirla':'Marcar si la operación ya se cerró (por ejemplo, en el portal del cliente)'}">${c?'☑':'☐'} Cerrada${c&&s.cierre?`<small>${s.cierre.f}</small>`:''}</button>`};
