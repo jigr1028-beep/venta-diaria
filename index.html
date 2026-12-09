@@ -914,7 +914,7 @@ function captura(){
   return `<div class="bar"><div class="seg" role="group" aria-label="Segmento a capturar">${SEGS.map(x=>`<button data-capseg="${x.id}" aria-pressed="${x.id===st.capSeg}"><span class="dot" style="background:${x.c}"></span>${x.name}</button>`).join('')}</div>
    <label class="field">Día hábil <select id="capday">${Array.from({length:HAB},(_,i)=>`<option value="${i+1}" ${i+1===day?'selected':''}>Día hábil ${i+1} · ${dlab(i+1,1)}</option>`).join('')}</select></label></div>
    <div class="note">Captura el <b>acumulado del mes</b> que te da el CRM. La venta del día se calcula sola restando el acumulado del día anterior. Los números del día ${day} ya están cargados para que veas la resta.${hasX(s)?' En este segmento captura también las <b>llamadas del día</b> (total de ese día) y los <b>clientes con compra</b> (acumulado del mes).':''} En las dos últimas columnas captura las <b>cotizaciones del día</b>: cuántas fueron y el monto total cotizado ese día (no acumulado). Déjalas en blanco si ese día no se cotizó.</div>
-   <div class="panel"><div class="scroll"><table><thead><tr><th>Ejecutivo</th><th>Obj. diario</th><th>Acumulado día ${day-1}</th><th>Acumulado CRM día ${day} (${dlab(day,1)})</th><th>Venta del día</th><th>% obj. diario</th><th>Revisión</th>${hasX(s)?'<th>Llamadas del día</th><th>Clientes con compra (acum. mes)</th>':''}<th>Cotizaciones del día (número)</th><th>Monto cotizado del día ($)</th></tr></thead><tbody>${rows}
+   ${cotBox()}<div class="panel"><div class="scroll"><table><thead><tr><th>Ejecutivo</th><th>Obj. diario</th><th>Acumulado día ${day-1}</th><th>Acumulado CRM día ${day} (${dlab(day,1)})</th><th>Venta del día</th><th>% obj. diario</th><th>Revisión</th>${hasX(s)?'<th>Llamadas del día</th><th>Clientes con compra (acum. mes)</th>':''}<th>Cotizaciones del día (número)</th><th>Monto cotizado del día ($)</th></tr></thead><tbody>${rows}
    <tr class="tot"><td>Total ${s.name}</td><td id="tod"></td><td id="tprev"></td><td id="tacum"></td><td id="tvd"></td><td id="tpd"></td><td></td>${hasX(s)?'<td></td><td></td>':''}<td></td><td></td></tr></tbody></table></div>
    <div class="cols2" style="margin:14px 0 0"><span class="hint" id="capmsg" style="margin:0"></span><div style="display:flex;gap:8px"><button class="btn ghost" id="capclr">Limpiar día</button><button class="btn" id="capsave">Guardar día ${day} (${dlab(day)})</button></div></div></div>`
 }
@@ -958,6 +958,50 @@ function capSave(){
     rr.cz=rr.cz||{n:pad31([]),m:pad31([])};rr.cz.n[day-1]=va===''?0:Math.round(parseFloat(va));rr.cz.m[day-1]=vb===''?0:Math.round(parseFloat(vb)*100)/100});
   const ld=lastDay();if(day>=st.cut&&day<=ld)st.cut=Math.max(st.cut,day);
   toast(`Día ${day} de ${s.name} guardado en este equipo.`);
+}
+
+/* ---------- Cotizaciones tomadas del tablero de cotizaciones ---------- */
+let COT=null,COTERR='',COTBUSY=false,COTTRIED=false;
+const cotN=s=>String(s||'').split(/[\s(]/)[0].toUpperCase();
+const cotIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+async function cotLeer(pw){
+  const r=await fetch('cotizaciones.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('No encontré cotizaciones.json en la página.');
+  const j=await r.json(),u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(j.salt),iterations:600000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+  let d;try{d=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(j.iv)},k,u(j.data))}catch(e){throw new Error('La clave no es la correcta.')}
+  const db=JSON.parse(new TextDecoder().decode(new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())));
+  /* por corte: folios únicos de cotizaciones agrupados por fecha y ejecutivo */
+  const cortes=(db.cortes||[]).map(c=>{const seen=new Set(),m={};(c.C||[]).forEach(r=>{if(!r[1]||seen.has(r[0]))return;seen.add(r[0]);const k=r[1]+'|'+String(r[6]||'').toUpperCase(),x=m[k]||(m[k]={n:0,m:0});x.n++;x.m+=+r[7]||0});return{f:c.f,m}}).sort((a,b)=>a.f.localeCompare(b.f));
+  if(!cortes.length)throw new Error('El tablero de cotizaciones todavía no tiene cortes cargados.');
+  COT={cortes};
+}
+/* el dato de un día sale del primer corte de ese día o posterior (así no se pierden las que se cerraron después) */
+function cotDe(nombre,dia){
+  if(!COT)return null;const dt=dateOf(dia);if(!dt)return null;const f=cotIso(dt),c=COT.cortes.find(x=>x.f>=f);if(!c)return null;
+  const x=c.m[f+'|'+cotN(nombre)];return{n:x?x.n:0,m:x?Math.round(x.m*100)/100:0,corte:c.f}}
+const cotFmt=f=>{const [y,m,d]=f.split('-');return +d+' '+MABR[+m-1]};
+async function cotConectar(pw,recordar){
+  if(COTBUSY)return;COTBUSY=true;COTERR='';render();
+  try{await cotLeer(pw);if(recordar)lsSet('cotpw',pw)}catch(e){COTERR=e.message||'No se pudo leer.';COT=null;if(/clave/.test(COTERR))lsSet('cotpw','')}
+  COTBUSY=false;render();
+}
+function cotBox(){
+  if(COTBUSY)return `<div class="note" id="cotbox">Leyendo las cotizaciones del tablero…</div>`;
+  if(!COT)return `<div class="note" id="cotbox"><b>Cotizaciones automáticas.</b> Conecta el tablero de cotizaciones para que el número y el monto se llenen solos. Escribe la clave de ese tablero una sola vez (se recuerda en este equipo).${COTERR?` <span class="neg">${COTERR}</span>`:''}<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input type="password" id="cotpw" placeholder="Clave del tablero de cotizaciones" style="min-height:38px;border:1px solid var(--line,#d8dce6);border-radius:8px;padding:0 10px;font:inherit" autocomplete="off"><button class="btn" id="cotconn">Conectar</button></div></div>`;
+  const u=COT.cortes.at(-1).f,pr=COT.cortes[0].f;
+  return `<div class="note" id="cotbox"><b>Cotizaciones automáticas.</b> Conectado al tablero de cotizaciones (cortes del ${cotFmt(pr)} al ${cotFmt(u)}). Al abrir un día, las columnas de cotizaciones se llenan solas con lo que haya en el tablero; solo se llenan las que están vacías. Si cargas un Excel nuevo en el tablero de cotizaciones, vuelve a abrir el día.<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="cotday">Volver a traer este día</button><button class="btn ghost" id="cotmes">Llenar los días vacíos del mes</button><button class="btn ghost" id="cotoff">Desconectar</button></div><span class="hint" id="cotmsg" style="margin:6px 0 0"></span></div>`}
+function cotAuto(forzar){
+  if(!COT||st.tab!=='captura')return;const s=SEGS.find(x=>x.id===st.capSeg),day=st.capDay;let n=0,sin=0,corte='';
+  document.querySelectorAll('#view tr[data-i]').forEach(tr=>{const r=s.rows[+tr.dataset.i],a=tr.querySelector('.capcn'),b=tr.querySelector('.capcm');if(!a||!b)return;
+    const x=cotDe(r.n,day);if(!x){sin++;return}corte=x.corte;
+    if(forzar||(a.value.trim()===''&&b.value.trim()==='')){a.value=x.n;b.value=x.m;n++}});
+  const m=$('#cotmsg');if(m)m.textContent=!corte?`Todavía no hay un corte del tablero de cotizaciones para el ${dlab(day)}. Carga el Excel de ese día en el tablero.`:(n?`Se llenaron ${n} filas con el corte del ${cotFmt(corte)}. Revisa y guarda el día.`:'Las cotizaciones de este día ya están capturadas.');
+}
+function cotMes(){
+  if(!COT)return;let n=0;const ld=HAB;
+  SEGS.forEach(s=>s.rows.forEach(r=>{for(let d=1;d<=ld;d++){if(r.cz&&r.cz.n[d-1]!=null)continue;const x=cotDe(r.n,d);if(!x||(x.n===0&&(r.d[d-1]==null)))continue;r.cz=r.cz||{n:pad31([]),m:pad31([])};r.cz.n[d-1]=x.n;r.cz.m[d-1]=x.m;n++}}));
+  if(n){touch();render();toast(`Se llenaron ${n} datos de cotizaciones vacíos del mes. Presiona Publicar ahora.`)}else toast('No había días vacíos con corte disponible.');
 }
 
 /* ---------- Historial ---------- */
@@ -1157,7 +1201,7 @@ function render(){
   const v=$('#view');
   v.innerHTML=st.tab==='tablero'?tablero():st.tab==='desemp'&&st.admin?desemp():st.tab==='captura'?captura():st.tab==='config'?config():historial();
   if(st.tab==='tablero'){bindChart();bindSel();bindMulti()}
-  if(st.tab==='captura')capRecalc();
+  if(st.tab==='captura'){cotAuto(false);capRecalc();if(!COT&&!COTBUSY&&!COTTRIED){COTTRIED=true;const g=lsGet('cotpw');if(g)cotConectar(g,false)}}
 }
 const taps=[];
 document.addEventListener('click',e=>{
@@ -1183,6 +1227,10 @@ document.addEventListener('click',e=>{
   else if(b.id==='pub'){publish()}
   else if(b.id==='ghsave'){ghSave()}
   else if(b.id==='capsave'){capSave();render();if(ghCfg())publish()}
+  else if(b.id==='cotconn'){const v=($('#cotpw')||{}).value||'';if(v)cotConectar(v,true)}
+  else if(b.id==='cotday'){cotAuto(true);capRecalc()}
+  else if(b.id==='cotmes'){cotMes()}
+  else if(b.id==='cotoff'){lsSet('cotpw','');COT=null;COTERR='';render()}
   else if(b.id==='capclr'){document.querySelectorAll('#view tr[data-i] input').forEach(i=>i.value='');capRecalc()}
 });
 document.addEventListener('click',e=>{
