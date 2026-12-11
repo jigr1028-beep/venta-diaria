@@ -474,16 +474,18 @@ const tileAg=(t,b,e)=>`<div class="tile"><span>${t}</span><b>${b}</b><em>${e}</e
 function gruposDup(){const m=new Map();for(const x of[...ALLX.C,...ALLX.P]){if(esDup(x))continue;const k=x.t+'|'+x.ej+'|'+x.cli+'|'+x.imp;(m.get(k)||m.set(k,[]).get(k)).push(x)}return m}
 function posibleDup(x,G){const g=G.get(x.t+'|'+x.ej+'|'+x.cli+'|'+x.imp);return !esDup(x)&&!!g&&g.length>1&&g.some(o=>o.k!==x.k&&(o.dias>x.dias||(o.dias===x.dias&&o.folio<x.folio)))}
 /* ---------- lista: filas con último contacto y próximo seguimiento ---------- */
+let vista='pend';const cerr=x=>['Ganada','Perdida'].includes(st(x.k).estado);
 function filas(){
  const q=F.q.trim().toLowerCase(),G=gruposDup();
  const seg=x=>!F.seg||(F.seg==='sin'?!has(x.k):F.seg==='ven'?activa(x)&&proxDe(x.k)&&agDif(proxDe(x.k).f)<0:F.seg==='sinprox'?activa(x)&&!proxDe(x.k):has(x.k,F.seg));
- const r=mineAll(tab).filter(x=>(!q||(x.cli+' '+x.folio+' '+x.ref).toLowerCase().includes(q))&&(F.age===''||age(x.dias)==F.age)&&x.imp>=+F.min&&(!F.suc||x.suc===F.suc)&&(!F.est||st(x.k).estado===F.est)&&seg(x))
+ const r=mineAll(tab).filter(x=>(!q||(x.cli+' '+x.folio+' '+x.ref).toLowerCase().includes(q))&&(F.age===''||age(x.dias)==F.age)&&x.imp>=+F.min&&(!F.suc||x.suc===F.suc)&&(!F.est||st(x.k).estado===F.est)&&(F.est||vista==='todas'||(vista==='pend'?!cerr(x):cerr(x)))&&seg(x))
   .sort((a,b)=>(esDup(a)-esDup(b))||(F.ord==='imp'?b.imp-a.imp:b.dias-a.dias||b.imp-a.imp));
  const btn=(x,m)=>{const l=st(x.k).log.filter(l=>l.m===m),u=l[l.length-1];return `<button class="send ${u?'done':''}" data-send="${m}" data-k="${esc(x.k)}">${u?'☑':'☐'} ${m}${u?`<small>${u.f}${l.length>1?' · '+l.length+' veces':''}</small>`:''}</button>`};
  const ultimo=x=>{const s=st(x.k),u=s.log[s.log.length-1],p=activa(x)&&s.prox?proxTxt(s.prox):null;
   return `<small class="prox">${u?`Último: <b>${esc(u.m)}</b> ${agHace(u.ts)}${u.res?' · '+esc(u.res):''}`:'Sin contactos registrados'}${p?` <span class="pill ${p[0]}">${p[1]}</span>`:''}</small>`};
  const dupTag=x=>esDup(x)?'<span class="pill tz">Duplicada</span>':posibleDup(x,G)?`<button class="tagbtn" data-dup="${esc(x.k)}" title="Mismo cliente e importe que otro folio. Clic para marcarla como duplicada">Posible duplicada · marcar</button>`:'';
- $('#res').innerHTML=`<p class="note">${r.length} resultados · ${money(sum(r.filter(x=>!esDup(x))))}</p><div class="list"><div class="row head"><div>Cliente</div><div>Antigüedad</div><div class="num">Importe</div><div>Dar seguimiento</div><div>Estado</div></div>${r.slice(0,lim).map(x=>`<div class="row ${esDup(x)?'dupl':''}">
+ const base=mineAll(tab),nC=base.filter(cerr).length,vch=`<div class="chips" style="margin:0 0 8px"><button class="chip" aria-pressed="${vista==='pend'}" data-vista="pend">Pendientes (${base.length-nC})</button><button class="chip" aria-pressed="${vista==='cerr'}" data-vista="cerr">Cerradas · ganadas y perdidas (${nC})</button><button class="chip" aria-pressed="${vista==='todas'}" data-vista="todas">Todas (${base.length})</button></div>`;
+ $('#res').innerHTML=`${vch}<p class="note">${r.length} resultados · ${money(sum(r.filter(x=>!esDup(x))))}</p><div class="list"><div class="row head"><div>Cliente</div><div>Antigüedad</div><div class="num">Importe</div><div>Dar seguimiento</div><div>Estado</div></div>${r.slice(0,lim).map(x=>`<div class="row ${esDup(x)?'dupl':''}">
  <div class="cli"><b title="${esc(x.cli)}">${esc(x.cli)}</b><small title="${esc(x.ref)}">${esc(x.folio)} · ${x.fecha} · ${esc(x.ref)}</small><small class="lnk">${ejSel.value?'':esc(quien(x.ej))+' · '}${esc(x.suc)} · <a data-open="${esc(x.k)}" tabindex="0">Ver mensaje</a> · <a data-reg="${esc(x.k)}" tabindex="0">＋ Registrar contacto${st(x.k).log.length?' ('+st(x.k).log.length+')':''}</a> ${x.imp>=20000&&!esDup(x)?'<span class="pill pri">Prioridad</span>':''} ${dupTag(x)}</small>${ultimo(x)}</div>
  <div><span class="pill a${age(x.dias)}">${x.dias} ${x.dias===1?'día':'días'}</span></div><div class="num"><b>${money2(x.imp)}</b></div>
  <div class="acts">${btn(x,'Correo')}${btn(x,'WhatsApp')}${cerrar(x)}</div>
@@ -616,6 +618,8 @@ document.addEventListener('change',e=>{
  if(t.dataset&&t.dataset.mail){const v=t.value.trim();if(v&&!mailOk(v)){toast('Ese correo no parece válido.');return}(DB.mail||(DB.mail={}))[t.dataset.mail]=v;dirty=true;toast('Correo capturado. Publica para que quede guardado.')}
  else if(t.id==='csv'){const fr=new FileReader();fr.onload=()=>{let n=0;String(fr.result).split(/\r?\n/).forEach(l=>{const[a,b]=l.split(/[;,\t]/).map(x=>x&&x.trim());const k=a&&EJ.find(x=>x.toLowerCase()===a.toLowerCase());if(k&&b&&mailOk(b)){(DB.mail||(DB.mail={}))[k]=b;n++}});if(n)dirty=true;toast(n?`${n} correos cargados. Publica para guardarlos.`:'No encontré correos válidos. Usa dos columnas: código y correo.');render()};fr.readAsText(t.files[0])}
 });
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vista]');if(!b)return;vista=b.dataset.vista;lim=40;render()});
 
 /* ---------- por cliente, prefacturas con OC, depuración de +30 días y motivo de pérdida ---------- */
 const cliNo=x=>{const p=x.folio.split('-');return p.length>1?p[0]:x.cli};
@@ -1298,7 +1302,7 @@ const mine=t=>ALL[t].filter(r=>!ejSel.value||r.ej===ejSel.value);
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4500)}
 function render(){
  const c=actual();
- const tabs=c?[['C',`Cotizaciones (${mine('C').length})`],['L','Por cliente'],['P',`Prefacturas (${mine('P').length})`],['G',`Mi agenda${etiquetaAgenda()}`],['D',`Depuración +30 días${etiquetaDep()}`],['K','Comparativo']]:[];
+ const tabs=c?[['C',`Cotizaciones (${mine('C').filter(x=>!cerr(x)).length})`],['L','Por cliente'],['P',`Prefacturas (${mine('P').length})`],['G',`Mi agenda${etiquetaAgenda()}`],['D',`Depuración +30 días${etiquetaDep()}`],['K','Comparativo']]:[];
  if(admin){if(c)tabs.push(['R','Reunión semanal'],['A','Coordinación']);tabs.push(['U','Actualizar'])}
  if(!tabs.some(t=>t[0]===tab))tab=tabs[0]?.[0]||'';
  $('#tabs').innerHTML='<a class="tab" href="index.html">Venta diaria</a>'+tabs.map(([k,l])=>`<button class="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('');
