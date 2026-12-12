@@ -702,8 +702,9 @@ function depuracion(){
  <div class="bt"><button data-dviva="${esc(x.k)}">Sigue viva · agendar</button><button data-lper="${esc(x.k)}">Perdida…</button><button data-lgan="${esc(x.k)}">Ganada</button><button data-ldup="${esc(x.k)}">Duplicada</button></div></div>`).join('')||'<div class="vacio">No hay cotizaciones vigentes de más de 30 días por revisar.</div>'}</div>
  ${vi.length>40?`<p class="note">Se muestran las 40 de mayor importe de ${vi.length}.</p>`:''}${motivosCard(e)}`;
 }
-let motSel='',motMet='n';
-function motivosCard(e){
+let motSel='',motMet='n',motEj='';
+function motivosCard(e0){
+ const e=motEj||e0||'';
  const per=[...ALL.C,...ALL.P].filter(x=>(!e||x.ej===e)&&st(x.k).estado==='Perdida'),conM=per.filter(x=>st(x.k).motivo),sinM=per.filter(x=>!st(x.k).motivo);
  const val=l=>motMet==='n'?l.length:sum(l),fm=v=>motMet==='n'?agPl(v,'cotización','cotizaciones'):money(v);
  const gr=MOT.map(m=>({m,l:conM.filter(x=>st(x.k).motivo.m===m)})).concat(sinM.length?[{m:'Sin motivo (marcadas antes)',l:sinM}]:[]).sort((a,b)=>val(b.l)-val(a.l)),mx=Math.max(1,...gr.map(g=>val(g.l))),tot=val(per);
@@ -711,6 +712,7 @@ function motivosCard(e){
  const det=sel?`<div class="mdet"><h3>${esc(sel.m)} · ${agPl(sel.l.length,'cotización','cotizaciones')} · ${money(sum(sel.l))}</h3>
  ${sel.l.length?`<div class="lista"><div class="md cab"><div>Cliente</div><div>Folio</div><div>Ejecutivo</div><div class="n">Importe</div><div>Marcada</div><div>Nota</div></div>${sel.l.sort((a,b)=>b.imp-a.imp).map(x=>{const s=st(x.k);return `<div class="md"><div><b title="${esc(x.cli)}">${esc(x.cli)}</b><small>${esc(x.ref)}</small></div><div><a data-open="${esc(x.k)}" tabindex="0">${esc(x.folio)}</a><small>${x.k[0]==='P'?'Prefactura':'Cotización'}</small></div><div>${esc(quien(x.ej))}</div><div class="n"><b>${money2(x.imp)}</b></div><div>${esc(s.cierre?s.cierre.f:'')}</div><div><small style="margin:0">${esc((s.motivo&&s.motivo.n)||'—')}</small></div></div>`}).join('')}</div>`:'<p class="note">Sin casos.</p>'}</div>`:'<p class="note">Toca una barra para ver qué clientes y cotizaciones son.</p>';
  return `<div class="card" style="max-width:none"><h2>Por qué se pierden las cotizaciones</h2>
+ <div class="chips" style="margin:6px 0 4px"><label style="font-size:13px">Ejecutivo: <select data-motej aria-label="Filtrar motivos por ejecutivo"><option value="">Todo el equipo</option>${EJ.map(x=>`<option value="${esc(x)}" ${x===e?'selected':''}>${esc(quien(x))}</option>`).join('')}</select></label></div>
  <div class="chips" style="margin:6px 0 10px"><button class="chip" aria-pressed="${motMet==='n'}" data-motm="n">Por número de cotizaciones</button><button class="chip" aria-pressed="${motMet==='m'}" data-motm="m">Por importe</button></div>
  <p class="note">${per.length?`${agPl(conM.length,'cotización perdida con motivo','cotizaciones perdidas con motivo')}${sinM.length?` y ${sinM.length} marcadas antes sin motivo`:''} · ${money(sum(per))} en total.`:'Todavía no hay cotizaciones perdidas. Aparecerán aquí cuando los ejecutivos las marquen Perdida.'}</p>
  ${per.length?gr.map(g=>{const v=val(g.l),on=g.m===motSel;return `<button class="mbar${on?' on':''}${g.l.length?'':' vac'}" data-mot="${esc(g.m)}" ${g.l.length?'':'disabled'} aria-pressed="${on}"><span class="ml">${esc(g.m)}</span><span class="mt"><i style="width:${v?Math.max(2,v/mx*100):0}%"></i></span><span class="mv"><b>${motMet==='n'?v:money(v)}</b> <small>${pc(v)}% · ${motMet==='n'?money(sum(g.l)):agPl(g.l.length,'cotización','cotizaciones')}</small></span></button>`}).join('')+det:''}</div>`;
@@ -769,7 +771,7 @@ document.addEventListener('click',e=>{
  else if(d.pg!==undefined){const o=BY[clCaj.k]||EXT[clCaj.k];emit(o.k,o.ej,'perdida',JSON.stringify({m:clCaj.m,n:($('#cnotac').value||'').trim().slice(0,300)}));toast('Marcada como perdida por: '+clCaj.m.toLowerCase());clCaj=null;close();render();return}
  if(clCaj&&(d.cm||d.cr||d.cp||d.pm)){pintaCajonCl();return}
  render()});
-document.addEventListener('change',e=>{const t=e.target;
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-motej]')){motEj=t.value;motSel='';render();return}
  if(t.dataset&&t.dataset.ptr){emit(t.dataset.ptr,BY[t.dataset.ptr].ej,'tram',t.value);render()}
  else if(t.dataset&&t.dataset.pnt){emit(t.dataset.pnt,BY[t.dataset.pnt].ej,'pnota',t.value.trim().slice(0,120))}});
 
