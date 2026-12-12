@@ -202,7 +202,7 @@ function preparar(){
  const c=actual();ALL={C:[],P:[]};BY={};if(!c)return;
  const hoyIso=new Date().toISOString().slice(0,10),cf=c.f>hoyIso?hoyIso:c.f;
  for(const t of['C','P']){const n={};c[t].forEach(r=>{const k=r[3]+'|'+r[7];n[k]=(n[k]||0)+1});
-  ALL[t]=c[t].filter(r=>EJ.includes(r[6])).map(r=>({k:t+r[0],t,folio:r[0],fecha:dmy(r[1]),dias:r[2]??Math.max(0,dia(cf)-dia(r[1])),cli:r[3],ref:r[4],suc:r[5],ej:r[6],imp:r[7],oc:r[8],dup:n[r[3]+'|'+r[7]]>1}));
+  ALL[t]=c[t].filter(r=>EJ.includes(r[6])).map(r=>({k:t+r[0],t,folio:r[0],fecha:dmy(r[1]),iso:r[1],dias:r[2]??Math.max(0,dia(cf)-dia(r[1])),cli:r[3],ref:r[4],suc:r[5],ej:r[6],imp:r[7],oc:r[8],dup:n[r[3]+'|'+r[7]]>1}));
   ALL[t].forEach(r=>BY[r.k]=r)}
  ALLX={C:ALL.C,P:ALL.P};vigentes();
 }
@@ -478,13 +478,13 @@ let vista='pend';const cerr=x=>['Ganada','Perdida'].includes(st(x.k).estado);
 function filas(){
  const q=F.q.trim().toLowerCase(),G=gruposDup();
  const seg=x=>!F.seg||(F.seg==='sin'?!has(x.k):F.seg==='ven'?activa(x)&&proxDe(x.k)&&agDif(proxDe(x.k).f)<0:F.seg==='sinprox'?activa(x)&&!proxDe(x.k):has(x.k,F.seg));
- const r=mineAll(tab).filter(x=>(!q||(x.cli+' '+x.folio+' '+x.ref).toLowerCase().includes(q))&&(F.age===''||age(x.dias)==F.age)&&x.imp>=+F.min&&(!F.suc||x.suc===F.suc)&&(!F.est||st(x.k).estado===F.est)&&(F.est||vista==='todas'||(vista==='pend'?!cerr(x):cerr(x)))&&seg(x))
+ const r=mineAll(tab).filter(x=>(!q||(x.cli+' '+x.folio+' '+x.ref).toLowerCase().includes(q))&&(F.age===''||age(x.dias)==F.age)&&x.imp>=+F.min&&(!F.suc||x.suc===F.suc)&&(!F.est||st(x.k).estado===F.est)&&(!F.d1||(x.iso||'')>=F.d1)&&(!F.d2||(x.iso||'')<=F.d2)&&(F.est||vista==='todas'||(vista==='pend'?!cerr(x):cerr(x)))&&seg(x))
   .sort((a,b)=>(esDup(a)-esDup(b))||(F.ord==='imp'?b.imp-a.imp:b.dias-a.dias||b.imp-a.imp));
  const btn=(x,m)=>{const l=st(x.k).log.filter(l=>l.m===m),u=l[l.length-1];return `<button class="send ${u?'done':''}" data-send="${m}" data-k="${esc(x.k)}">${u?'☑':'☐'} ${m}${u?`<small>${u.f}${l.length>1?' · '+l.length+' veces':''}</small>`:''}</button>`};
  const ultimo=x=>{const s=st(x.k),u=s.log[s.log.length-1],p=activa(x)&&s.prox?proxTxt(s.prox):null;
   return `<small class="prox">${u?`Último: <b>${esc(u.m)}</b> ${agHace(u.ts)}${u.res?' · '+esc(u.res):''}`:'Sin contactos registrados'}${p?` <span class="pill ${p[0]}">${p[1]}</span>`:''}</small>`};
  const dupTag=x=>esDup(x)?'<span class="pill tz">Duplicada</span>':posibleDup(x,G)?`<button class="tagbtn" data-dup="${esc(x.k)}" title="Mismo cliente e importe que otro folio. Clic para marcarla como duplicada">Posible duplicada · marcar</button>`:'';
- const base=mineAll(tab),nC=base.filter(cerr).length,vch=`<div class="chips" style="margin:0 0 8px"><button class="chip" aria-pressed="${vista==='pend'}" data-vista="pend">Pendientes (${base.length-nC})</button><button class="chip" aria-pressed="${vista==='cerr'}" data-vista="cerr">Cerradas · ganadas y perdidas (${nC})</button><button class="chip" aria-pressed="${vista==='todas'}" data-vista="todas">Todas (${base.length})</button></div>`;
+ const base=mineAll(tab),nC=base.filter(cerr).length,vch=`<div class="chips" style="margin:0 0 8px"><button class="chip" aria-pressed="${vista==='pend'}" data-vista="pend">Pendientes (${base.length-nC})</button><button class="chip" aria-pressed="${vista==='cerr'}" data-vista="cerr">Cerradas · ganadas y perdidas (${nC})</button><button class="chip" aria-pressed="${vista==='todas'}" data-vista="todas">Todas (${base.length})</button></div><div class="chips" style="margin:0 0 10px;align-items:center"><span class="note" style="margin:0">Fecha de la cotización</span><input type="date" data-fd="d1" value="${F.d1||''}" aria-label="Desde"><span class="note" style="margin:0">a</span><input type="date" data-fd="d2" value="${F.d2||''}" aria-label="Hasta">${[['hoy','Hoy'],['ayer','Ayer'],['7','Últimos 7 días']].map(([k,l])=>`<button class="chip" data-fq="${k}">${l}</button>`).join('')}${F.d1||F.d2?'<button class="chip" data-fq="no">Quitar fecha</button>':''}</div>`;
  $('#res').innerHTML=`${vch}<p class="note">${r.length} resultados · ${money(sum(r.filter(x=>!esDup(x))))}</p><div class="list"><div class="row head"><div>Cliente</div><div>Antigüedad</div><div class="num">Importe</div><div>Dar seguimiento</div><div>Estado</div></div>${r.slice(0,lim).map(x=>`<div class="row ${esDup(x)?'dupl':''}">
  <div class="cli"><b title="${esc(x.cli)}">${esc(x.cli)}</b><small title="${esc(x.ref)}">${esc(x.folio)} · ${x.fecha} · ${esc(x.ref)}</small><small class="lnk">${ejSel.value?'':esc(quien(x.ej))+' · '}${esc(x.suc)} · <a data-open="${esc(x.k)}" tabindex="0">Ver mensaje</a> · <a data-reg="${esc(x.k)}" tabindex="0">＋ Registrar contacto${st(x.k).log.length?' ('+st(x.k).log.length+')':''}</a> ${x.imp>=20000&&!esDup(x)?'<span class="pill pri">Prioridad</span>':''} ${dupTag(x)}</small>${ultimo(x)}</div>
  <div><span class="pill a${age(x.dias)}">${x.dias} ${x.dias===1?'día':'días'}</span></div><div class="num"><b>${money2(x.imp)}</b></div>
@@ -620,6 +620,9 @@ document.addEventListener('change',e=>{
 });
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vista]');if(!b)return;vista=b.dataset.vista;lim=40;render()});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.fd)return;F[t.dataset.fd]=t.value;if(F.d1&&F.d2&&F.d1>F.d2){const x=F.d1;F.d1=F.d2;F.d2=x}lim=40;render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(!b)return;const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),h=new Date(),k=b.dataset.fq;
+ if(k==='hoy'){F.d1=F.d2=iso(h)}else if(k==='ayer'){h.setDate(h.getDate()-1);F.d1=F.d2=iso(h)}else if(k==='7'){F.d2=iso(h);h.setDate(h.getDate()-6);F.d1=iso(h)}else{F.d1=F.d2=''}lim=40;render()});
 
 /* ---------- por cliente, prefacturas con OC, depuración de +30 días y motivo de pérdida ---------- */
 const cliNo=x=>{const p=x.folio.split('-');return p.length>1?p[0]:x.cli};
