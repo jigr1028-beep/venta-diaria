@@ -163,7 +163,8 @@ async function unzip(buf){
 async function leerExcel(buf,nombre){
  const z=await unzip(buf),xml=s=>new DOMParser().parseFromString(s,'application/xml'),tags=(n,t)=>[...n.getElementsByTagNameNS('*',t)];
  const ss=z['xl/sharedStrings.xml']?tags(xml(await z['xl/sharedStrings.xml']()),'si').map(si=>tags(si,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('')):[];
- const out={C:[],P:[]},vistos=new Set();let hojas=0;
+ const out={C:[],P:[]},vistos=new Set();let hojas=0,omit=0;
+ const serie=f=>{if(typeof f==='number')return Math.floor(f);const s=String(f||'').trim(),M=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/),I=s.match(/^(\d{4})-(\d{2})-(\d{2})/);let y,m,d;if(I){y=+I[1];m=+I[2];d=+I[3]}else if(M){d=+M[1];m=+M[2];y=+M[3];if(y<100)y+=2000}else return null;if(m<1||m>12||d<1||d>31)return null;return Date.UTC(y,m-1,d)/864e5+25569};
  for(const name of Object.keys(z).filter(n=>/^xl\/worksheets\/[^/]+\.xml$/.test(n))){
   let head=null;
   for(const row of tags(xml(await z[name]()),'row')){
@@ -172,10 +173,11 @@ async function leerExcel(buf,nombre){
     r[col]=t==='s'?ss[+val]:t==='inlineStr'?tags(c,'t').map(x=>x.textContent).join(''):t==='str'?val:val==null?'':+val}
    if(!head){const h=Object.fromEntries(Object.entries(r).map(([k,v])=>[String(v).trim(),k]));if(['Importe','Cotizacion','Fecha','Cliente','Status','Ejecutivo'].every(k=>k in h)){head=h;hojas++}continue}
    const g=k=>r[head[k]]??'',st=String(g('Status')).toUpperCase(),tipo=st.includes('PRE')?'P':st.includes('COTIZ')?'C':null,imp=g('Importe'),f=g('Fecha');
-   if(!tipo||typeof imp!=='number'||typeof f!=='number'||!g('Cotizacion'))continue;
+   const fs=serie(f);if(tipo&&typeof imp==='number'&&g('Cotizacion')&&fs===null){omit++;continue}
+   if(!tipo||typeof imp!=='number'||fs===null||!g('Cotizacion'))continue;
    const folio=String(g('Cotizacion')).trim();if(vistos.has(tipo+folio))continue;vistos.add(tipo+folio);
    const s=k=>String(g(k)).trim(),ant=g('Antiguedad');
-   out[tipo].push([folio,new Date(Date.UTC(1899,11,30)+Math.floor(f)*864e5).toISOString().slice(0,10),typeof ant==='number'&&tipo==='P'?ant:null,s('Cliente'),s('Referencia'),s('Sucursal'),s('Ejecutivo').toUpperCase(),Math.round(imp*100)/100,s('OC')]);
+   out[tipo].push([folio,new Date(Date.UTC(1899,11,30)+fs*864e5).toISOString().slice(0,10),typeof ant==='number'&&tipo==='P'?ant:null,s('Cliente'),s('Referencia'),s('Sucursal'),s('Ejecutivo').toUpperCase(),Math.round(imp*100)/100,s('OC')]);
   }
  }
  if(!hojas)throw new Error('no encontré las columnas Importe, Cotizacion, Fecha, Cliente, Status y Ejecutivo');
@@ -183,7 +185,7 @@ async function leerExcel(buf,nombre){
  const fechas=[...out.C,...out.P].map(r=>r[1]).sort(),M='ene feb mar abr may jun jul ago sep oct nov dic'.split(' ');
  let f=fechas[fechas.length-1];const hoy=new Date().toISOString().slice(0,10);if(f>hoy)f=hoy;const m=nombre.toLowerCase().match(/(?:al[ _-]+|_)(\d{1,2})[ _-]+(?:de[ _-]+)?([a-z]{3})/);
  if(m&&M.includes(m[2]))f=`${f.slice(0,4)}-${String(M.indexOf(m[2])+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;
- return{f,archivo:nombre,...out};
+ return{f,archivo:nombre,omit,...out};
 }
 function agregarCorte(c){DB.cortes=DB.cortes.filter(x=>x.f!==c.f).concat(c).sort((a,b)=>a.f.localeCompare(b.f)).slice(-8);dirty=true;preparar()}
 /* ---------- cifrado ---------- */
@@ -1347,7 +1349,7 @@ function actualizar(){
  <p><input type="password" id="pw1" placeholder="Clave de acceso" value="${esc(PW)}" autocomplete="new-password"> <input type="password" id="pw2" placeholder="Repite la clave" value="${esc(PW)}" autocomplete="new-password"></p>
  <button class="btn" id="pub" ${c&&g?'':'disabled'}>Publicar en GitHub</button> <button id="baj" ${c?'':'disabled'}>Descargar ${ARCH}</button>
  <p class="note">${g?`Se publicará en ${esc(g.o)}/${esc(g.r)} con el acceso que ya configuraste en Venta diaria.`:'Para publicar con un clic, configura GitHub en Venta diaria (Configuración) en este navegador. También puedes descargar el archivo y subirlo.'}</p><p><b>${esc(msgU)}</b></p></div>`;
- $('#xl').onchange=async ev=>{const ok=[],mal=[];for(const f of ev.target.files){try{const c=await leerExcel(await f.arrayBuffer(),f.name);agregarCorte(c);ok.push(largo(c.f))}catch(e){mal.push(`${f.name}: ${e.message}`)}}
+ $('#xl').onchange=async ev=>{const ok=[],mal=[];for(const f of ev.target.files){try{const c=await leerExcel(await f.arrayBuffer(),f.name);agregarCorte(c);ok.push(largo(c.f)+` (${c.C.length} cotizaciones y ${c.P.length} prefacturas${c.omit?`; ${c.omit} renglones omitidos por fecha ilegible`:''})`)}catch(e){mal.push(`${f.name}: ${e.message}`)}}
   msgU=(ok.length?`Cortes cargados: ${ok.join(', ')}. Revisa y publica. `:'')+(mal.length?`No se pudo leer ${mal.join('; ')}`:'');opciones();render()};
  $('#nom').onchange=async ev=>{try{const n=JSON.parse(await ev.target.files[0].text());EJ.forEach(e=>{if(typeof n[e]==='string')DB.names[e]=n[e]});dirty=true;msgU='Nombres cargados.'}catch(e){msgU='Ese archivo de nombres no se pudo leer.'}opciones();render()};
  $('#probar').onclick=async()=>{const m=$('#regmsg');m.textContent='Probando…';
