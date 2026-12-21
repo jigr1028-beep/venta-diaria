@@ -142,6 +142,7 @@ details.plg .firmas{border:0;padding:0;margin-bottom:0}
 @media(max-width:700px){.dbar{grid-template-columns:100px 1fr 40px}}
 .dsgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dsgrid>*{min-width:0}@media(max-width:800px){.dsgrid{grid-template-columns:minmax(0,1fr)}}
 .vpf{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:6px}.vpf label{font-size:12px;font-weight:600;display:block}.vpf select,.vpf input{width:100%;margin-top:3px}
+#view td.notac{white-space:normal !important;min-width:340px;max-width:520px;text-align:left;line-height:1.35;word-break:normal;overflow-wrap:anywhere}
 </style></head><body>
 <header class="site"><div class="in"><img class="logo" alt="LLYASA Llantas + Taller" src="data:image/png;base64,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"><nav class="navs" id="tabs" aria-label="Secciones"></nav></div></header>
 <main><h1>Cotizaciones y prefacturas</h1><div class="sub" id="sub"></div><div class="bar" id="bar" hidden><label>Ejecutivo<select id="ej"></select></label></div><div id="view"></div>
@@ -361,8 +362,8 @@ function reconstruir(){
   if(x.a==='Correo'||x.a==='WhatsApp'){s.log.push({id:x.id,m:x.a,ts:x.t,f:fechaCorta(x.t)});if(s.estado==='Pendiente')s.estado='En seguimiento'}
   else if(x.a==='contacto'){const o=leerContacto(x.v);if(o){s.log.push({id:x.id,m:o.m,ts:x.t,f:fechaCorta(x.t),res:o.r,nota:o.n});if(s.estado==='Pendiente')s.estado='En seguimiento'}}
   else if(x.a==='prox'){s.prox=x.v?{f:x.v.slice(0,10),h:x.v.slice(11,16)}:null}
-  else if(x.a==='estado'){s.estado=x.v;s.cierre=x.v==='Ganada'||x.v==='Perdida'?{f:fechaCorta(x.t)}:null;if(x.v!=='Perdida'){s.motivo=null;s.des=null}}
-  else if(x.a==='perdida'){const o=leerPerdida(x.v);if(o){s.estado='Perdida';s.cierre={f:fechaCorta(x.t)};s.motivo=o;if(o.m!=='Stock o tiempo de entrega')s.des=null}}
+  else if(x.a==='estado'){s.estado=x.v;s.cierre=x.v==='Ganada'||x.v==='Perdida'?{f:fechaCorta(x.t),t:x.t}:null;if(x.v!=='Perdida'){s.motivo=null;s.des=null}}
+  else if(x.a==='perdida'){const o=leerPerdida(x.v);if(o){s.estado='Perdida';s.cierre={f:fechaCorta(x.t),t:x.t};s.motivo=o;if(o.m!=='Stock o tiempo de entrega')s.des=null}}
   else if(x.a==='des'){const o=leerDes(x.v);if(o)s.des=o.l.length?{...o,e:x.e,t:x.t}:null}
   else if(x.a==='ver'){s.ver=x.v==='si'}
   else if(x.a==='tram'){s.tram=x.v}
@@ -1374,9 +1375,15 @@ const dsSum=l=>l.reduce((a,r)=>a+r.cant,0);
 function dsGrp(l,k){const m={};l.forEach(r=>{const v=r[k];if(v)m[v]=(m[v]||0)+r.cant});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function dsBars(g,n){const mx=Math.max(1,...g.map(x=>x[1]));return g.slice(0,n).map(([k,v])=>`<div class="dbar"><span title="${esc(k)}">${esc(k)}</span><span class="dt"><i style="width:${v/mx*100}%"></i></span><b>${v}</b></div>`).join('')||'<p class="note">Sin datos.</p>'}
 function dsOpts(a,sel,vacio,fmt){return `<option value="">${vacio}</option>`+a.map(x=>`<option value="${esc(x)}" ${x===sel?'selected':''}>${esc(fmt?fmt(x):x)}</option>`).join('')}
+function pptCard(){const o=pPeriodos(pTipo);if(pIdx>=o.length)pIdx=0;
+ return `<div class="card pptc"><h2>Presentación de pérdidas</h2><p class="note">Genera en PowerPoint el resumen de cotizaciones perdidas (motivos, ejecutivos, mayores pérdidas) y el desabasto, con comparativo contra el periodo anterior. Se arma con lo capturado hasta hoy.</p>
+ <div class="filters"><label>Reporte<select id="pptt"><option value="sem" ${pTipo==='sem'?'selected':''}>Semanal</option><option value="mes" ${pTipo==='mes'?'selected':''}>Mensual</option></select></label>
+ <label>Periodo<select id="ppti">${o.map((x,i)=>`<option value="${i}" ${i===pIdx?'selected':''}>${esc(x.label)}</option>`).join('')}</select></label><button id="pptg" class="send guardar">Generar presentación (.pptx)</button></div></div>`}
+function pptBind(){const t=$('#pptt');if(!t)return;t.onchange=()=>{pTipo=t.value;pIdx=pTipo==='sem'?1:0;desabasto()};$('#ppti').onchange=e=>{pIdx=+e.target.value};
+ $('#pptg').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await presentacionPerdidas(pTipo,pIdx)}catch(x){console.error(x);toast('No se pudo crear la presentación')}b.disabled=false}}
 function desabasto(){
  const todos=dsRegs(),sinLlanta=Object.values(S).filter(s=>s.estado==='Perdida'&&s.motivo&&s.motivo.m===STOCK&&!s.des).length;
- if(!todos.length){$('#view').innerHTML=`<div class="card"><h2>Desabasto: llantas que faltaron</h2><p class="note">Todavía no hay faltantes registrados. Aparecerán aquí cuando un ejecutivo marque una cotización como Perdida con el motivo <b>${STOCK}</b> o capture una venta perdida en la pestaña <b>Ventas perdidas</b>.</p>${sinLlanta?`<p class="note">${sinLlanta} cotizaciones ya estaban marcadas como perdidas por stock antes de este apartado; no tienen llanta registrada.</p>`:''}</div>`;return}
+ if(!todos.length){$('#view').innerHTML=pptCard()+`<div class="card"><h2>Desabasto: llantas que faltaron</h2><p class="note">Todavía no hay faltantes registrados. Aparecerán aquí cuando un ejecutivo marque una cotización como Perdida con el motivo <b>${STOCK}</b> o capture una venta perdida en la pestaña <b>Ventas perdidas</b>.</p>${sinLlanta?`<p class="note">${sinLlanta} cotizaciones ya estaban marcadas como perdidas por stock antes de este apartado; no tienen llanta registrada.</p>`:''}</div>`;pptBind();return}
  const ini=dsPer?dsHace(dsPer):'',l=todos.filter(r=>(!ini||r.f>=ini)&&(!dsS||r.suc===dsS)&&(!dsA||r.app===dsA)&&(!dsE||r.ej===dsE));
  const sucs=[...new Set(todos.map(r=>r.suc))].sort(),ejs=[...new Set(todos.map(r=>r.ej).filter(Boolean))].sort();
  const sm=dsGrp(l,'med'),ss=dsGrp(l,'suc'),hm={};l.forEach(r=>{(hm[r.suc]=hm[r.suc]||{})[r.app]=((hm[r.suc]||{})[r.app]||0)+r.cant});
@@ -1387,7 +1394,7 @@ function desabasto(){
  const cg={};l.forEach(r=>{const k=r.cli||'(sin cliente)',o=cg[k]||(cg[k]={cli:k,cant:0,n:0,meds:new Set(),sucs:new Set(),ejs:new Set(),u:''});o.cant+=r.cant;o.n++;if(r.med)o.meds.add(r.med);o.sucs.add(r.suc);if(r.ej)o.ejs.add(r.ej);if(r.f>o.u)o.u=r.f});
  const cls=Object.values(cg).sort((a,b)=>b.cant-a.cant),ec={};l.forEach(r=>{const o=ec[r.ej]||(ec[r.ej]={ej:r.ej,n:new Set(),cant:0,u:''});o.n.add(r.k);o.cant+=r.cant;if(r.f>o.u)o.u=r.f});
  const corto=(a,n)=>esc(a.slice(0,n).join(', '))+(a.length>n?` y ${a.length-n} más`:'');
- $('#view').innerHTML=`<div class="aviso">Faltantes registrados por los ejecutivos: al marcar una cotización como Perdida por <b>${STOCK}</b> o desde <b>Ventas perdidas</b> (sin cotización, folio «Directo»). Solo lo ves tú.${sinLlanta?` Hay ${sinLlanta} perdidas por stock anteriores a este apartado sin llanta registrada.`:''}</div>
+ $('#view').innerHTML=pptCard()+`<div class="aviso">Faltantes registrados por los ejecutivos: al marcar una cotización como Perdida por <b>${STOCK}</b> o desde <b>Ventas perdidas</b> (sin cotización, folio «Directo»). Solo lo ves tú.${sinLlanta?` Hay ${sinLlanta} perdidas por stock anteriores a este apartado sin llanta registrada.`:''}</div>
  <div class="filters"><label>Periodo<select data-dsf="per">${[[7,'Últimos 7 días'],[30,'Últimos 30 días'],[60,'Últimos 60 días'],[90,'Últimos 90 días'],[0,'Todo']].map(([v,t])=>`<option value="${v}" ${dsPer===v?'selected':''}>${t}</option>`).join('')}</select></label>
  <label>Sucursal<select data-dsf="s">${dsOpts(sucs,dsS,'Todas')}</select></label><label>Aplicación<select data-dsf="a">${dsOpts(APPD,dsA,'Todas')}</select></label><label>Ejecutivo<select data-dsf="e">${dsOpts(ejs,dsE,'Todos',quien)}</select></label>
  <button data-dscsv style="margin-left:auto">Descargar CSV</button></div>
@@ -1398,8 +1405,8 @@ function desabasto(){
  <div class="scroll"><table><thead><tr><th>Sucursal</th><th>Medida</th><th>Aplicación</th><th class="n">Veces</th><th class="n">Llantas</th><th>Clientes afectados</th><th class="n">Ejecutivos</th><th>Qué hacer</th></tr></thead><tbody>${al.slice(0,15).map(x=>`<tr><td>${esc(x.suc)}</td><td><b>${esc(x.med)}</b></td><td>${esc(x.app)}</td><td class="n">${x.n}</td><td class="n">${x.cant}</td><td style="white-space:normal;min-width:200px">${x.cli.size?corto([...x.cli],3):'<span class="note">sin cliente</span>'}</td><td class="n">${x.ej.size}</td><td><span class="pill ${x.n>=6?'tr':'tn'}">${x.n>=6?'Surtir en la plantilla':'Revisar con la sucursal'}</span></td></tr>`).join('')||'<tr><td colspan="8">Sin alertas con ese mínimo.</td></tr>'}</tbody></table></div></div>
  <div class="card"><h2>Clientes a quienes se dejó de vender</h2><p class="note">Para recontactarlos cuando llegue la llanta. Ordenados por llantas no vendidas.</p><div class="scroll"><table><thead><tr><th>Cliente</th><th class="n">Llantas</th><th class="n">Veces</th><th>Medidas que pidió</th><th>Sucursal(es)</th><th>Ejecutivo(s)</th><th>Último</th></tr></thead><tbody>${cls.slice(0,25).map(c=>`<tr><td style="white-space:normal"><b>${esc(c.cli)}</b></td><td class="n">${c.cant}</td><td class="n">${c.n}</td><td style="white-space:normal;min-width:170px">${corto([...c.meds],4)}</td><td style="white-space:normal">${corto([...c.sucs],3)}</td><td style="white-space:normal">${corto([...c.ejs].map(quien),2)}</td><td>${c.u}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="card"><h2>Quién está reportando</h2><div class="scroll"><table><thead><tr><th>Ejecutivo</th><th class="n">Cotizaciones</th><th class="n">Llantas</th><th>Último registro</th></tr></thead><tbody>${Object.values(ec).sort((a,b)=>b.cant-a.cant).map(o=>`<tr><td>${esc(quien(o.ej))}</td><td class="n">${o.n.size}</td><td class="n">${o.cant}</td><td>${o.u}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="card"><h2>Registros (${l.length})</h2><div class="scroll" style="max-height:440px"><table><thead><tr><th>Fecha</th><th>Folio</th><th class="n">Cant.</th><th>Descripción</th><th>Medida</th><th>Aplicación</th><th>Sucursal</th><th>Cliente</th><th>Ejecutivo</th><th>Nota</th></tr></thead><tbody>${l.sort((a,b)=>b.f.localeCompare(a.f)).slice(0,100).map(r=>`<tr><td>${r.f}</td><td>${esc(r.folio||'Directo')}</td><td class="n">${r.cant}</td><td>${esc(r.desc)}</td><td>${esc(r.med||'—')}</td><td>${esc(r.app)}</td><td>${esc(r.suc)}</td><td>${esc(r.cli||'—')}</td><td>${esc(quien(r.ej))}</td><td style="white-space:normal">${esc(r.nota)}</td></tr>`).join('')}</tbody></table></div>${l.length>100?`<p class="note">Se muestran 100 de ${l.length}; el CSV trae todos.</p>`:''}</div>`;
- document.querySelectorAll('[data-dsf]').forEach(e=>e.onchange=()=>{const k=e.dataset.dsf;if(k==='per')dsPer=+e.value;else if(k==='s')dsS=e.value;else if(k==='a')dsA=e.value;else if(k==='e')dsE=e.value;else if(k==='um')dsUm=Math.max(2,+e.value||3);desabasto()});
+ <div class="card"><h2>Registros (${l.length})</h2><div class="scroll" style="max-height:440px"><table><thead><tr><th>Fecha</th><th>Folio</th><th class="n">Cant.</th><th>Descripción</th><th>Medida</th><th>Aplicación</th><th>Sucursal</th><th>Cliente</th><th>Ejecutivo</th><th>Nota</th></tr></thead><tbody>${l.sort((a,b)=>b.f.localeCompare(a.f)).slice(0,100).map(r=>`<tr><td>${r.f}</td><td>${esc(r.folio||'Directo')}</td><td class="n">${r.cant}</td><td>${esc(r.desc)}</td><td>${esc(r.med||'—')}</td><td>${esc(r.app)}</td><td>${esc(r.suc)}</td><td>${esc(r.cli||'—')}</td><td>${esc(quien(r.ej))}</td><td class="notac">${esc(r.nota)}</td></tr>`).join('')}</tbody></table></div>${l.length>100?`<p class="note">Se muestran 100 de ${l.length}; el CSV trae todos.</p>`:''}</div>`;
+ pptBind();document.querySelectorAll('[data-dsf]').forEach(e=>e.onchange=()=>{const k=e.dataset.dsf;if(k==='per')dsPer=+e.value;else if(k==='s')dsS=e.value;else if(k==='a')dsA=e.value;else if(k==='e')dsE=e.value;else if(k==='um')dsUm=Math.max(2,+e.value||3);desabasto()});
  const b=document.querySelector('[data-dscsv]');if(b)b.onclick=()=>{const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"',t='Fecha,Folio,Cantidad,Descripcion,Medida,Aplicacion,Sucursal,Cliente,Ejecutivo,Nota\n'+l.map(r=>[r.f,r.folio,r.cant,r.desc,r.med,r.app,r.suc,r.cli,quien(r.ej),r.nota].map(q).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='desabasto_llantas.csv';a.click()};
 }
 
@@ -1442,6 +1449,132 @@ function ventasPerdidas(){
   if(!L.length||L.some(l=>!(l.c>=1&&l.c<=999)||!l.d||!APPD.includes(l.a))){toast('Captura cantidad, descripción y aplicación de cada llanta.');return}
   emit('V'+crypto.randomUUID().slice(0,12),vp.ej,'des',JSON.stringify({l:L,cl:vp.cli.trim(),su:vp.suc,f:vp.f,n:vp.n.trim()}));
   toast('Venta perdida registrada. Gracias.');vp={ej:vp.ej,suc:vp.suc,cli:'',f:vp.f,n:'',l:[{c:'',d:'',a:''}]};ventasPerdidas()};
+}
+
+/* ---------- Presentación de pérdidas (semanal y mensual) con la plantilla LLYASA ---------- */
+const PMES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],PMESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const pFd=i=>`${+i.slice(8)} ${PMES[+i.slice(5,7)-1]}`,pSuma=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return dsIso(x)};
+let pTipo='sem',pIdx=1;
+function pPeriodos(tipo){
+ const hoy=dsIso(Date.now()),o=[];
+ if(tipo==='sem'){const d=new Date();const dow=(d.getDay()+6)%7;let lun=pSuma(hoy,-dow);
+  for(let i=0;i<8;i++){const a=pSuma(lun,-7*i),b=pSuma(a,6),pa=pSuma(a,-7),pb=pSuma(a,-1);
+   o.push({a,b:b>hoy?hoy:b,pa,pb,curso:b>=hoy,corto:`Semana del ${pFd(a)} al ${pFd(b)}`,ant:'la semana anterior',titulo:'Semanal'})}}
+ else{const d=new Date();for(let i=0;i<6;i++){const f=new Date(d.getFullYear(),d.getMonth()-i,1),l=new Date(f.getFullYear(),f.getMonth()+1,0),pf=new Date(f.getFullYear(),f.getMonth()-1,1),pl=new Date(f.getFullYear(),f.getMonth(),0),a=dsIso(f),b=dsIso(l);
+   const nm=PMESL[f.getMonth()].replace(/^./,c=>c.toUpperCase())+' '+f.getFullYear();
+   o.push({a,b:b>hoy?hoy:b,pa:dsIso(pf),pb:dsIso(pl),curso:b>=hoy,corto:nm,ant:'el mes anterior',titulo:'Mensual'})}}
+ o.forEach(p=>p.label=p.corto+(p.curso?' (en curso)':''));return o;
+}
+function pDatos(a,b){
+ const enP=t=>{const i=dsIso(t);return i>=a&&i<=b};
+ const cerr=est=>Object.entries(S).filter(([k,s])=>k[0]==='C'&&s.estado===est&&s.cierre&&s.cierre.t&&enP(s.cierre.t)).map(([k,s])=>{const d=BY[k]||EXT[k]||null;return{k,s,d,imp:d?d.imp:0,ej:d?d.ej:'',cli:d?d.cli:'',m:(s.motivo&&s.motivo.m)||'Sin motivo',nota:(s.motivo&&s.motivo.n)||''}});
+ const per=cerr('Perdida'),gan=cerr('Ganada'),reg=dsRegs().filter(r=>r.f>=a&&r.f<=b);
+ const agr=(l,f)=>{const m={};l.forEach(x=>{const k=f(x)||'—';const o=m[k]||(m[k]={k,n:0,imp:0});o.n++;o.imp+=x.imp});return Object.values(m).sort((p,q)=>q.n-p.n||q.imp-p.imp)};
+ const suma=l=>l.reduce((t,x)=>t+x.imp,0);
+ return{per,gan,reg,nP:per.length,iP:suma(per),nG:gan.length,iG:suma(gan),sinDoc:per.filter(x=>!x.d).length,mot:agr(per,x=>x.m),ejs:agr(per,x=>x.ej),cli:agr(per,x=>x.cli).sort((p,q)=>q.imp-p.imp),llantas:dsSum(reg)}
+}
+async function presentacionPerdidas(tipo,idx){
+ if(typeof PptxGenJS==='undefined'){toast('No se pudo cargar el generador de presentaciones');return}
+ const P=pPeriodos(tipo)[idx];if(!P)return;
+ const D=pDatos(P.a,P.b),Dp=pDatos(P.pa,P.pb),mensual=tipo==='mes';
+ const p=new PptxGenJS();p.layout='LAYOUT_WIDE';p.title='Ventas perdidas · LLYASA';p.theme={headFontFace:'Calibri',bodyFontFace:'Calibri'};
+ const NAVY='0B2A6F',BLUE='1565C0',INK='1A1F2E',MUT='5B667D',TINT='EEF3FB',LINE='D5DCE8',GOOD='1E7A45',BAD='B42323',F='Calibri';
+ const txt=(s,t,o)=>s.addText(t,Object.assign({fontFace:F,color:INK,isTextBox:true,margin:0,valign:'top'},o));
+ const hoyTxt=largo(dsIso(Date.now())),FUENTE=`Seguimiento de cotizaciones LLYASA. Capturas de los ejecutivos al ${hoyTxt}.`;
+ const slide=(t,src)=>{const s=p.addSlide();s.background={color:'FFFFFF'};txt(s,t,{x:0.5,y:0.28,w:12.35,h:0.5,fontSize:22,bold:true,color:NAVY,fit:'shrink'});
+  s.addImage({data:'image/png;base64,'+WK_BAND,x:0,y:6.861,w:13.333,h:0.639});txt(s,src||FUENTE,{x:0.5,y:6.55,w:12.35,h:0.26,fontSize:9,italic:true,color:MUT});return s};
+ const card=(s,x,y,w,h,big,lab,sub,c)=>{s.addShape(p.ShapeType.roundRect,{x,y,w,h,fill:{color:TINT},line:{color:TINT},rectRadius:0.08});
+  txt(s,big,{x:x+0.18,y:y+0.1,w:w-0.36,h:0.6,fontSize:26,bold:true,color:c||NAVY,valign:'middle',fit:'shrink'});
+  txt(s,lab,{x:x+0.18,y:y+0.72,w:w-0.36,h:0.45,fontSize:12,bold:true});txt(s,sub||'',{x:x+0.18,y:y+1.17,w:w-0.36,h:h-1.22,fontSize:10,color:MUT})};
+ const hd=(t,al)=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:NAVY},align:al||'right',fontSize:10.5,valign:'middle',fontFace:F}});
+ const ce=(t,o={})=>({text:String(t),options:Object.assign({fontSize:10.5,color:INK,align:'right',valign:'middle',fontFace:F},o)});
+ const tabla=(s,filas,x,y,colW,rowH)=>s.addTable(filas,{x,y,w:+colW.reduce((a,b)=>a+b,0).toFixed(3),colW,rowH,border:{type:'solid',color:LINE,pt:0.75},fontFace:F,margin:0.04});
+ const cut=(t,n)=>String(t||'').length>n?String(t).slice(0,n-1)+'…':String(t||'');
+ const pVac=!(Dp.nP+Dp.nG+Dp.llantas),dl=(c,q,fm)=>{if(pVac)return `Sin registros en ${P.ant}`;const d=c-q;return `${d>0?'+':''}${fm?fm(d):d} contra ${P.ant} (${fm?fm(q):q})`};
+ const barras=(s,etq,vals,x,y,w,h,titulo,col)=>{if(!etq.length){txt(s,'Sin datos en este periodo.',{x,y:y+0.5,w,h:0.4,fontSize:12,color:MUT});return}
+  s.addChart(p.charts.BAR,[{name:titulo,labels:etq,values:vals}],{x,y,w,h,barDir:'bar',catAxisOrientation:'maxMin',chartColors:[col||BLUE],showLegend:false,showTitle:true,title:titulo,titleFontSize:12,titleBold:true,titleColor:NAVY,titleFontFace:F,
+   catAxisLabelFontSize:10,catAxisLabelFontFace:F,catAxisLabelColor:INK,valAxisHidden:true,valGridLine:{style:'none'},catGridLine:{style:'none'},showValue:true,dataLabelFontSize:10,dataLabelFontFace:F,dataLabelFormatCode:'#,##0',barGapWidthPct:45})};
+ const sinDatos=(s,m)=>txt(s,m,{x:0.5,y:1.3,w:12.3,h:0.6,fontSize:16,color:MUT});
+
+ /* portada */
+ let s=p.addSlide();s.background={color:'FFFFFF'};s.addImage({data:'image/png;base64,'+WK_COVER,x:0,y:0,w:13.333,h:7.5});
+ txt(s,'Todo el equipo',{x:2,y:4.75,w:9.3,h:0.5,fontSize:24,bold:true,color:'0B5FD8',align:'center'});
+ txt(s,`Ventas perdidas · Reporte ${P.titulo.toLowerCase()}`,{x:2,y:5.3,w:9.3,h:0.55,fontSize:28,bold:true,color:'0B5FD8',align:'center'});
+ txt(s,P.corto+(P.curso?` (al ${pFd(P.b)})`:''),{x:2,y:5.95,w:9.3,h:0.4,fontSize:15,color:MUT,align:'center'});
+
+ /* resumen */
+ const m1=D.mot[0],cer=D.nP+D.nG,tasa=cer?D.nG/cer:null,tasaP=(Dp.nP+Dp.nG)?Dp.nG/(Dp.nP+Dp.nG):null;
+ s=slide(D.nP?`Se perdieron ${D.nP} ${D.nP===1?'cotización':'cotizaciones'} por ${corto(D.iP)}; el motivo principal fue ${m1.k.toLowerCase()}`:`No hay cotizaciones perdidas registradas en ${mensual?'el mes':'la semana'}`,FUENTE+(D.sinDoc?` ${D.sinDoc} perdidas ya no están en los cortes guardados y no suman importe.`:''));
+ [[String(D.nP),'Cotizaciones perdidas',dl(D.nP,Dp.nP),D.nP>Dp.nP?BAD:GOOD],[corto(D.iP),'Importe perdido',dl(D.iP,Dp.iP,corto),D.iP>Dp.iP?BAD:GOOD],
+  [tasa==null?'—':Math.round(tasa*100)+'%','Cerradas que se ganaron',cer?`${D.nG} ganadas y ${D.nP} perdidas. ${tasaP==null||pVac?'':'Periodo anterior: '+Math.round(tasaP*100)+'%.'}`:'Sin cierres en el periodo.',tasa!=null&&tasaP!=null&&tasa<tasaP?BAD:NAVY],
+  [String(D.llantas),'Llantas no vendidas por desabasto',dl(D.llantas,Dp.llantas),D.llantas>Dp.llantas?BAD:GOOD]].forEach((c,i)=>card(s,0.5+i*3.12,1.2,2.97,2.3,...c));
+ const obs=[];
+ if(m1)obs.push(`Motivo principal: ${m1.k} (${m1.n} de ${D.nP}, ${corto(m1.imp)}).`);
+ const e1=D.ejs.slice().sort((x,y)=>y.imp-x.imp)[0];if(e1&&e1.k!=='—')obs.push(`Mayor importe perdido: ${quien(e1.k)} con ${corto(e1.imp)} en ${e1.n} ${e1.n===1?'cotización':'cotizaciones'}.`);
+ const rg=D.reg,dm=dsGrp(rg,'med')[0],ds=dsGrp(rg,'suc')[0];if(dm)obs.push(`Desabasto: la medida que más falta es ${dm[0]} (${dm[1]} llantas) y la sucursal con más faltantes es ${ds[0]} (${ds[1]}).`);
+ txt(s,'Lo más relevante',{x:0.5,y:3.8,w:12.3,h:0.35,fontSize:16,bold:true,color:NAVY});
+ txt(s,obs.length?obs.map(o=>({text:o,options:{bullet:true,breakLine:true}})):'Sin observaciones: todavía no hay datos en este periodo.',{x:0.5,y:4.25,w:12.3,h:2.1,fontSize:15,paraSpaceAfter:8});
+
+ /* tendencia (mensual) */
+ if(mensual){s=slide('Cómo se movió durante el mes');
+  const sem=[];let a=P.a;while(a<=P.b){const b=pSuma(a,6)>P.b?P.b:pSuma(a,6);sem.push({a,b});a=pSuma(a,7)}
+  const dd=sem.map(w=>pDatos(w.a,w.b));
+  if(!dd.some(x=>x.nP||x.llantas))sinDatos(s,'Sin datos para mostrar la tendencia.');else{
+   s.addChart(p.charts.LINE,[{name:'Cotizaciones perdidas',labels:sem.map(w=>pFd(w.a)),values:dd.map(x=>x.nP)}],{x:0.5,y:1.0,w:6.1,h:5.3,chartColors:[BLUE],lineSize:3,lineDataSymbolSize:8,showTitle:true,title:'Cotizaciones perdidas por semana',titleFontSize:12,titleBold:true,titleColor:NAVY,showLegend:false,showValue:true,dataLabelFontSize:10,catAxisLabelFontSize:10,valAxisHidden:true,valGridLine:{style:'none'}});
+   s.addChart(p.charts.LINE,[{name:'Llantas no vendidas',labels:sem.map(w=>pFd(w.a)),values:dd.map(x=>x.llantas)}],{x:6.75,y:1.0,w:6.1,h:5.3,chartColors:['B42323'],lineSize:3,lineDataSymbolSize:8,showTitle:true,title:'Llantas no vendidas por semana (desabasto)',titleFontSize:12,titleBold:true,titleColor:NAVY,showLegend:false,showValue:true,dataLabelFontSize:10,catAxisLabelFontSize:10,valAxisHidden:true,valGridLine:{style:'none'}})}}
+
+ /* motivos */
+ s=slide(D.nP?'Por qué se pierden las cotizaciones':'Por qué se pierden las cotizaciones');
+ if(!D.nP)sinDatos(s,'No hay cotizaciones perdidas con motivo en este periodo.');else{
+  barras(s,D.mot.map(x=>x.k),D.mot.map(x=>x.n),0.5,1.0,6.6,5.4,'Cotizaciones perdidas por motivo');
+  const pm=Object.fromEntries(Dp.mot.map(x=>[x.k,x.n]));
+  tabla(s,[[hd('Motivo','left'),hd('Cotiz.'),hd('Importe'),hd(mensual?'Mes ant.':'Sem. ant.')],...D.mot.map(x=>[ce(x.k,{align:'left'}),ce(x.n,{bold:true}),ce(corto(x.imp)),ce(pVac?'—':(pm[x.k]||0),{color:MUT})]),[ce('Total',{align:'left',bold:true,fill:{color:TINT}}),ce(D.nP,{bold:true,fill:{color:TINT}}),ce(corto(D.iP),{bold:true,fill:{color:TINT}}),ce(pVac?'—':Dp.nP,{fill:{color:TINT},color:MUT})]],7.3,1.15,[2.4,0.85,1.2,1.05],0.4)}
+
+ /* por ejecutivo */
+ s=slide('Pérdidas por ejecutivo');
+ if(!D.nP)sinDatos(s,'No hay cotizaciones perdidas en este periodo.');else{
+  const llEj={};D.reg.forEach(r=>llEj[r.ej]=(llEj[r.ej]||0)+r.cant);
+  const filas=D.ejs.slice(0,12).map(e=>{const mm={};D.per.filter(x=>x.ej===e.k).forEach(x=>mm[x.m]=(mm[x.m]||0)+1);const mp=Object.entries(mm).sort((x,y)=>y[1]-x[1])[0];return[ce(e.k==='—'?'(sin dato)':quien(e.k),{align:'left'}),ce(e.n,{bold:true}),ce(money(e.imp)),ce(mp?cut(mp[0],32):'—',{align:'left'}),ce(llEj[e.k]||0)]});
+  tabla(s,[[hd('Ejecutivo','left'),hd('Perdidas'),hd('Importe perdido'),hd('Motivo más frecuente','left'),hd('Llantas no vendidas')],...filas],0.5,1.1,[3.1,1.3,2.0,3.9,2.0],0.4);
+  if(D.ejs.length>12)txt(s,`Se muestran 12 de ${D.ejs.length} ejecutivos, ordenados por número de cotizaciones perdidas.`,{x:0.5,y:6.2,w:12,h:0.3,fontSize:10,color:MUT})}
+
+ /* mayores pérdidas */
+ s=slide('Las cotizaciones perdidas de mayor importe');
+ if(!D.nP)sinDatos(s,'No hay cotizaciones perdidas en este periodo.');else{
+  const top=D.per.slice().sort((x,y)=>y.imp-x.imp).slice(0,8);
+  tabla(s,[[hd('Cliente','left'),hd('Folio','left'),hd('Importe'),hd('Motivo','left'),hd('Ejecutivo','left'),hd('Nota','left')],...top.map(x=>[ce(cut(x.cli||'(sin dato)',34),{align:'left'}),ce(x.k.slice(1),{align:'left'}),ce(money(x.imp),{bold:true}),ce(cut(x.m,26),{align:'left'}),ce(x.ej?quien(x.ej):'—',{align:'left'}),ce(cut(x.nota,46),{align:'left',color:MUT})])],0.5,1.1,[3.1,1.3,1.4,2.2,1.7,2.65],0.52)}
+
+ /* desabasto */
+ const reg=D.reg;
+ s=slide('Desabasto: qué llanta falta y dónde',FUENTE+' Solo cotizaciones perdidas por stock y ventas perdidas capturadas directo.');
+ if(!reg.length)sinDatos(s,'Todavía no hay faltantes registrados en este periodo.');else{
+  const sm=dsGrp(reg,'med').slice(0,8),ss=dsGrp(reg,'suc').slice(0,8);
+  barras(s,sm.map(x=>x[0]),sm.map(x=>x[1]),0.5,1.0,6.1,5.4,'Medidas que más faltan (llantas)');barras(s,ss.map(x=>x[0]),ss.map(x=>x[1]),6.75,1.0,6.1,5.4,'Sucursales con más faltantes (llantas)','B42323')}
+
+ /* mapa de calor */
+ s=slide('Dónde falta cada tipo de llanta',FUENTE);
+ if(!reg.length)sinDatos(s,'Todavía no hay faltantes registrados en este periodo.');else{
+  const hm={};reg.forEach(r=>{(hm[r.suc]=hm[r.suc]||{})[r.app]=((hm[r.suc]||{})[r.app]||0)+r.cant});
+  const sh=Object.keys(hm).sort((a,b)=>APPD.reduce((t,x)=>t+(hm[b][x]||0),0)-APPD.reduce((t,x)=>t+(hm[a][x]||0),0)).slice(0,10),mx=Math.max(1,...sh.flatMap(x=>APPD.map(a=>hm[x][a]||0)));
+  const col=v=>{if(!v)return{fill:{color:'FFFFFF'},color:'9AA5B8'};const k=.15+.8*v/mx,c=h=>Math.round(255-(255-h)*k).toString(16).padStart(2,'0');return{fill:{color:(c(192)+c(57)+c(43)).toUpperCase()},color:k>.55?'FFFFFF':INK,bold:true}};
+  tabla(s,[[hd('Sucursal','left'),...APPD.map(a=>hd(a,'center')),hd('Total')],...sh.map(x=>[ce(cut(x,36),{align:'left',bold:true}),...APPD.map(a=>ce(hm[x][a]||'·',{align:'center',...col(hm[x][a]||0)})),ce(APPD.reduce((t,a)=>t+(hm[x][a]||0),0),{bold:true})])],0.5,1.1,[5.0,2.2,2.2,2.2,0.7],0.43)}
+
+ /* alertas y clientes */
+ s=slide('Qué surtir y a quién recontactar',FUENTE+` Alerta: la misma medida se perdió ${dsUm} o más veces en una sucursal.`);
+ if(!reg.length)sinDatos(s,'Todavía no hay faltantes registrados en este periodo.');else{
+  const cm={};reg.forEach(r=>{if(!r.med)return;const k=r.suc+'|'+r.med,o=cm[k]||(cm[k]={suc:r.suc,med:r.med,n:0,cant:0,cli:new Set()});o.n++;o.cant+=r.cant;if(r.cli)o.cli.add(r.cli)});
+  const al=Object.values(cm).filter(x=>x.n>=dsUm).sort((a,b)=>b.cant-a.cant).slice(0,7);
+  txt(s,'Alertas para la plantilla de sucursal',{x:0.5,y:1.0,w:6,h:0.3,fontSize:14,bold:true,color:NAVY});
+  if(al.length)tabla(s,[[hd('Sucursal','left'),hd('Medida','left'),hd('Veces'),hd('Llantas')],...al.map(x=>[ce(cut(x.suc,26),{align:'left'}),ce(x.med,{align:'left',bold:true}),ce(x.n),ce(x.cant,{bold:true})])],0.5,1.4,[2.4,1.7,0.8,0.9],0.42);else txt(s,`Ninguna medida se repite ${dsUm} o más veces en una misma sucursal.`,{x:0.5,y:1.5,w:5.8,h:0.6,fontSize:12,color:MUT});
+  const cg={};reg.forEach(r=>{const k=r.cli||'(sin cliente)',o=cg[k]||(cg[k]={k,cant:0,meds:new Set()});o.cant+=r.cant;if(r.med)o.meds.add(r.med)});
+  const cl=Object.values(cg).filter(x=>x.k[0]!=='(').sort((a,b)=>b.cant-a.cant).slice(0,7);
+  txt(s,'Clientes a quienes se dejó de vender',{x:6.9,y:1.0,w:6,h:0.3,fontSize:14,bold:true,color:NAVY});
+  if(cl.length)tabla(s,[[hd('Cliente','left'),hd('Llantas'),hd('Medidas','left')],...cl.map(x=>[ce(cut(x.k,30),{align:'left'}),ce(x.cant,{bold:true}),ce(cut([...x.meds].slice(0,3).join(', '),30),{align:'left',color:MUT})])],6.9,1.4,[2.7,0.9,2.35],0.42);else txt(s,'Los faltantes del periodo no traen cliente capturado.',{x:6.9,y:1.5,w:5.9,h:0.6,fontSize:12,color:MUT})}
+
+ /* acuerdos */
+ s=slide('Acuerdos y siguientes pasos',FUENTE);
+ txt(s,['','','','',''].map((_,i)=>`${i+1}. ____________________________________________   Responsable: ______________   Fecha: __________`).join('\n'),{x:0.5,y:1.3,w:12.3,h:4.5,fontSize:16,color:MUT,paraSpaceAfter:18});
+ await guardarPpt(p,`Ventas_perdidas_${mensual?'mensual':'semanal'}_${P.a}.pptx`);
 }
 
 const ejSel=$('#ej');
