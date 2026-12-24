@@ -965,7 +965,7 @@ function capSave(){
 }
 
 /* ---------- Cotizaciones tomadas del tablero de cotizaciones ---------- */
-let COT=null,COTERR='',COTBUSY=false,COTTRIED=false;
+let COT=null,COTERR='',COTBUSY=false,COTTRIED=false,ADMH=null;
 const cotN=s=>String(s||'').split(/[\s(]/)[0].toUpperCase();
 const cotIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 async function cotLeer(pw){
@@ -975,6 +975,7 @@ async function cotLeer(pw){
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(j.salt),iterations:600000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
   let d;try{d=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(j.iv)},k,u(j.data))}catch(e){throw new Error('La clave no es la correcta.')}
   const db=JSON.parse(new TextDecoder().decode(new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())));
+  ADMH=db.adm&&db.adm.h&&db.adm.s?db.adm:null;
   /* por corte: folios únicos de cotizaciones agrupados por fecha y ejecutivo */
   const cortes=(db.cortes||[]).map(c=>{const seen=new Set(),m={};(c.C||[]).forEach(r=>{if(!r[1]||seen.has(r[0]))return;seen.add(r[0]);const k=r[1]+'|'+String(r[6]||'').toUpperCase(),x=m[k]||(m[k]={n:0,m:0});x.n++;x.m+=+r[7]||0});return{f:c.f,m}}).sort((a,b)=>a.f.localeCompare(b.f));
   if(!cortes.length)throw new Error('El tablero de cotizaciones todavía no tiene cortes cargados.');
@@ -1060,7 +1061,7 @@ function config(){
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function paintAdm(){
   const c=ghCfg();
-  $('#adm').innerHTML=st.admin?`<div class="adm ${st.dirty?'dirty':''}"><span><b>Modo captura.</b> ${c?(st.dirty?'Hay cambios sin publicar.':'Todo publicado.'):'Publicación en GitHub sin configurar (pestaña Configuración).'} ${st.msg||''}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${c?'<button class="btn" id="pub">Publicar ahora</button>':''}<button class="btn ghost" id="dl">Descargar datos.json</button></span></div>`:'';
+  $('#adm').innerHTML=st.admin?`<div class="adm ${st.dirty?'dirty':''}"><span><b>Modo captura.</b> ${c?(st.dirty?'Hay cambios sin publicar.':'Todo publicado.'):'Publicación en GitHub sin configurar (pestaña Configuración).'} ${st.msg||''}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${c?'<button class="btn" id="pub">Publicar ahora</button>':''}<button class="btn ghost" id="dl">Descargar datos.json</button><button class="btn ghost" id="admx">Salir</button></span></div>`:'';
 }
 /* ---------- Desempeño por ejecutivo (solo modo captura) ---------- */
 const DXTH=Object.assign({ritmo:80,caidas:3,conc:40,dias:30,canc:2,pen:60},(()=>{try{return JSON.parse(lsGet('dxth')||'{}')}catch(e){return{}}})());
@@ -1277,11 +1278,39 @@ function render(){
   if(st.tab==='tablero'){bindChart();bindSel();bindMulti()}
   if(st.tab==='captura'){cotAuto(false);capRecalc();if(!COT&&!COTBUSY&&!COTTRIED){COTTRIED=true;const g=lsGet('cotpw');if(g)cotConectar(g,false)}}
 }
+/* ---------- contraseña de administrador: la misma del tablero de cotizaciones; cierre automático ---------- */
+const ADM_MIN=15;let admT=0,admF={n:0,t:0};try{admF=JSON.parse(lsGet('admf')||'{"n":0,"t":0}')}catch(e){}
+async function hashAdm(pw,sal){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:sal,iterations:300000,hash:'SHA-256'},k,256))}
+const admU=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+function setAdmin(v,msg){st.admin=v;if(!v&&st.tab!=='tablero')st.tab='tablero';const mk=MKEY;pickDB();setMonth(MONTHS[mk]?mk:startMonth());if(v)admT=Date.now();render();toast(msg)}
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(st.admin)admT=Date.now()},true));
+setInterval(()=>{if(st.admin&&Date.now()-admT>ADM_MIN*60000)setAdmin(false,'Modo captura cerrado por inactividad')},30000);
+function entrarAdmin(){
+  if(document.getElementById('admv'))return;
+  const pedirClave=!COT&&!ADMH&&!lsGet('cotpw'),v=document.createElement('div');
+  v.id='admv';v.style.cssText='position:fixed;inset:0;background:rgba(4,44,83,.55);display:grid;place-items:center;z-index:200;padding:16px';
+  v.innerHTML=`<form class="panel" style="max-width:380px;width:100%;margin:0" autocomplete="off"><h2>Contraseña de administrador</h2><p class="note">Es la misma del tablero de cotizaciones.</p>
+  ${pedirClave?'<input type="password" id="admk" aria-label="Clave del equipo" placeholder="Clave del equipo" required style="width:100%;margin-bottom:8px">':''}
+  <input type="password" id="adm1" aria-label="Contraseña de administrador" placeholder="Contraseña de administrador" required style="width:100%;margin-bottom:8px">
+  <p id="admerr" class="note" style="color:#b42323;min-height:1.2em"></p><div style="display:flex;gap:8px"><button class="btn" id="admok" style="flex:1">Entrar</button><button type="button" class="btn ghost" id="admno">Cancelar</button></div></form>`;
+  document.body.appendChild(v);const cerrar=()=>v.remove(),err=t=>{document.getElementById('admerr').textContent=t},q=i=>document.getElementById(i);
+  q(pedirClave?'admk':'adm1').focus();q('admno').onclick=cerrar;v.onclick=e=>{if(e.target===v)cerrar()};
+  v.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=q('admok');
+    const esp=admF.n>=5?admF.t+5*60000-Date.now():0;if(esp>0)return err('Demasiados intentos. Espera '+Math.ceil(esp/60000)+' min.');
+    b.disabled=true;err('Verificando…');
+    try{if(!ADMH){const k=pedirClave?q('admk').value:lsGet('cotpw');if(!k)throw new Error('Escribe la clave del equipo.');
+        try{await cotLeer(k);if(pedirClave)lsSet('cotpw',k)}catch(x){if(!ADMH)throw x}}
+      if(!ADMH)throw new Error('Todavía no hay contraseña de administrador. Créala en el tablero de cotizaciones (3 clics en su título) y publica.');
+      const ok=(h=>h.every((x,i)=>x===admU(ADMH.h)[i])&&h.length===admU(ADMH.h).length)(await hashAdm(q('adm1').value,admU(ADMH.s)));
+      if(!ok){admF={n:admF.n>=5?1:admF.n+1,t:Date.now()};lsSet('admf',JSON.stringify(admF));b.disabled=false;err(admF.n>=5?'Demasiados intentos. Espera 5 min.':'Contraseña incorrecta.');q('adm1').select();return}
+      admF={n:0,t:0};lsSet('admf',JSON.stringify(admF));cerrar();setAdmin(true,'Modo captura activado. Se cierra solo tras '+ADM_MIN+' minutos sin usarse.')
+    }catch(x){b.disabled=false;err(x.message||'No se pudo verificar.')}}}
 const taps=[];
 document.addEventListener('click',e=>{
   if(e.target.closest('h1')){const n=Date.now();taps.push(n);while(taps.length&&n-taps[0]>1500)taps.shift();
-    if(taps.length>=3){taps.length=0;st.admin=!st.admin;if(!st.admin&&st.tab!=='tablero')st.tab='tablero';const mk=MKEY;pickDB();setMonth(MONTHS[mk]?mk:startMonth());render();toast(st.admin?'Modo captura activado':'Modo captura oculto');return}}
+    if(taps.length>=3){taps.length=0;if(st.admin)setAdmin(false,'Modo captura cerrado');else entrarAdmin();return}}
   const b=e.target.closest('button');if(!b)return;
+  if(b.id==='admx'){setAdmin(false,'Modo captura cerrado');return}
   if(b.dataset.seg){st.seg=b.dataset.seg;render()}
   else if(b.dataset.tab){st.tab=b.dataset.tab;render()}
   else if(b.dataset.capseg){st.capSeg=b.dataset.capseg;render()}
