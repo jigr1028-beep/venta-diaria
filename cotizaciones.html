@@ -1604,18 +1604,42 @@ function opciones(){
 ejSel.onchange=()=>{store.set('ej',ejSel.value);F.suc='';lim=40;render()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ejseg]');if(!b)return;ejSeg=b.dataset.ejseg;store.set('ejseg',ejSeg);if(ejSeg&&ejSel.value&&segDe(ejSel.value)!==ejSeg){ejSel.value='';store.set('ej','')}opciones();F.suc='';lim=40;render()});
 const mine=t=>ALL[t].filter(r=>ejOk(r.ej));
+/* ---------- contraseña de administrador y cierre automático ---------- */
+const ADM_MIN=15;let admT=0,admFalla=store.get('admf',{n:0,t:0});
+async function hashAdm(pw,s){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:s,iterations:300000,hash:'SHA-256'},k,256))}
+const igual=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+function salirAdmin(m){admin=false;render();toast(m)}
+function entraAdmin(){admin=true;admT=Date.now();if(!actual())tab='U';render();toast(`Modo coordinación activado. Se cierra solo tras ${ADM_MIN} minutos sin usarse.`)}
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(admin)admT=Date.now()},true));
+setInterval(()=>{if(admin&&Date.now()-admT>ADM_MIN*60000)salirAdmin('Modo coordinación cerrado por inactividad')},30000);
+function admModal(modo){
+ const nuevo=modo==='crear'||modo==='cambiar',v=document.createElement('div');v.id='admv';v.style.cssText='position:fixed;inset:0;background:rgba(4,44,83,.55);display:grid;place-items:center;z-index:200;padding:16px';
+ v.innerHTML=`<form class="card" style="max-width:380px;width:100%;margin:0" autocomplete="off"><h2>${modo==='entrar'?'Contraseña de administrador':modo==='crear'?'Crea tu contraseña de administrador':'Nueva contraseña de administrador'}</h2>
+ <p class="note">${modo==='entrar'?'Escríbela para abrir el modo coordinación.':'Mínimo 8 caracteres. Será distinta de la clave del equipo. Después de crearla, publica para que se aplique a todos.'}</p>
+ <input type="password" id="adm1" aria-label="Contraseña" placeholder="${nuevo?'Nueva contraseña':'Contraseña'}" required style="width:100%;margin-bottom:8px">${nuevo?'<input type="password" id="adm2" aria-label="Repetir contraseña" placeholder="Repite la contraseña" required style="width:100%;margin-bottom:8px">':''}
+ <p id="admerr" class="note" style="color:#b42323;min-height:1.2em"></p><div style="display:flex;gap:8px"><button class="btn" id="admok" style="flex:1">${modo==='entrar'?'Entrar':'Guardar'}</button><button type="button" id="admno">Cancelar</button></div></form>`;
+ document.body.appendChild(v);const cerrar=()=>v.remove(),err=t=>{$('#admerr').textContent=t};$('#adm1').focus();$('#admno').onclick=cerrar;v.onclick=e=>{if(e.target===v)cerrar()};
+ v.querySelector('form').onsubmit=async e=>{e.preventDefault();const p=$('#adm1').value,b=$('#admok');
+  if(nuevo){if(p.length<8)return err('Usa al menos 8 caracteres.');if(p!==$('#adm2').value)return err('Las dos contraseñas no coinciden.');
+   b.disabled=true;const s=crypto.getRandomValues(new Uint8Array(16));DB.adm={s:b64(s),h:b64(await hashAdm(p,s))};dirty=true;cerrar();admFalla={n:0,t:0};store.set('admf',admFalla);
+   if(modo==='crear')entraAdmin();else{render();toast('Contraseña cambiada. Publica para que se aplique a todo el equipo.')}return}
+  const esp=admFalla.n>=5?admFalla.t+5*60000-Date.now():0;if(esp>0)return err(`Demasiados intentos. Espera ${Math.ceil(esp/60000)} min.`);
+  b.disabled=true;err('Verificando…');const ok=igual(await hashAdm(p,unb64(DB.adm.s)),unb64(DB.adm.h));
+  if(ok){admFalla={n:0,t:0};store.set('admf',admFalla);cerrar();entraAdmin()}else{admFalla={n:admFalla.n>=5?1:admFalla.n+1,t:Date.now()};store.set('admf',admFalla);b.disabled=false;err(admFalla.n>=5?'Demasiados intentos. Espera 5 min.':'Contraseña incorrecta.');$('#adm1').select()}}}
+function entrarAdmin(){if(document.getElementById('admv'))return;admModal(DB.adm&&DB.adm.h?'entrar':'crear')}
+function admCard(){const v=$('#view'),c=document.createElement('div');c.className='card';c.innerHTML=`<h2>Contraseña de administrador</h2><p class="note">${DB.adm&&DB.adm.h?'Protege el modo coordinación (los 3 clics). El modo se cierra solo tras '+ADM_MIN+' minutos sin usarse. Si la cambias, publica para que se aplique a todos.':'Todavía no hay contraseña.'}</p><button id="admch">Cambiar contraseña</button>`;v.appendChild(c);$('#admch').onclick=()=>admModal('cambiar')}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4500)}
 function render(){
  const c=actual();
  const tabs=c?[['C',`Cotizaciones (${mine('C').filter(x=>!cerr(x)).length})`],['L','Por cliente'],['P',`Prefacturas (${mine('P').length})`],['G',`Mi agenda${etiquetaAgenda()}`],['D',`Depuración +30 días${etiquetaDep()}`],['K','Comparativo'],['V','Ventas perdidas']]:[];
- if(admin){if(c)tabs.push(['R','Reunión semanal'],['S','Desabasto'],['A','Coordinación']);tabs.push(['U','Actualizar'])}
+ if(admin){if(c)tabs.push(['R','Reunión semanal'],['S','Desabasto'],['A','Coordinación']);tabs.push(['U','Actualizar'],['X','Salir de coordinación'])}
  if(!tabs.some(t=>t[0]===tab))tab=tabs[0]?.[0]||'';
  $('#tabs').innerHTML='<a class="tab" href="index.html">Venta diaria</a>'+tabs.map(([k,l])=>`<button class="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('');
  $('#sub').textContent=c?`Corte al ${largo(c.f)} · ${DB.cortes.length} ${DB.cortes.length===1?'corte guardado':'cortes guardados'}${dirty?' · cambios sin publicar':''}${regOk()&&regEstado==='error'?' · sin conexión con el registro':''}${regOk()&&porEnviar().length?` · ${porEnviar().length} por enviar (se envían solos)`:''}`:'Sin cortes publicados';
  $('#pie').textContent=(regOk()?'Los checks, estados, contactos registrados y próximos seguimientos se comparten con el equipo; el correo y WhatsApp de cada cliente se guardan solo en este navegador.':'Por ahora los checks, estados, contactos y próximos seguimientos se guardan en cada navegador.')+' El check indica que se abrió el mensaje; no confirma el envío.';
  $('#bar').hidden=!c||tab==='U'||tab==='R'||tab==='S';
  if(!tab){$('#view').innerHTML='<div class="card"><h2>Todavía no hay cotizaciones publicadas</h2><p class="note">Tu coordinador publicará el primer corte.</p></div>';return}
- ({C:lista,L:porCliente,P:prefacturas,D:depuracion,G:agenda,K:comparativo,R:reunion,S:desabasto,V:ventasPerdidas,A:()=>{coord();graficasCoord();correosCoord();plegar()},U:actualizar})[tab]();
+ ({C:lista,L:porCliente,P:prefacturas,D:depuracion,G:agenda,K:comparativo,R:reunion,S:desabasto,V:ventasPerdidas,A:()=>{coord();graficasCoord();correosCoord();plegar();admCard()},U:actualizar})[tab]();
 }
 const GR={pre:['Pasaron a prefactura','Avanzaron en la venta'],sigue:['Siguen cotizadas','Pendientes de cerrar'],psigue:['Siguen en prefactura','Pendientes de facturar'],salio:['Cotizaciones que ya no aparecen','Confirmar: facturada o cancelada'],psalio:['Prefacturas que ya no aparecen','Confirmar: facturada o cancelada'],nueva:['Cotizaciones nuevas','Entraron en este corte']};
 function comparativo(){
@@ -1669,9 +1693,9 @@ function actualizar(){
 const taps=[];
 document.addEventListener('click',e=>{
  if(e.target.closest('h1')&&!bloqueado){const n=Date.now();taps.push(n);while(taps.length&&n-taps[0]>1500)taps.shift();
-  if(taps.length>=3){taps.length=0;admin=!admin;if(admin&&!actual())tab='U';render();toast(admin?'Modo coordinación activado':'Modo coordinación oculto');return}}
+  if(taps.length>=3){taps.length=0;if(admin)salirAdmin('Modo coordinación cerrado');else entrarAdmin();return}}
  const el=e.target.closest('[data-tab],[data-send],[data-cerrar],[data-open],[data-ej],[data-grupo],[data-quitar]');if(!el)return;const d=el.dataset;
- if(d.tab){tab=d.tab;lim=40;F.suc='';render()}else if(d.send)send(d.k,d.send);else if(d.cerrar)cerrarDoc(d.cerrar);else if(d.open)openD(d.open);else if(d.grupo){grupo=d.grupo;comparativo()}
+ if(d.tab==='X'){salirAdmin('Modo coordinación cerrado');return}if(d.tab){tab=d.tab;lim=40;F.suc='';render()}else if(d.send)send(d.k,d.send);else if(d.cerrar)cerrarDoc(d.cerrar);else if(d.open)openD(d.open);else if(d.grupo){grupo=d.grupo;comparativo()}
  else if(d.quitar){DB.cortes=DB.cortes.filter(c=>c.f!==d.quitar);dirty=true;preparar();render()}
  else if(d.ej){if(ejSeg){ejSeg='';store.set('ejseg','');opciones()}ejSel.value=d.ej;store.set('ej',d.ej);tab='C';F.suc='';render();scrollTo(0,0)}});
 document.addEventListener('input',e=>{const f=e.target.dataset.firma;if(f){DB.names[f]=e.target.value;dirty=true;opciones();document.querySelectorAll(`[data-nom="${f}"]`).forEach(n=>n.textContent=quien(f))}});
