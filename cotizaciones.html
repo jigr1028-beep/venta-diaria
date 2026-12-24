@@ -357,7 +357,10 @@ if(!EV){ /* pasa a eventos lo que ya se había marcado en este navegador */
  for(const[k,s]of Object.entries(S)){const e='';(s.log||[]).filter(l=>!l.demo).forEach(l=>EV.pend.push({id:nuevoId('m'),t:l.ts,k,e,a:l.m,v:''}));
   if(s.estado==='Ganada'||s.estado==='Perdida')EV.pend.push({id:nuevoId('m'),t:Date.now(),k,e,a:'estado',v:s.estado})}
  store.set('ev',EV)}
-function leerPerdida(v){try{const o=JSON.parse(v);return typeof v==='string'&&v.length<500&&MOT.includes(o.m)&&typeof o.n==='string'?o:null}catch(e){return null}}
+const motsDe=mo=>mo?[mo.m,mo.m2].filter(Boolean):[];
+const esStock=mo=>motsDe(mo).includes('Stock o tiempo de entrega');
+const motTxt=mo=>motsDe(mo).join(' + ');
+function leerPerdida(v){try{const o=JSON.parse(v);if(typeof v!=='string'||v.length>500||!MOT.includes(o.m)||typeof o.n!=='string')return null;if(o.m2!==undefined&&o.m2!==''&&(!MOT.includes(o.m2)||o.m2===o.m))return null;if(!o.m2)delete o.m2;return o}catch(e){return null}}
 const APPD=['Eje libre','Toda posición','Tracción'];
 function leerDes(v){try{const o=JSON.parse(v);if(typeof v!=='string'||v.length>1600||!o||!Array.isArray(o.l)||o.l.length>8)return null;const l=o.l.map(x=>({c:Math.floor(+x.c),d:String(x.d||'').trim().slice(0,80),a:x.a}));if(l.some(x=>!(x.c>=1&&x.c<=999)||!x.d||!APPD.includes(x.a)))return null;const f=/^\d{4}-\d\d-\d\d$/.test(o.f||'')?o.f:'';return{l,cl:String(o.cl||'').slice(0,80),su:String(o.su||'').slice(0,60),f,n:String(o.n||'').slice(0,200)}}catch(e){return null}}
 function leerContacto(v){try{const o=JSON.parse(v);return typeof v==='string'&&v.length<900&&MED.includes(o.m)&&RES.includes(o.r)&&typeof o.n==='string'?o:null}catch(e){return null}}
@@ -369,7 +372,7 @@ function reconstruir(){
   else if(x.a==='contacto'){const o=leerContacto(x.v);if(o){s.log.push({id:x.id,m:o.m,ts:x.t,f:fechaCorta(x.t),res:o.r,nota:o.n});if(s.estado==='Pendiente')s.estado='En seguimiento'}}
   else if(x.a==='prox'){s.prox=x.v?{f:x.v.slice(0,10),h:x.v.slice(11,16)}:null}
   else if(x.a==='estado'){s.estado=x.v;s.cierre=x.v==='Ganada'||x.v==='Perdida'?{f:fechaCorta(x.t),t:x.t}:null;if(x.v!=='Perdida'){s.motivo=null;s.des=null}}
-  else if(x.a==='perdida'){const o=leerPerdida(x.v);if(o){s.estado='Perdida';s.cierre={f:fechaCorta(x.t),t:x.t};s.motivo=o;if(o.m!=='Stock o tiempo de entrega')s.des=null}}
+  else if(x.a==='perdida'){const o=leerPerdida(x.v);if(o){s.estado='Perdida';s.cierre={f:fechaCorta(x.t),t:x.t};s.motivo=o;if(!esStock(o))s.des=null}}
   else if(x.a==='des'){const o=leerDes(x.v);if(o)s.des=o.l.length?{...o,e:x.e,t:x.t}:null}
   else if(x.a==='ver'){s.ver=x.v==='si'}
   else if(x.a==='tram'){s.tram=x.v}
@@ -746,14 +749,14 @@ function motivosCard(e0){
  const e=motEj||e0||'';
  const per=[...ALL.C,...ALL.P].filter(x=>ejOk(x.ej)&&st(x.k).estado==='Perdida'),conM=per.filter(x=>st(x.k).motivo),sinM=per.filter(x=>!st(x.k).motivo);
  const val=l=>motMet==='n'?l.length:sum(l),fm=v=>motMet==='n'?agPl(v,'cotización','cotizaciones'):money(v);
- const gr=MOT.map(m=>({m,l:conM.filter(x=>st(x.k).motivo.m===m)})).concat(sinM.length?[{m:'Sin motivo (marcadas antes)',l:sinM}]:[]).sort((a,b)=>val(b.l)-val(a.l)),mx=Math.max(1,...gr.map(g=>val(g.l))),tot=val(per);
+ const gr=MOT.map(m=>({m,l:conM.filter(x=>motsDe(st(x.k).motivo).includes(m))})).concat(sinM.length?[{m:'Sin motivo (marcadas antes)',l:sinM}]:[]).sort((a,b)=>val(b.l)-val(a.l)),mx=Math.max(1,...gr.map(g=>val(g.l))),tot=val(per);
  const sel=gr.find(g=>g.m===motSel),pc=v=>tot?Math.round(v/tot*100):0;
  const det=sel?`<div class="mdet"><h3>${esc(sel.m)} · ${agPl(sel.l.length,'cotización','cotizaciones')} · ${money(sum(sel.l))}</h3>
  ${sel.l.length?`<div class="lista"><div class="md cab"><div>Cliente</div><div>Folio</div><div>Ejecutivo</div><div class="n">Importe</div><div>Marcada</div><div>Nota</div></div>${sel.l.sort((a,b)=>b.imp-a.imp).map(x=>{const s=st(x.k);return `<div class="md"><div><b title="${esc(x.cli)}">${esc(x.cli)}</b><small>${esc(x.ref)}</small></div><div><a data-open="${esc(x.k)}" tabindex="0">${esc(x.folio)}</a><small>${x.k[0]==='P'?'Prefactura':'Cotización'}</small></div><div>${esc(quien(x.ej))}</div><div class="n"><b>${money2(x.imp)}</b></div><div>${esc(s.cierre?s.cierre.f:'')}</div><div><small style="margin:0">${esc((s.motivo&&s.motivo.n)||'—')}</small></div></div>`}).join('')}</div>`:'<p class="note">Sin casos.</p>'}</div>`:'<p class="note">Toca una barra para ver qué clientes y cotizaciones son.</p>';
  return `<div class="card" style="max-width:none"><h2>Por qué se pierden las cotizaciones</h2>
  <div class="chips" style="margin:6px 0 4px"><label style="font-size:13px">Ejecutivo: <select data-motej aria-label="Filtrar motivos por ejecutivo"><option value="">Todo el equipo</option>${EJ.map(x=>`<option value="${esc(x)}" ${x===e?'selected':''}>${esc(quien(x))}</option>`).join('')}</select></label></div>
  <div class="chips" style="margin:6px 0 10px"><button class="chip" aria-pressed="${motMet==='n'}" data-motm="n">Por número de cotizaciones</button><button class="chip" aria-pressed="${motMet==='m'}" data-motm="m">Por importe</button></div>
- <p class="note">${per.length?`${agPl(conM.length,'cotización perdida con motivo','cotizaciones perdidas con motivo')}${sinM.length?` y ${sinM.length} marcadas antes sin motivo`:''} · ${money(sum(per))} en total.`:'Todavía no hay cotizaciones perdidas. Aparecerán aquí cuando los ejecutivos las marquen Perdida.'}</p>
+ <p class="note">${per.length?`${agPl(conM.length,'cotización perdida con motivo','cotizaciones perdidas con motivo')}${sinM.length?` y ${sinM.length} marcadas antes sin motivo`:''} · ${money(sum(per))} en total.${conM.some(x=>st(x.k).motivo.m2)?' Una cotización con dos motivos cuenta en ambos.':''}`:'Todavía no hay cotizaciones perdidas. Aparecerán aquí cuando los ejecutivos las marquen Perdida.'}</p>
  ${per.length?gr.map(g=>{const v=val(g.l),on=g.m===motSel;return `<button class="mbar${on?' on':''}${g.l.length?'':' vac'}" data-mot="${esc(g.m)}" ${g.l.length?'':'disabled'} aria-pressed="${on}"><span class="ml">${esc(g.m)}</span><span class="mt"><i style="width:${v?Math.max(2,v/mx*100):0}%"></i></span><span class="mv"><b>${motMet==='n'?v:money(v)}</b> <small>${pc(v)}% · ${motMet==='n'?money(sum(g.l)):agPl(g.l.length,'cotización','cotizaciones')}</small></span></button>`}).join('')+det:''}</div>`;
 }
 /* ---------- cajones: contacto por cliente y motivo de pérdida ---------- */
@@ -772,14 +775,14 @@ function pintaCajonCl(){
   if($('#clf'))$('#clf').onchange=ev=>{clSel.f=ev.target.value};if($('#clh'))$('#clh').onchange=ev=>{clSel.h=ev.target.value}}
  else{const x=BY[clCaj.k]||EXT[clCaj.k];if(!x){close();return}
   d.innerHTML=`<button class="x" id="clx" aria-label="Cerrar">✕</button><h2>Marcar como perdida</h2><div class="note">${esc(x.cli)} · ${esc(x.folio)} · ${money2(x.imp)}</div>
-  <label>¿Por qué se perdió?</label><div class="chips">${MOT.map(m=>clChip('pm',m,m,clCaj.m===m)).join('')}</div>${clCaj.m===STOCK?desForm(x):''}<label for="cnotac">Nota (opcional)</label><textarea id="cnotac" maxlength="300" style="height:70px" placeholder="Ej. Nos ganó por $200 por llanta.">${esc(nota)}</textarea>
+  <label>¿Por qué se perdió?</label><div class="chips">${MOT.map(m=>clChip('pm',m,m,clCaj.m===m||clCaj.m2===m)).join('')}</div><p class="note" style="margin:4px 0 0">${clCaj.m?'Motivo principal: <b>'+esc(clCaj.m)+'</b>'+(clCaj.m2?' · También: <b>'+esc(clCaj.m2)+'</b>':' · Si aplica otro motivo a la vez (por ejemplo Precio y Stock), tócalo también.'):'Elige el motivo. Si aplican dos a la vez, elige los dos.'}</p>${esStock(clCaj)?desForm(x):''}<label for="cnotac">Nota (opcional)</label><textarea id="cnotac" maxlength="300" style="height:70px" placeholder="Ej. Nos ganó por $200 por llanta.">${esc(nota)}</textarea>
   <button class="send guardar" data-pg style="width:100%;margin-top:10px" ${clCaj.m?'':'disabled'}>Marcar como perdida</button><p class="note">El motivo es obligatorio: con eso el cierre de mes muestra por qué se pierde.</p>`}
  $('#veil').style.display=d.style.display='block';$('#clx').onclick=()=>{clCaj=null;close()};
 }
 const medidaDe=d=>{const m=String(d||'').match(/\d{3}\/\d{2}\s?Z?R\s?\d{2}(\.\d)?|\d{2}(\.\d{1,2})?\s?R\s?\d{2}(\.\d)?/i);return m?m[0].toUpperCase().replace(/\s/g,''):''};
 const STOCK='Stock o tiempo de entrega';
 function desForm(x){const L=clCaj.l;return `<div class="dsb"><h3>¿Qué llanta faltó?</h3><p class="note">Se llena solo: ${esc(x.cli)} · ${esc(x.suc)} · ${esc(quien(x.ej))}. Captura cantidad, descripción y aplicación; es obligatorio con este motivo.</p>${L.map((l,i)=>`<div class="dsl"><div class="two"><label>Cantidad<input type="number" min="1" max="999" inputmode="numeric" value="${esc(l.c)}" data-dc="${i}"></label><label>Descripción de la llanta<input value="${esc(l.d)}" data-dd="${i}" maxlength="80" placeholder="Ej. 295/80R22.5 18PR Michelin"></label></div><div class="chips">${APPD.map(a=>clChip('da',i+'|'+a,a,l.a===a)).join('')}</div><small>Medida detectada: <b data-dm="${i}">${esc(medidaDe(l.d)||'—')}</b></small>${L.length>1?` <button type="button" class="lnkb" data-ddel="${i}">Quitar</button>`:''}</div>`).join('')}${L.length<8?'<button type="button" class="lnkb" data-dadd>+ Agregar otra llanta</button>':''}</div>`}
-function pedirMotivo(k){clCaj={t:'p',k,m:'',l:[{c:'',d:'',a:''}]};pintaCajonCl()}
+function pedirMotivo(k){clCaj={t:'p',k,m:'',m2:'',l:[{c:'',d:'',a:''}]};pintaCajonCl()}
 function guardarCl(){
  const c=clientes().find(x=>x.key===clCaj.key);if(!c)return;let p=null;
  if(!clSel.sin){const f=clSel.pr==='f'?($('#clf').value||''):fechaPre(clSel.pr);if(!f||agDif(f)<0){toast('Elige una fecha de hoy en adelante para el próximo seguimiento.');return}p={f,h:$('#clh').value||clSel.h}}
@@ -809,15 +812,15 @@ document.addEventListener('click',e=>{
  else if(d.dviva){const o=x(d.dviva),p=proxDe(o.k);emit(o.k,o.ej,'rev',agIso(agHoy()));if(!p||agDif(p.f)<0)emit(o.k,o.ej,'prox',fechaPre(3)+'T10:00');toast('Sigue viva: se revisa de nuevo en 14 días y quedó agendada en Mi agenda.')}
  else if(d.cm)clSel.m=d.cm;else if(d.cr)clSel.r=d.cr;else if(d.cp){if(d.cp==='no')clSel.sin=true;else{clSel.sin=false;clSel.pr=d.cp}}
  else if(d.cg!==undefined){guardarCl();return}
- else if(d.pm){clCaj.m=d.pm}
+ else if(d.pm){const v=d.pm;if(clCaj.m===v){clCaj.m=clCaj.m2||'';clCaj.m2=''}else if(clCaj.m2===v)clCaj.m2='';else if(!clCaj.m)clCaj.m=v;else clCaj.m2=v}
  else if(d.da){const[i,a]=d.da.split('|');clCaj.l[+i].a=a}
  else if(d.dadd!==undefined){if(clCaj.l.length<8)clCaj.l.push({c:'',d:'',a:''})}
  else if(d.ddel!==undefined){clCaj.l.splice(+d.ddel,1)}
  else if(d.pg!==undefined){const o=BY[clCaj.k]||EXT[clCaj.k];let L=null;
-  if(clCaj.m===STOCK){L=clCaj.l.map(l=>({c:Math.floor(+l.c),d:String(l.d||'').trim(),a:l.a}));if(!L.length||L.some(l=>!(l.c>=1&&l.c<=999)||!l.d||!APPD.includes(l.a))){toast('Con este motivo es obligatorio registrar la llanta: cantidad, descripción y aplicación de cada línea.');return}}
-  emit(o.k,o.ej,'perdida',JSON.stringify({m:clCaj.m,n:($('#cnotac').value||'').trim().slice(0,300)}));
+  if(esStock(clCaj)){L=clCaj.l.map(l=>({c:Math.floor(+l.c),d:String(l.d||'').trim(),a:l.a}));if(!L.length||L.some(l=>!(l.c>=1&&l.c<=999)||!l.d||!APPD.includes(l.a))){toast('Con este motivo es obligatorio registrar la llanta: cantidad, descripción y aplicación de cada línea.');return}}
+  emit(o.k,o.ej,'perdida',JSON.stringify(Object.assign({m:clCaj.m},clCaj.m2?{m2:clCaj.m2}:{},{n:($('#cnotac').value||'').trim().slice(0,300)})));
   if(L)emit(o.k,o.ej,'des',JSON.stringify({l:L,cl:o.cli,su:o.suc}));else if(S[o.k]&&S[o.k].des)emit(o.k,o.ej,'des',JSON.stringify({l:[]}));
-  toast('Marcada como perdida por: '+clCaj.m.toLowerCase());clCaj=null;close();render();return}
+  toast('Marcada como perdida por: '+motTxt(clCaj).toLowerCase());clCaj=null;close();render();return}
  if(clCaj&&(d.cm||d.cr||d.cp||d.pm||d.da||d.dadd!==undefined||d.ddel!==undefined)){pintaCajonCl();return}
  render()});
 document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-motej]')){motEj=t.value;motSel='';render();return}
@@ -828,7 +831,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches(
 function probable(r,b){const t=r.imp;return b.P.find(p=>p[3]===r.cli&&Math.abs(p[7]-t)<=Math.max(1,t*.05))||null}
 function salidaFila(r,b,g){
  const k=(g==='psalio'?'P':'C')+r.folio;EXT[k]={k,folio:r.folio,cli:r.cli,ref:r.ref,imp:r.imp,ej:r.ej};const s=st(k),p=g==='salio'?probable(r,b):null;
- if(s.estado==='Ganada'||s.estado==='Perdida')return `<span class="pill ${s.estado==='Ganada'?'tg':'tr'}">${s.estado==='Ganada'?'Vendida':'Perdida'+(s.motivo?': '+esc(s.motivo.m):'')}</span> <button class="lnkb" data-cdesh="${esc(k)}">Deshacer</button>`;
+ if(s.estado==='Ganada'||s.estado==='Perdida')return `<span class="pill ${s.estado==='Ganada'?'tg':'tr'}">${s.estado==='Ganada'?'Vendida':'Perdida'+(s.motivo?': '+esc(motTxt(s.motivo)):'')}</span> <button class="lnkb" data-cdesh="${esc(k)}">Deshacer</button>`;
  return `${p?`<span class="pill tb" title="Mismo cliente e importe parecido en las prefacturas del corte nuevo">Probable: prefactura ${esc(p[0])}</span> `:''}<div class="bt"><button data-cvend="${esc(k)}">Vendida</button><button data-cperd="${esc(k)}">Perdida…</button></div>`}
 function salidas(l,b,g){const k=x=>(g==='psalio'?'P':'C')+x.folio,hechas=l.filter(x=>['Ganada','Perdida'].includes(st(k(x)).estado)),vend=l.filter(x=>st(k(x)).estado==='Ganada'),prob=g==='salio'?l.filter(x=>!['Ganada','Perdida'].includes(st(k(x)).estado)&&probable(x,b)):[];
  return `<div class="aviso">Estos documentos estaban en el corte anterior y ya no vienen en el nuevo. Normalmente se vendieron (se facturaron), se cancelaron o se vencieron, pero el Excel no lo dice. Confirma cada uno: <b>Vendida</b> la marca como ganada; <b>Perdida</b> te pide el motivo y queda en la gráfica de por qué se pierden. Confirmadas: <b>${hechas.length} de ${l.length}</b> (${vend.length} vendidas, ${money(sum(vend))}).${prob.length?` ${prob.length} tienen una prefactura parecida del mismo cliente, así que probablemente avanzaron.`:''}</div>`}
@@ -1388,7 +1391,7 @@ function pptCard(){const o=pPeriodos(pTipo);if(pIdx>=o.length)pIdx=0;
 function pptBind(){const t=$('#pptt');if(!t)return;t.onchange=()=>{pTipo=t.value;pIdx=pTipo==='sem'?1:0;desabasto()};$('#ppti').onchange=e=>{pIdx=+e.target.value};
  $('#pptg').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await presentacionPerdidas(pTipo,pIdx)}catch(x){console.error(x);toast('No se pudo crear la presentación')}b.disabled=false}}
 function desabasto(){
- const todos=dsRegs(),sinLlanta=Object.values(S).filter(s=>s.estado==='Perdida'&&s.motivo&&s.motivo.m===STOCK&&!s.des).length;
+ const todos=dsRegs(),sinLlanta=Object.values(S).filter(s=>s.estado==='Perdida'&&esStock(s.motivo)&&!s.des).length;
  if(!todos.length){$('#view').innerHTML=pptCard()+`<div class="card"><h2>Desabasto: llantas que faltaron</h2><p class="note">Todavía no hay faltantes registrados. Aparecerán aquí cuando un ejecutivo marque una cotización como Perdida con el motivo <b>${STOCK}</b> o capture una venta perdida en la pestaña <b>Ventas perdidas</b>.</p>${sinLlanta?`<p class="note">${sinLlanta} cotizaciones ya estaban marcadas como perdidas por stock antes de este apartado; no tienen llanta registrada.</p>`:''}</div>`;pptBind();return}
  const ini=dsPer?dsHace(dsPer):'',l=todos.filter(r=>(!ini||r.f>=ini)&&(!dsS||r.suc===dsS)&&(!dsA||r.app===dsA)&&(!dsE||r.ej===dsE));
  const sucs=[...new Set(todos.map(r=>r.suc))].sort(),ejs=[...new Set(todos.map(r=>r.ej).filter(Boolean))].sort();
@@ -1473,11 +1476,12 @@ function pPeriodos(tipo){
 }
 function pDatos(a,b){
  const enP=t=>{const i=dsIso(t);return i>=a&&i<=b};
- const cerr=est=>Object.entries(S).filter(([k,s])=>k[0]==='C'&&s.estado===est&&s.cierre&&s.cierre.t&&enP(s.cierre.t)).map(([k,s])=>{const d=BY[k]||EXT[k]||null;return{k,s,d,imp:d?d.imp:0,ej:d?d.ej:'',cli:d?d.cli:'',m:(s.motivo&&s.motivo.m)||'Sin motivo',nota:(s.motivo&&s.motivo.n)||''}});
+ const cerr=est=>Object.entries(S).filter(([k,s])=>k[0]==='C'&&s.estado===est&&s.cierre&&s.cierre.t&&enP(s.cierre.t)).map(([k,s])=>{const d=BY[k]||EXT[k]||null;return{k,s,d,imp:d?d.imp:0,ej:d?d.ej:'',cli:d?d.cli:'',m:(s.motivo&&s.motivo.m)||'Sin motivo',ms:motsDe(s.motivo).length?motsDe(s.motivo):['Sin motivo'],dos:!!(s.motivo&&s.motivo.m2),nota:(s.motivo&&s.motivo.n)||''}});
  const per=cerr('Perdida'),gan=cerr('Ganada'),reg=dsRegs().filter(r=>r.f>=a&&r.f<=b);
  const agr=(l,f)=>{const m={};l.forEach(x=>{const k=f(x)||'—';const o=m[k]||(m[k]={k,n:0,imp:0});o.n++;o.imp+=x.imp});return Object.values(m).sort((p,q)=>q.n-p.n||q.imp-p.imp)};
  const suma=l=>l.reduce((t,x)=>t+x.imp,0);
- return{per,gan,reg,nP:per.length,iP:suma(per),nG:gan.length,iG:suma(gan),sinDoc:per.filter(x=>!x.d).length,mot:agr(per,x=>x.m),ejs:agr(per,x=>x.ej),cli:agr(per,x=>x.cli).sort((p,q)=>q.imp-p.imp),llantas:dsSum(reg)}
+ const agrM=l=>{const m={};l.forEach(x=>x.ms.forEach(k=>{const o=m[k]||(m[k]={k,n:0,imp:0});o.n++;o.imp+=x.imp}));return Object.values(m).sort((p,q)=>q.n-p.n||q.imp-p.imp)};
+ return{per,gan,reg,nP:per.length,iP:suma(per),nG:gan.length,iG:suma(gan),sinDoc:per.filter(x=>!x.d).length,mot:agrM(per),ejs:agr(per,x=>x.ej),cli:agr(per,x=>x.cli).sort((p,q)=>q.imp-p.imp),llantas:dsSum(reg)}
 }
 async function presentacionPerdidas(tipo,idx){
  if(typeof PptxGenJS==='undefined'){toast('No se pudo cargar el generador de presentaciones');return}
@@ -1534,7 +1538,8 @@ async function presentacionPerdidas(tipo,idx){
  if(!D.nP)sinDatos(s,'No hay cotizaciones perdidas con motivo en este periodo.');else{
   barras(s,D.mot.map(x=>x.k),D.mot.map(x=>x.n),0.5,1.0,6.6,5.4,'Cotizaciones perdidas por motivo');
   const pm=Object.fromEntries(Dp.mot.map(x=>[x.k,x.n]));
-  tabla(s,[[hd('Motivo','left'),hd('Cotiz.'),hd('Importe'),hd(mensual?'Mes ant.':'Sem. ant.')],...D.mot.map(x=>[ce(x.k,{align:'left'}),ce(x.n,{bold:true}),ce(corto(x.imp)),ce(pVac?'—':(pm[x.k]||0),{color:MUT})]),[ce('Total',{align:'left',bold:true,fill:{color:TINT}}),ce(D.nP,{bold:true,fill:{color:TINT}}),ce(corto(D.iP),{bold:true,fill:{color:TINT}}),ce(pVac?'—':Dp.nP,{fill:{color:TINT},color:MUT})]],7.3,1.15,[2.4,0.85,1.2,1.05],0.4)}
+  tabla(s,[[hd('Motivo','left'),hd('Cotiz.'),hd('Importe'),hd(mensual?'Mes ant.':'Sem. ant.')],...D.mot.map(x=>[ce(x.k,{align:'left'}),ce(x.n,{bold:true}),ce(corto(x.imp)),ce(pVac?'—':(pm[x.k]||0),{color:MUT})]),[ce('Total',{align:'left',bold:true,fill:{color:TINT}}),ce(D.nP,{bold:true,fill:{color:TINT}}),ce(corto(D.iP),{bold:true,fill:{color:TINT}}),ce(pVac?'—':Dp.nP,{fill:{color:TINT},color:MUT})]],7.3,1.15,[2.4,0.85,1.2,1.05],0.4);
+  if(D.per.some(x=>x.dos))txt(s,'Una cotización perdida por dos motivos a la vez (por ejemplo Precio y Stock) cuenta en ambos; por eso las filas suman más que el total.',{x:7.3,y:6.3,w:5.5,h:0.6,fontSize:10,color:MUT})}
 
  /* por ejecutivo */
  s=slide('Pérdidas por ejecutivo');
